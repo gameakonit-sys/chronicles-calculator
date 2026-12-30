@@ -1,0 +1,35 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root,p),'utf8');
+const parse = p => JSON.parse(read(p));
+const catalog = parse('web/catalog.json');
+const stones = parse('web/socket-stones.json');
+const news = parse('web/news.json');
+const manifest = parse('update.json');
+assert.ok(catalog.items.length >= 368);
+assert.ok(catalog.recipes.length >= 253);
+assert.ok(stones.stones.length >= 62);
+assert.ok(Array.isArray(news.items));
+for (const item of catalog.items) {
+  if (item.iconUrl?.startsWith('./')) {
+    assert.ok(fs.existsSync(path.join(root, 'web', item.iconUrl)), item.iconUrl);
+  }
+}
+assert.equal(manifest.packageName, 'com.gameakonit.aaccalculator');
+const gradle = read('android/app/build.gradle');
+assert.equal(Number(gradle.match(/versionCode\s+(\d+)/)[1]), manifest.versionCode);
+assert.equal(gradle.match(/versionName\s+'([^']+)'/)[1], manifest.versionName);
+if (manifest.enabled) {
+  assert.match(manifest.sha256, /^[0-9a-f]{64}$/i);
+  assert.ok(manifest.sizeBytes > 0);
+  assert.ok(manifest.apkUrl.startsWith('https://github.com/gameakonit-sys/chronicles-calculator/releases/download/'));
+}
+for (const match of read('web/index.html').matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+  new vm.Script(match[1]);
+}
+new vm.Script(read('web/profile.js'));
+new vm.Script(read('web/sw.js'));
+console.log('PASS assets, JSON catalogs, local icons, JavaScript syntax, OTA metadata');

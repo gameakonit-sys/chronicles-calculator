@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171b20">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ArcheAge Chronicles Calculator</title>
+<style>
+:root{--bg:#11161b;--panel:#1b232b;--panel2:#222d37;--line:#46515b;--gold:#c9a66b;--gold2:#e1c58f;--txt:#eee8dc;--muted:#a9b0b5;--green:#80b78b;--red:#d17b70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#27323a 0,#11161b 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;border-bottom:1px solid #59616a;background:linear-gradient(120deg,#202a32,#11171d)}
+.brand{font-family:Georgia,serif;color:var(--gold2);font-size:21px;letter-spacing:.4px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}
+main{max-width:900px;margin:auto;padding:14px 12px 90px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+button,.btn{border:1px solid #5b6268;background:linear-gradient(#303b44,#202830);color:var(--txt);border-radius:8px;padding:10px 8px;font-weight:600;cursor:pointer}
+button.active{border-color:var(--gold);color:var(--gold2);box-shadow:inset 0 0 0 1px #8e744b}
+button.primary{background:linear-gradient(#a9854e,#72552e);border-color:#d0b078;color:#fff}
+button.danger{border-color:#9c554e;color:#ffc2b9}
+.panel{background:linear-gradient(145deg,#222c35,#182027);border:1px solid #4b555d;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 6px 20px #0005}
+h2{font:19px Georgia,serif;color:var(--gold2);margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:#e5d4b4}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 4px}input,select{width:100%;padding:11px;border:1px solid #56616b;border-radius:7px;background:#111920;color:var(--txt);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row3{display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #3c4650}th{color:var(--gold2);font-weight:600}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 7px;border-radius:20px;font-size:11px;border:1px solid #67717a;color:#d9dce0}
+.q0{color:#d6d6d6}.q1{color:#9bc5a2}.q2{color:#80b9e8}.q3{color:#c6a0ed}.q4{color:#e2bf68}
+.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:22px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #3c4650}.item:last-child{border:0}
+.item small{display:block;color:var(--muted);margin-top:3px}.item .qty{font-weight:700;font-variant-numeric:tabular-nums}.recipe-card{border:1px solid #46515b;border-radius:9px;padding:11px;margin:9px 0;background:#111920}.recipe-card summary{cursor:pointer;list-style:none}.recipe-card summary::-webkit-details-marker{display:none}.recipe-card summary:after{content:"＋";float:right;color:var(--gold2)}.recipe-card[open] summary:after{content:"−"}.recipe-meta{color:var(--muted);font-size:12px;margin-top:5px}.recipe-ingredients{margin:10px 0 0;padding-left:18px;font-size:13px}.stage-card{border-left:3px solid var(--gold);padding:8px 11px;margin:8px 0;background:#c9a66b0d}.stage-card small{display:block;color:var(--muted);margin-top:4px}
+.raid-next{border:1px solid #806b48;background:#c9a66b12;border-radius:9px;padding:12px;margin:12px 0}.raid-clock{font-size:25px;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}.raid-table-wrap{display:grid;gap:8px}.raid-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:center;padding:10px;border:1px solid #46515b;border-radius:9px;background:#111920}.raid-row-main{min-width:0}.raid-row-main b{display:block;font-size:13px;line-height:1.3}.raid-row-time{font-size:12px;color:var(--gold2);font-weight:700;font-variant-numeric:tabular-nums}.raid-row-count{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;border-top:1px solid #34404a}.raid-row-count strong{font-size:14px;color:var(--gold2);font-variant-numeric:tabular-nums}.raid-tag{font-size:11px;color:var(--muted)}
+.notice{border-left:3px solid var(--gold);padding:9px 11px;background:#c9a66b12;color:#d9c9ad;font-size:13px;border-radius:4px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1px solid #46515b;padding:9px 14px;text-align:center;color:var(--muted);font-size:11px;backdrop-filter:blur(8px)}
+@media(min-width:650px){.tabs{grid-template-columns:repeat(8,1fr)}main{padding-top:22px}.panel{padding:18px}}
+
+.recipe-heading,.ingredient-heading{display:flex;align-items:center;gap:10px}.recipe-heading>div,.ingredient-copy,.tree-copy{min-width:0}.original-name{display:block;color:var(--muted);font-size:11px;margin-top:2px}.item-icon{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:7px;background:#0d141a;border:1px solid #46515b}.item-icon-fallback{display:inline-flex;align-items:center;justify-content:center;color:var(--gold2);font-weight:700;font-size:18px}.ingredient-list{display:grid;gap:7px;margin-top:8px}.ingredient-row{display:flex;align-items:center;gap:9px;padding:7px;border-radius:7px;background:#0b1218}.ingredient-row .item-icon{width:34px;height:34px;flex-basis:34px}.ingredient-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.craft-tree{padding:10px;background:#0d141a;border:1px solid #46515b;border-radius:9px;overflow:auto}.tree-node{margin:8px 0 8px 14px;padding-left:12px;border-left:2px solid #65717a}.tree-root{margin:0;padding:10px;border:1px solid var(--gold);border-radius:8px;background:#c9a66b12}.tree-node-main{display:flex;align-items:center;gap:9px;min-width:250px}.tree-node-main .item-icon{width:38px;height:38px;flex-basis:38px}.tree-copy small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tree-craft{border-left-color:var(--gold)}.tree-raw{border-left-color:#718d7a}.tree-children{margin:7px 0 0 6px;padding-left:5px}.recipe-output{align-items:flex-start}.recipe-output .item-icon{width:58px;height:58px;flex-basis:58px}
+
+.item-icon-frame{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px;background:radial-gradient(circle at 35% 25%,#3b4650,#10171d 72%);border:1px solid #53606a;box-shadow:inset 0 1px 5px #ffffff12,0 2px 6px #0007;box-sizing:border-box}
+.item-icon-frame .item-icon{width:100%;height:100%;flex:none;display:block;object-fit:contain;box-sizing:border-box}
+.item-icon-game{mix-blend-mode:screen;filter:drop-shadow(0 1px 2px #0009)}
+.item-icon-ore{filter:sepia(.9) saturate(1.7) hue-rotate(350deg) brightness(1.12) drop-shadow(0 1px 2px #0009)}
+.item-icon-wood,.item-icon-hide,.item-icon-scroll{filter:sepia(1) saturate(1.5) hue-rotate(345deg) brightness(1.05) drop-shadow(0 1px 2px #0009)}
+.item-icon-sword,.item-icon-shield,.item-icon-helmet,.item-icon-hammer{filter:sepia(.35) saturate(1.4) hue-rotate(355deg) brightness(1.1) drop-shadow(0 1px 2px #0009)}
+.item-icon-meat,.item-icon-claw{filter:sepia(.65) saturate(1.7) hue-rotate(325deg) brightness(1.08) drop-shadow(0 1px 2px #0009)}
+.item-icon-cloth,.item-icon-bow{filter:sepia(.4) saturate(1.5) hue-rotate(15deg) brightness(1.08) drop-shadow(0 1px 2px #0009)}
+.item-icon-herbs{filter:sepia(.65) saturate(2) hue-rotate(70deg) brightness(1.08) drop-shadow(0 1px 2px #0009)}
+.item-icon-fish,.item-icon-shell{filter:sepia(.35) saturate(2) hue-rotate(155deg) brightness(1.1) drop-shadow(0 1px 2px #0009)}
+.item-icon-crystal{filter:sepia(.4) saturate(2.2) hue-rotate(145deg) brightness(1.15) drop-shadow(0 1px 2px #0009)}
+.item-icon-gem{filter:sepia(.4) saturate(2.2) hue-rotate(235deg) brightness(1.15) drop-shadow(0 1px 2px #0009)}
+.item-icon-axe{filter:sepia(.5) saturate(1.8) hue-rotate(5deg) brightness(1.1) drop-shadow(0 1px 2px #0009)}
+.item-icon-potion{filter:sepia(.4) saturate(2) hue-rotate(255deg) brightness(1.1) drop-shadow(0 1px 2px #0009)}
+.item-icon-coin{filter:sepia(1) saturate(3) hue-rotate(350deg) brightness(1.2) drop-shadow(0 1px 2px #0009)}
+.item-icon-custom{filter:drop-shadow(0 2px 3px #000b)}
+.item-rarity-common{border-color:#747d86}.item-rarity-uncommon{border-color:#63a77b;box-shadow:0 0 7px #63a77b44,inset 0 1px 5px #ffffff12}
+.item-rarity-rare{border-color:#5b9ed2;box-shadow:0 0 8px #5b9ed255,inset 0 1px 5px #ffffff12}
+.item-rarity-epic{border-color:#a47ad5;box-shadow:0 0 9px #a47ad566,inset 0 1px 5px #ffffff12}
+.item-rarity-legendary{border-color:#d6ae56;box-shadow:0 0 11px #d6ae6688,inset 0 1px 5px #ffffff12}
+.item-icon-fallback{width:100%;height:100%;display:inline-flex;align-items:center;justify-content:center;color:var(--gold2);font-weight:700;font-size:18px}
+.ingredient-row .item-icon-frame{width:34px;height:34px;flex-basis:34px}.tree-node-main .item-icon-frame{width:38px;height:38px;flex-basis:38px}.recipe-output .item-icon-frame{width:58px;height:58px;flex-basis:58px}
+.asset-credits{margin:22px auto 12px;max-width:1100px;padding:10px 14px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid #34404a}
+.asset-credits a{color:var(--gold2);text-decoration:none}.asset-credits a:hover{text-decoration:underline}
+/* Компактная интерактивная цепочка крафта */
+.craft-chain{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#0d141a;border:1px solid #46515b;border-radius:9px}
+.chain-item{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0;text-align:left;padding:9px;background:#17212a;border:1px solid #46515b;border-radius:8px}
+.chain-item .item-icon-frame{width:38px;height:38px;flex:0 0 38px}
+.chain-item>span:nth-child(2){min-width:0;flex:1}
+.chain-item b,.chain-item small{display:block;overflow-wrap:anywhere}
+.chain-item small{font-size:11px;color:var(--muted);margin-top:3px}
+.chain-item.selected{border-color:var(--gold);background:#c9a66b1b;box-shadow:inset 0 0 0 1px #8e744b}
+.chain-chevron{font-size:20px;color:var(--gold2)}
+.stage-detail{margin-top:12px;padding:12px;background:#111920;border:1px solid #59616a;border-radius:9px}
+.stage-detail h3{margin:0 0 10px}
+.selected-stage-title{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #3c4650}
+.selected-stage-title .item-icon-frame{width:48px;height:48px;flex:0 0 48px}
+.selected-stage-title small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.stage-status{margin-left:auto;text-align:right;font-size:12px;white-space:nowrap}
+@media(max-width:480px){.chain-item{flex-basis:100%}.ingredient-row{align-items:flex-start}.stage-status{font-size:11px;white-space:normal}}
+
+.news-toolbar{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.news-list{display:grid;gap:9px}
+.news-card{padding:12px;border:1px solid #46515b;border-radius:9px;background:#111920}
+.news-card h3{margin:0 0 7px;line-height:1.35}
+.news-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:7px}
+.news-card a{color:var(--gold2);text-decoration:none;font-size:13px;font-weight:650}
+.news-card a:hover{text-decoration:underline}
+.news-status{color:var(--muted);font-size:12px;margin:8px 0}
+
+
+/* Inline expanding craft tree: every recipe level stays beneath its selected material */
+#calcResult .craft-tree-inline{display:grid;gap:8px;min-width:0}
+#calcResult .craft-level{min-width:0;padding:8px;border:1px solid #46515b;border-radius:9px;background:#0d141a}
+#calcResult .craft-level-title{font-size:11px;color:var(--gold2);font-weight:700;margin:0 0 7px}
+#calcResult .craft-level .craft-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:6px;padding:0;border:0;background:transparent}
+#calcResult .craft-tree-connector{text-align:center;color:var(--gold2);font-size:18px;line-height:1}
+#calcResult .craft-tree-note{padding:9px 11px;border:1px dashed #59616a;border-radius:8px;color:var(--muted);font-size:12px}
+#calcResult .chain-item small{overflow-wrap:anywhere}
+@media(max-width:480px){#calcResult .craft-level{padding:6px}#calcResult .craft-level .craft-chain{grid-template-columns:repeat(2,minmax(0,1fr))}#calcResult .chain-item{padding:6px 17px 6px 6px;gap:5px}#calcResult .chain-item .item-icon-frame{width:28px;height:28px;flex-basis:28px}#calcResult .chain-item b{font-size:11px}#calcResult .chain-item small{font-size:9px}}
+/* Compact, game-themed crafting presentation */
+#craftRecipeDetails .recipe-card{padding:10px;margin:9px 0;background:linear-gradient(145deg,#1d2831,#131b22);border-color:#59616a}
+#craftRecipeDetails .recipe-output{align-items:center;gap:10px}
+#craftRecipeDetails .recipe-output .item-icon-frame{width:46px;height:46px;flex-basis:46px}
+#craftRecipeDetails .recipe-output b{font-size:14px;line-height:1.3}
+#craftRecipeDetails .recipe-output .original-name{font-size:10px}
+#craftRecipeDetails .recipe-output .recipe-meta{font-size:11px}
+#craftRecipeDetails .ingredient-list{gap:5px;margin-top:7px}
+#craftRecipeDetails .ingredient-row{padding:6px 8px;gap:8px;background:#0d151c;border:1px solid #293640}
+#craftRecipeDetails .ingredient-row .item-icon-frame{width:30px;height:30px;flex-basis:30px}
+#craftRecipeDetails .ingredient-copy b{font-size:12px;line-height:1.3}
+#craftRecipeDetails .ingredient-copy small{font-size:10px;line-height:1.35;margin-top:2px}
+#craftRecipeDetails> .recipe-card > b{font-size:11px!important;letter-spacing:.04em;text-transform:uppercase}
+#calcResult{font-size:13px}
+#calcResult h3{font-size:13px;letter-spacing:.02em;margin:12px 0 7px}
+#calcResult .craft-chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin:8px 0;align-items:stretch}
+#calcResult .chain-item{position:relative;display:flex;align-items:center;gap:7px;width:100%;min-width:0;text-align:left;padding:7px 20px 7px 8px;border:1px solid #3c4852;border-radius:8px;background:linear-gradient(145deg,#1b252d,#111920);color:var(--txt);font:inherit;font-size:12px;line-height:1.25}#calcResult .chain-item:after{content:"›";position:absolute;right:7px;top:50%;transform:translateY(-50%);color:var(--gold2);font-size:17px}
+#calcResult .chain-item.selected{border-color:var(--gold);background:#c9a66b16;box-shadow:inset 0 0 0 1px #c9a66b22}
+#calcResult .chain-item .item-icon-frame{width:32px;height:32px;flex-basis:32px}
+#calcResult .chain-item>span:nth-child(2){flex:1;min-width:0}
+#calcResult .chain-item b{display:block;font-size:12px;overflow-wrap:anywhere}
+#calcResult .chain-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+#calcResult .chain-chevron{color:var(--gold2);font-size:16px}
+#calcResult .stage-detail{padding:10px;margin:8px 0;border:1px solid #46515b;border-radius:9px;background:linear-gradient(145deg,#1d2831,#121a20)}
+#calcResult .stage-detail h3{margin:0 0 8px;font-size:11px;color:var(--gold2);text-transform:uppercase;letter-spacing:.05em}
+#calcResult .selected-stage-title{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:7px;border-radius:7px;background:#0e161d}
+#calcResult .selected-stage-title .item-icon-frame{width:36px;height:36px;flex-basis:36px}
+#calcResult .selected-stage-title b{font-size:12px}
+#calcResult .selected-stage-title small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+#calcResult .stage-detail .ingredient-row{padding:6px 7px;background:#0d151c;border:1px solid #293640}
+#calcResult .stage-detail .ingredient-row .item-icon-frame{width:30px;height:30px;flex-basis:30px}
+#calcResult .stage-detail .ingredient-copy b{font-size:11px}
+#calcResult .stage-detail .ingredient-copy small{font-size:10px;line-height:1.35}
+#calcResult .stage-status{margin-left:auto;text-align:right;white-space:nowrap;font-size:10px;line-height:1.3}
+#calcResult .stage-status .good,#calcResult .stage-status .bad{font-size:10px}
+#calcResult .item{padding:7px 0;gap:8px;font-size:12px}
+#calcResult .item .item-icon-frame{width:32px;height:32px;flex-basis:32px}
+#calcResult .item b{font-size:11px}
+#calcResult .item small{font-size:10px;line-height:1.35}
+#calcResult .item .good,#calcResult .item .bad{font-size:11px}
+#calcResult .notice{font-size:11px;padding:8px 9px;margin-top:9px}
+#recipeList .recipe-card{padding:9px 10px}
+#recipeList .recipe-heading .item-icon-frame{width:36px;height:36px;flex-basis:36px}
+#recipeList .recipe-heading b{font-size:12px;line-height:1.3}
+#recipeList .recipe-meta{font-size:10px;line-height:1.35}
+#recipeList .ingredient-row .item-icon-frame{width:30px;height:30px;flex-basis:30px}
+#recipeList .ingredient-copy b{font-size:11px}
+#recipeList .ingredient-copy small{font-size:10px}
+@media(max-width:480px){#calcResult .craft-chain{grid-template-columns:repeat(2,minmax(0,1fr))}#calcResult .chain-item{padding:6px;gap:5px}#calcResult .chain-item .item-icon-frame{width:28px;height:28px;flex-basis:28px}#calcResult .chain-item b{font-size:11px}#calcResult .chain-item small{font-size:9px}#calcResult .stage-status{font-size:9px}#calcResult .item{align-items:flex-start}.raid-row{grid-template-columns:minmax(0,1fr) auto}.raid-row-count strong{font-size:13px}}
+
+.recipe-picker{position:relative;margin:5px 0 12px}
+.recipe-picker-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #66717b;border-radius:8px;background:linear-gradient(145deg,#202b34,#111920);color:var(--txt);text-align:left;font:inherit;font-size:13px;min-height:48px}
+.recipe-picker-toggle:focus,.recipe-picker-toggle:hover{border-color:var(--gold)}
+.recipe-picker-toggle #recipePickerCurrent{display:block;min-width:0;font-size:12px;line-height:1.35}
+.picker-chevron{color:var(--gold2);font-size:17px}
+.recipe-picker-panel{position:absolute;z-index:30;top:calc(100% + 5px);left:0;right:0;padding:9px;border:1px solid #596570;border-radius:9px;background:#151e26;box-shadow:0 12px 30px #000b}
+.recipe-picker-panel input{font-size:12px;padding:9px;margin-bottom:7px}
+.recipe-picker-list{max-height:300px;overflow:auto;display:grid;gap:4px}
+.recipe-picker-option{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:7px;border:1px solid transparent;border-radius:7px;background:#1c2730;color:var(--txt);text-align:left;font:inherit}
+.recipe-picker-option:hover,.recipe-picker-option.selected{border-color:#9c8053;background:#2a302f}
+.recipe-picker-option .item-icon-frame{width:32px;height:32px;flex-basis:32px}
+.recipe-picker-option-copy{flex:1;min-width:0}
+.recipe-picker-option-copy b{display:block;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+.recipe-picker-option-copy small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.recipe-picker-empty{padding:12px;text-align:center;color:var(--muted);font-size:11px}
+.trade-post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.trade-post{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;background:#17232b;border:1px solid #53616b;border-radius:9px;padding:11px;color:var(--txt);min-height:96px}.trade-post strong{font-size:13px}.trade-post span,.trade-post small{font-size:11px;color:var(--muted)}.trade-detail{border-top:1px solid #3c4650;margin-top:13px;padding-top:12px}.trade-detail h3{margin:8px 0 2px}.trade-detail h4{margin:14px 0 5px}.trade-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.trade-detail-grid>div,.trade-stats>div{background:#121b22;border:1px solid #39454e;border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:4px}.trade-detail-grid small,.trade-stats small{font-size:10px;color:var(--muted)}.trade-detail-grid strong{font-size:13px}.trade-result{background:#121b22;border:1px solid #46535d;border-radius:9px;padding:12px;margin-top:12px}.trade-gold{font-size:25px;font-weight:800;color:var(--gold2);margin:7px 0}.trade-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}.trade-stats b{font-size:13px}.trade-result p{font-size:13px;margin:6px 0}.trade-result .good{color:var(--green)}@media(min-width:650px){.trade-post-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trade-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}#tradePosts #tradePostDetail{grid-column:1/-1;width:100%;margin:0;padding:12px;border:1px solid #53616b;border-radius:9px;background:#111920}
+.trade-post.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px #8e744b;background:#242c30}
+.trade-post .trade-post-hint{font-size:10px;color:var(--gold2)}
+.trade-detail{border:0;padding:0}.trade-detail h4{margin-top:12px}
+.trade-reward-note{font-size:12px;line-height:1.5;color:var(--muted);margin-top:8px}
+.trade-goods-list{margin:8px 0;padding-left:20px;line-height:1.5;font-size:12px}.trade-goods-list li{margin:5px 0}
+@media(max-width:520px){.row3{grid-template-columns:1fr}}
+.class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.class-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;min-height:88px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--txt);cursor:pointer}
+.class-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.class-card strong{font-size:14px}.class-card span{font-size:11px;color:var(--muted)}
+.class-detail h3{margin:0 0 8px}.class-detail h4{margin:16px 0 7px}.class-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.class-columns ul{margin:5px 0;padding-left:19px;font-size:13px;line-height:1.55}.weapon-list{display:grid;gap:8px}.weapon-entry{padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2)}.weapon-entry b{display:block;margin-bottom:4px}.weapon-entry p{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}.weapon-entry small{display:block;margin-top:5px;color:var(--gold2)}
+.stat-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.stat-table td,.stat-table th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}.stat-table td:last-child,.stat-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}.stat-priority{padding:10px;border-left:3px solid var(--gold);background:var(--panel2);font-size:13px;line-height:1.55;border-radius:6px}
+.stat-glossary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat-glossary div{padding:9px;border:1px solid var(--line);border-radius:8px}.stat-glossary b{display:block;font-size:12px}.stat-glossary span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.chronicle-list{display:grid;gap:8px;margin-top:12px}.chronicle-entry{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel2)}.chronicle-item{width:100%;display:flex;align-items:center;gap:10px;padding:10px;text-align:left;border:0;background:transparent;color:var(--txt);cursor:pointer}.chronicle-item-main{min-width:0;flex:1}.chronicle-item-main b{display:block;font-size:13px}.chronicle-item-main small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.chronicle-meta{font-size:10px;color:var(--muted);text-align:right}.chronicle-detail{padding:0 12px 12px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}.chronicle-detail h4{margin:10px 0 5px}.chronicle-detail p{margin:5px 0}.chronicle-source{padding:9px;border-radius:7px;background:var(--panel);margin-top:7px}.chronicle-source a{color:var(--gold2)}
+.stone-list{display:grid;gap:7px;margin-top:10px}.stone-entry{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}.stone-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;padding:10px;color:var(--txt);cursor:pointer}.stone-item-main{min-width:0;flex:1}.stone-item-main b{display:block;font-size:13px}.stone-item-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.stone-meta{font-size:11px;color:var(--muted);text-align:right}.stone-detail{padding:10px 12px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}.stone-detail p{margin:5px 0}.stone-detail a{color:var(--gold2)}.stone-status{display:inline-block;border-radius:20px;padding:2px 7px;font-size:10px;background:var(--panel2);color:var(--muted);margin-left:5px}.stone-status.verified{color:#7acb9b}.stone-status.pending{color:#e4b75e}.stone-status.metadata{color:var(--muted)}
+@media(max-width:640px){.class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.class-columns{grid-template-columns:1fr}.stat-glossary{grid-template-columns:1fr 1fr}}
+.profile-gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:7px}.profile-gear details{margin:0;min-width:0}.profile-gear summary{cursor:pointer;min-height:44px}.profile-checks input{width:auto;margin-right:5px}.profile-checks label{font-size:14px}.profile-gear .recipe-heading small{overflow-wrap:anywhere}#profileAnalysis li{margin:10px 0}
+</style>
+</head>
+<body>
+<header><div class="brand">⚔ ArcheAge Chronicles</div><div class="sub">RESOURCE & CRAFTING CALCULATOR</div></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="stock">▣ Склад</button><button data-tab="calc">⚒ Крафт</button><button data-tab="temper">✦ Заточка</button><button data-tab="raids">◷ Рейды</button><button data-tab="patch">✨ Обновление</button><button data-tab="recipes">▤ Рецепты</button><button data-tab="classes">⚔ Классы</button><button data-tab="profile">Мой персонаж</button><button data-tab="chronicles">📖 Хроники</button><button data-tab="stones">◇ Камни</button><button data-tab="news">▣ Новости</button><button data-tab="trade">⇄ Торговля</button>
+</div>
+
+<section id="stock" class="view">
+<div class="panel"><h2>Склад ресурсов</h2>
+<div class="row"><div><label>Категория</label><select id="sCat"></select></div><div><label>Уровень материала</label><select id="sQuality"></select></div></div>
+<label>Название ресурса</label><input id="sName" placeholder="Например, слиток металла">
+<div class="row"><div><label>Количество</label><input id="sQty" type="number" min="0" step="any" placeholder="0"></div><div><label>Единица</label><select id="sUnit"><option>шт.</option><option>кг</option><option>г</option><option>л</option><option>мл</option></select></div></div>
+<div class="actions"><button class="primary" id="addStock">Добавить / обновить</button></div>
+</div>
+<div class="panel"><div class="row" style="align-items:center"><h2 style="margin:0">Мои запасы</h2><input id="stockSearch" placeholder="Поиск..." style="max-width:170px"></div>
+<div id="stockList"></div></div>
+<div class="panel"><h2>Резервная копия</h2><p class="muted">Сохрани склад и личные данные в файл, чтобы перенести их на другое устройство или восстановить позже. Данные приложения хранятся локально на этом устройстве.</p><div class="actions"><button id="exportData">Экспорт JSON</button><button id="importData">Импорт JSON</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div>
+</section>
+
+<section id="calc" class="view hidden">
+<div class="panel"><h2>Калькулятор изготовления</h2>
+<div class="notice">Добавь рецепты во вкладке «Рецепты». Калькулятор разложит изготовление на составляющие, учтёт склад и покажет, чего не хватает.</div>
+<div class="row"><div><label>Класс персонажа</label><select id="classFilter"><option value="all">Все классы</option><option value="warrior">Воин</option><option value="ranger">Следопыт</option><option value="berserker">Берсерк</option><option value="mage">Маг</option></select></div><div><label>Что ищем?</label><select id="recipePickerType"><option value="all">Все категории</option><optgroup label="Экипировка"><option value="Оружие">Оружие</option><option value="Броня">Броня</option><option value="Аксессуары">Аксессуары</option><option value="Рюкзаки">Рюкзаки</option><option value="Планеры">Планеры</option><option value="Инструменты">Инструменты</option></optgroup><optgroup label="Материалы"><option value="materials">Все материалы</option><option value="Металлы и руды">Металлы и руды</option><option value="Камни и кристаллы">Камни и кристаллы</option><option value="Археум">Археум</option><option value="Костные материалы">Костные материалы</option><option value="Добавки">Добавки</option><option value="Древесина">Древесина</option><option value="Кожа">Кожа</option><option value="Ткани">Ткани</option></optgroup><optgroup label="Прочее"><option value="Расходники">Расходники</option><option value="Улучшение экипировки">Улучшение экипировки</option><option value="Еда">Еда</option><option value="Постройки и станции">Постройки и станции</option></optgroup></select></div></div><label>Что изготовить</label><select id="recipeSelect" style="display:none" aria-hidden="true"></select>
+<div id="recipePicker" class="recipe-picker">
+  <button type="button" id="recipePickerToggle" class="recipe-picker-toggle"><span id="recipePickerCurrent">Выбери предмет для изготовления</span><span class="picker-chevron">⌄</span></button>
+  <div id="recipePickerPanel" class="recipe-picker-panel hidden">
+    <input id="recipePickerSearch" type="search" placeholder="Поиск предмета…">
+    <div id="recipePickerList" class="recipe-picker-list"></div>
+  </div>
+</div>
+<div class="row"><div><label>Количество изделий</label><input id="craftQty" type="number" min="1" value="1"></div><div style="display:flex;align-items:end"><button class="primary" id="calculate" style="width:100%">Рассчитать</button></div></div>
+<div id="craftRecipeDetails"></div><div id="calcResult"></div>
+</div>
+</section>
+
+
+<section id="temper" class="view hidden">
+<div class="panel"><h2>Калькулятор заточки экипировки</h2>
+<div class="notice">Оружие улучшается до +15, броня — до +10. При неудаче уровень сохраняется, материалы и золото расходуются. Разрушение: 0% по опубликованным данным. Аксессуары, рюкзаки, планеры и инструменты не заточиваются.</div>
+<div class="row"><div><label>Тип экипировки</label><select id="tType"><option value="weapon">Оружие</option><option value="armor">Броня</option></select></div><div><label>Редкость предмета</label><select id="tRarity"><option value="Common">Обычная</option><option value="Uncommon" selected>Необычная</option><option value="Rare">Редкая</option><option value="Epic">Эпическая</option><option value="Legendary">Легендарная</option></select></div></div>
+<div class="row"><div><label>Текущий уровень</label><select id="tFrom"></select></div><div><label>Желаемый уровень</label><select id="tTo"></select></div></div>
+<div class="actions"><button class="primary" id="tCalc">Рассчитать затраты</button></div>
+<div id="tResult"></div>
+</div>
+</section>
+
+
+<section id="raids" class="view hidden">
+<div class="panel"><h2>Расписание рейдов</h2>
+<div class="notice">Время рейдов привязано к часовому поясу выбранного игрового сервера. Время телефона определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Вторые окна Багрового разлома и Кошмара приведены к фактическому расписанию после техработ 17.12.2026.</div>
+<div class="row"><div><label>Регион игрового сервера</label><select id="raidServer"><option value="Europe/Berlin" selected>Европа — Германия</option><option value="America/New_York">Америка — US East</option><option value="America/Los_Angeles">Америка — US West</option><option value="America/Sao_Paulo">Америка — São Paulo</option><option value="Asia/Seoul">Азия — Seoul</option><option value="Asia/Hong_Kong">Азия — Hong Kong</option><option value="Asia/Singapore">Азия — Singapore</option></select></div><div><label>Версия расписания</label><select id="raidMode"><option value="current">Подтверждённое · 17.12.2026</option></select></div></div>
+<div id="raidZoneInfo" class="muted" style="margin:10px 0"></div><div id="raidNext" class="raid-next"></div>
+<h3 style="margin-top:16px">Ближайшие открытия</h3><div id="raidSchedule" class="raid-table-wrap"></div>
+<div class="notice" style="margin-top:12px">Подтверждённые вторые окна по времени сервера: Багровый разлом — обычный 22:00–22:25, сложный 22:30–23:00; Кошмар — Цельтак — обычный 23:00–23:55, сложный 00:00–01:00.</div>
+</div></section>
+<section id="patch" class="view hidden"><div id="appUpdatePanel" class="panel hidden"><h2>Версия калькулятора</h2><p>Обновления Android проверяются при запуске. Установка подтверждается в системном окне.</p><button id="appCheckUpdate">Проверить обновления приложения</button></div>
+<div class="panel"><div class="row" style="align-items:center"><div><h2 style="margin:0">Последнее обновление · 23 декабря 2026</h2><div class="muted" style="font-size:12px;margin-top:5px">Сводка игровых изменений и новых возможностей</div></div><span class="pill">АКТУАЛЬНО</span></div><p class="muted">Вкладка объединяет то, что добавили в игру, и изменения, которые влияют на фарм, крафт, экипировку и расписание.</p></div>
+<div class="panel"><h3>23 декабря: основные изменения</h3><ul><li>Молниевые деревья теперь появляются в конфликтных каналах с 22:00 до 00:00 по локальному времени каждого сервера.</li><li>Снижена сложность сюжетного босса «Вечный кошмар — Цельтак»; улучшены звуки атак Каршида.</li><li>Исправлены препятствующие прохождению ошибки заданий и лестниц; добавлены праздничные наряды и копирование имени персонажа.</li></ul><p><b>24 декабря:</b> XLGAMES подтвердило, что продолжит поддержку и развитие игры после реорганизации; команда планирует облегчить доступ к групповому контенту при меньшем онлайне.</p><a href="https://steamcommunity.com/app/3218230/allnews/" target="_blank" rel="noopener noreferrer">Официальные новости Steam ↗</a></div>
+<div class="panel"><h3>Крупное обновление 10 декабря — то, что тоже должно быть в калькуляторе</h3>
+<ul>
+<li><b>Планер «Водяной смерч» (Waterspout Glider):</b> легендарный планер 45-го уровня, инженерное дело, инженерный верстак, стоимость изготовления 60 000 золота. Рецепт и пять основных ингредиентов уже добавлены в каталог.</li>
+<li><b>Новые камни заточки:</b> Dazzling Weapon Tempering Stone — 192 жетона Херсандера; Dazzling Armor Tempering Stone — 96 жетонов. Добавлены в справочник ресурсов, но пока не подключены к отдельному калькулятору заточки.</li>
+<li><b>Воин получил третье оружие — Gladius</b> с собственными боевыми чертами; снято ограничение на экипировку Gladius. Также появилась возможность выбрать женского персонажа и временно бесплатно изменить внешность/пол уже созданного персонажа.</li>
+<li><b>Боевые изменения 10 декабря:</b> повышен урон ряда навыков Большого меча и Боевого молота, но увеличен расход SP; снижен урон навыков в PvP для всех классов. Процентные характеристики лунных камней теперь правильно отображаются как проценты (сами значения не изменены).</li>
+<li><b>Профиль персонажа:</b> добавлены фото-профили из игровых селфи и статусные сообщения; внешний вид можно передавать другим игрокам кодом.</li>
+<li><b>Хранилище и жильё:</b> появилось общее хранилище аккаунта и совместное использование жилищных участков на уровне аккаунта; расширены функции автоматического подбора группы.</li>
+<li><b>Рейд Каршид:</b> новый четырёхместный рейд Gylden Throne в Руинах Гильдена; победа даёт материалы для легендарного оружия и планера.</li>
+<li><b>Рейд Azhra:</b> открыт путь из Руин Гильдена к логову; сражение связано с материалами для легендарного оружия и лёгкой брони.</li>
+<li><b>Награды и предметы:</b> увеличено количество золота в точках исследования и сундуках; добавлен Tri-Color Snow Specimen Box за событие Princess in the Forest; Hersander’s Token теперь отображается отдельно от сумки, как золото.</li>
+ <li><b>Торговля:</b> торговля автоматически завершается после продажи всех товаров; если телега уничтожена или отъехать от неё более чем на 200 м, торговля отменяется и груз теряется; после смерти есть 5 минут, чтобы вернуться к телеге. Обработанные сельхозтовары стали продаваться дороже.</li>
+<li><b>Жетоны Херсандера:</b> больше не занимают ячейку сумки и отображаются отдельно, как золото.</li>
+<li><b>Глайдеры:</b> изменена скорость пикирования у всех моделей.</li>
+</ul>
+<p class="muted">Это отдельный пласт изменений 10 декабря, не патч 17 декабря. Детали торговых правил и рейда добавлены в обзор, но точные маршруты и таблицы наград требуют отдельной сверки.</p>
+</div><div class="panel"><h3>Молниевые деревья — новый мировой контент</h3><div class="notice"><b>Окно события: 22:00–24:00 по времени игрового сервера.</b> Молния может поражать деревья только на конфликтных каналах.</div><p>Регионы появления: Алмазные берега, Руины Гилдана и Равнины Астрон. Поражённые деревья можно срубать ограниченное число раз; рядом появляются монстры, заряженные красной молнией — Lightning-Calling Wolf (уровни 50 и 79).</p><p>В этом же обновлении улучшена визуальная среда Загробного мира (Hereafter), а для праздничной зоны добавлен снежный бой.</p><ul><li><b>Red Lightning-Infused Hide</b> — эпический материал, выпадает с существ, заряженных красной молнией.</li><li><b>Thunderstruck Branch</b> — редкий материал с дерева, поражённого молнией. Не путай его с отдельным обычным предметом Thunderstruck Branch из категории Other.</li></ul><p class="muted">Количество точек и гарантированный выход за одно событие не указаны в официальных заметках — калькулятор не показывает выдуманные цифры.</p></div>
+<div class="panel"><h3>Новые легендарные оружия Каршида</h3><ul><li><b>Воин · Greatsword:</b> Wrathful Tyrant's Tail — Хвост гневного тирана.</li><li><b>Следопыт · Longbow:</b> Wrathful Tyrant's Wing — Крыло гневного тирана.</li><li><b>Берсерк · Warhammer:</b> Wrathful Tyrant's Roar — Рёв гневного тирана.</li><li><b>Маг · Wavesword:</b> Wrathful Tyrant's Breath — Дыхание гневного тирана.</li></ul><p>Для каждого добавлен отдельный предмет-рецепт; свитки выдаются за завершение Gylden Throne. Каждое оружие 80-го уровня имеет собственный легендарный Lunastone с Fire ATK 10–76, уже вставленный в предмет; камни разбираются в 45 Mysterious Lunar Fragment. В карточках оружия, справочнике классов и калькуляторе крафта новые варианты уже отражены.</p><div class="notice"><b>Все четыре рецепта подтверждены.</b> Smithing Lv.1, стоимость каждого — 300 000 золота, станция Weapon Workbench или Blacksmith's Workbench. Tail, Roar и Breath требуют 30 Karshid's Fang, 30 Karshid's Horn, 40 Superior Ingot, 20 Superior Additive и 30 Immortal Heart. Wing использует 40 Superior Lumber вместо Superior Ingot; остальные компоненты такие же.</div></div>
+<div class="panel"><h3>Переработан легендарный комплект Golden Tree Warden</h3><p>Старые компоненты удалены из четырёх рецептов. Теперь для изготовления используются Red Lightning-Infused Hide, Thunderstruck Branch, Superior Leather и Superior Textile.</p><table><thead><tr><th>Предмет</th><th>Hide</th><th>Branch</th><th>Leather</th><th>Textile</th><th>Золото</th></tr></thead><tbody><tr><td>Hood</td><td>40</td><td>4</td><td>15</td><td>5</td><td>90 000</td></tr><tr><td>Light Armor</td><td>60</td><td>5</td><td>20</td><td>8</td><td>150 000</td></tr><tr><td>Gloves</td><td>60</td><td>5</td><td>20</td><td>8</td><td>120 000</td></tr><tr><td>Boots</td><td>40</td><td>4</td><td>15</td><td>5</td><td>60 000</td></tr></tbody></table><p class="muted">Это состав базового рецепта; материалы для промежуточных стадий Superior Leather и Superior Textile калькулятор раскладывает по отдельным рецептам, если они есть в каталоге.</p></div>
+<div class="panel"><h3>Изменения классов и боевых навыков</h3><ul><li><b>Берсерк · топор:</b> Overpower больше не требует накопленных стаков и получил перезарядку 30 секунд; Tempest накладывает Poison; Unbound Might сбрасывает перезарядку Overpower.</li><li><b>Берсерк · молот:</b> стадии Meteor Hammer теперь набираются раньше при начале зарядки; Masterpiece можно получить попаданием Charge Stage 2 или Blue Flame. Surging Heat и Canned Heat дают защиту от ошеломления и снижение урона. Thundering Hurl получил перезарядку 60 секунд без требования стаков; попадания Resonating Strike могут её сбросить.</li><li><b>Маг · элементальный посох:</b> снижено уменьшение урона от Untouchable Veil; условие получения эффекта изменено на применение Flaming Blossom.</li><li><b>Маг · Wavesword:</b> ускорено продолжение Rushing Tide, добавлено окно уклонения; Nebe's Might действует 8 вместо 6 секунд; добавлены Forced Breakthrough и Pale Edge с перезарядкой 25 секунд.</li><li><b>Воин · большой меч:</b> при изученном Cleaving Art Fatal Cleave расходует 8% максимального HP вместо 10%.</li><li><b>Следопыт · длинный лук:</b> попадание Lightning Rush теперь даёт стаки Thrill of the Hunt.</li><li><b>Статусные эффекты:</b> в патче добавлен Berserk Buff; Snow-Covered связан с праздничными снежками.</li></ul></div>
+<div class="panel"><h3>Изменения экономики, склада и удобства</h3><ul><li>Лимит веса Character Storage и Account Storage увеличен до 5 000 для каждого хранилища.</li><li>Вес Standard, Fine и Superior Archeum уменьшен вдвое.</li><li>Потеря прочности экипировки при смерти уменьшена до одной трети прежнего значения.</li><li>Лимит покупки Emergency Repair Tools теперь сбрасывается ежедневно.</li><li>Базовый сбор Wild Petals с Wildflowers увеличен до 4–6.</li><li>Оружие медленнее теряет прочность при парировании в PvP.</li><li>В Proving Grounds теперь можно сражаться с любыми игроками независимо от гильдии и группы.</li><li>Meeting Stones получили постоянную подсветку; при перемещении предметов в Storage автоматически выбирается максимально возможное количество.</li><li>При отправке Whisper без получателя появляется предупреждение; меню поддержки ведёт на новую страницу, подсказки управления транспортом и глайдерами показываются 4 секунды.</li><li>В праздничной зоне Seaglass Harbor теперь можно подбирать и бросать снежки: 5 за взаимодействие, максимум 30 в день.</li><li>Novella, запускающая зимний фестиваль, теперь видна персонажам с жильём; исправлена повторная доступность объекта сопоставления рейда Каршида.</li></ul></div>
+<div class="panel"><h3>Что изменилось в предыдущих обновлениях</h3>
+<h4>10 декабря · большой контентный патч</h4><ul><li>Добавлен четырёхместный рейд Каршид и цепочка заданий в Руинах Гилдана; появились первые четыре легендарных оружия Каршида и их рецепты.</li><li>Воин получил третье оружие Gladius (меч и щит); добавлены создание женского персонажа-воина, бесплатная смена внешности/пола на ограниченный срок и обмен кодами внешности.</li><li>Добавлены планер Waterspout Glider и рецепт; изменена скорость пикирования планеров.</li><li>Добавлены Account Storage, общие жилищные объекты и верстаки мебели; праздничные задания и декор Seaglass Harbor.</li><li>Добавлен Tri-Color Snow Specimen Box; изменены награды Princess in the Forest, увеличено золото из сундуков и мест осмотра.</li></ul>
+<h4>1 декабря · фермы, экономика и удобство</h4><ul><li>На малых/средних/больших участках помещается 10/15/20 садов; полностью выросшие культуры дают примерно втрое больше урожая, повреждённые насекомыми — примерно вдвое.</li><li>Добавлены Garden Crop Delivery и Rare Crop Delivery, а также Small Nutritious Garden Crate у Хиллера; лимит Standard Rental Deed — 60 в месяц.</li><li>Увеличены вместимости рюкзаков; саженцы и урожай можно выставлять на Marketplace; появились новые миссии компаний и задания для Равнин Астрон.</li><li>Добавлены Store All, Favorite Friend и Block List; зелья больше не задерживают восстановление SP.</li></ul>
+<h4>25 ноября · поиск группы и ремесло</h4><ul><li>Добавлены Meeting Stones у подземелий и крупных регионов для автоматического поиска группы.</li><li>Повышены EXP и золото с обычных/сильных/элитных врагов и обычных боссов; рейдовые боссы не затронуты.</li><li>Standard Leather и Standard Bonecraft теперь требуют по 6 исходных материалов вместо 15; добавлены 18 торговых наборов.</li><li>Wolf Molar, Crocodile Hide, Turtle Shell Fragment, Buffalo Horn и Mountain Goat Wool стали редкими; у рейдов разделены обычная и сложная сложности.</li></ul>
+<h4>20 ноября · рейды и лунные камни</h4><ul><li>Добавлены сложные рейды на 8 игроков с 35-го уровня, доски поручений на региональных боссов и призыв Rift Rancor.</li><li>Появились Moonshadow Weapon/Armor Lunastones и рецепт Hereafter Stone; расширена разборка лунных камней.</li><li>Уменьшена частота потери прочности оружия; окно экипировки, сумка и подсказки стали показывать номера слотов.</li></ul>
+<h4>17, 12 и 7 ноября · баланс и предметы</h4><ul><li>17 ноября переработаны рецепты промежуточных материалов: убраны некоторые лут-компоненты и Sweetgrass Powder, стоимость обработки стала 125 золота; изменены цены продажи и редкость предметов, добавлена разборка лунных камней.</li><li>12 ноября скорректированы веса предметов, уровни экипировки, значения заточки и источники добычи; добавлен Broken Iron Fragment, который торговцы покупают за 10 000 золота.</li><li>7 ноября увеличен лимит веса склада с 200 до 1 000; исправлены цены Watcher's Bowstring, отдельные задания, зоны и достижения.</li></ul>
+<p class="muted">Сводка основана на истории патчей; в калькулятор уже перенесены те изменения, которые непосредственно влияют на каталог, рецепты, расписание, торговлю и учёт ресурсов. Полный каталог всех игровых предметов и 333 рецептов ещё требует отдельного поэтапного импорта и проверки.</p>
+</div>
+<div class="panel"><h3>Источники и сверка</h3><p><a href="https://store.steampowered.com/news/app/3218230/view/726931999235768323" target="_blank" rel="noopener noreferrer">Официальный патчноут 17 декабря в Steam ↗</a></p><p><a href="https://store.steampowered.com/news/app/3218230/view/667258574082146503" target="_blank" rel="noopener noreferrer">Официальный патчноут 10 декабря в Steam ↗</a></p><p><a href="https://raiddex.com/en/archeage-chronicles/patch-changes" target="_blank" rel="noopener noreferrer">Список изменений и предметов по патчам RaidDex ↗</a></p><p><a href="https://archeagedb.cc/item/red-lightning-infused-hide/" target="_blank" rel="noopener noreferrer">Карточка Red Lightning-Infused Hide ↗</a></p></div>
+</section>
+<section id="recipes" class="view hidden">
+<div class="panel"><h2>Каталог рецептов</h2><div class="notice">Раскрой запись, чтобы увидеть рецепт и требуемые материалы.</div><div class="row3"><div><label>Поиск по названию</label><input id="recipeSearch" placeholder="Например: шлем, лук, нагрудник"></div><div><label>Категория изделия</label><select id="recipeCategoryFilter"><option value="all">Все категории</option></select></div><div><label>Качество изделия</label><select id="recipeQualityFilter"><option value="all">Любое качество</option><option value="q0">Серое · обычное</option><option value="q1">Зелёное · стандартное / необычное</option><option value="q2">Синее · качественное / редкое</option><option value="q3">Фиолетовое · превосходное / эпическое</option><option value="q4">Золотое · легендарное (материал)</option><option value="legendary">Золотое · легендарное (предмет)</option><option value="unknown">Не указано</option></select></div></div><div id="recipeList"></div></div><div id="recipeAdminPanel" class="panel hidden"><h2>Управление рецептами · режим владельца</h2><div class="notice">Изменения здесь сохраняются только в локальных данных этой сборки. Общий каталог для всех игроков обновляется отдельно через репозиторий владельца.</div>
+<label>Название результата</label><input id="rName" placeholder="Например, редкий слиток металла">
+<div class="row"><div><label>Категория</label><select id="rCat"></select></div><div><label>Качество результата</label><select id="rQuality"></select></div></div>
+<div class="row"><div><label>Количество результата</label><input id="rYield" type="number" min="0.01" step="any" value="1"></div><div><label>Единица</label><select id="rUnit"><option>шт.</option><option>кг</option><option>г</option><option>л</option><option>мл</option></select></div></div>
+<h3 style="margin-top:14px">Ингредиенты рецепта</h3>
+<div class="row"><div><label>Ингредиент</label><input id="iName" placeholder="Название ресурса"></div><div><label>Количество</label><input id="iQty" type="number" min="0.01" step="any" placeholder="0"></div></div>
+<div class="row"><div><label>Уровень материала</label><select id="iQuality"></select></div><div><label>Единица</label><select id="iUnit"><option>шт.</option><option>кг</option><option>г</option><option>л</option><option>мл</option></select></div></div>
+<button id="addIngredient">+ Добавить ингредиент</button><div id="ingredientDraft" class="muted" style="margin-top:8px">Ингредиенты пока не добавлены.</div>
+<div class="actions"><button class="primary" id="saveRecipe">Сохранить рецепт</button><button id="clearRecipe">Очистить</button></div>
+</div>
+<div class="panel"><h2>Полная база игровых рецептов</h2><div class="notice">Каталог оружия, брони, материалов, аксессуаров и других предметов загружается автоматически. Русские названия пока рабочие; оригинальные названия сохранены.</div><p class="muted" id="catalogStatus">Проверяем и загружаем каталог рецептов…</p><div class="actions"><button class="primary" id="loadCatalog">Обновить каталог рецептов</button></div></div>
+
+</section>
+
+<section id="trade" class="view hidden">
+<div class="panel">
+ <div class="row" style="align-items:center"><div><h2 style="margin:0">Торговля</h2><div class="muted" style="font-size:12px;margin-top:5px">Торговые посты, обмены и расчёт выгоды без карты</div></div><span class="pill">6 точек · 3 региона</span></div>
+ <p class="muted" style="font-size:13px">Нажми на торговый пост: его описание откроется прямо под выбранной карточкой. Указанный материал — награда за специальные материальные торговые товары, а не универсальная награда за любой груз.</p>
+ <div id="tradePosts" class="trade-post-grid"><div id="tradePostDetail" class="trade-detail empty">Выбери торговую точку.</div></div>
+</div>
+<div class="panel">
+ <h2>Лучшие маршруты, если нужна выплата золотом</h2>
+ <p class="muted" style="font-size:13px">Таблица показывает самый выгодный известный груз за золото на каждом направлении. Это не означает, что любой груз на этом маршруте даст золото: некоторые товары вместо денег обмениваются на саженцы, материалы или предметы.</p>
+ <div id="tradeBestRoutes" class="trade-best-routes"></div>
+ <div class="row"><div><label>Откуда</label><select id="tradeFrom"></select></div><div><label>Куда</label><select id="tradeTo"></select></div></div>
+ <div class="row"><div><label>Количество товаров</label><input id="tradeQty" type="number" min="1" step="1" value="1"></div><div><label>Себестоимость ингредиентов на 1 товар</label><input id="tradeIngredientCost" type="number" min="0" step="1" value="0"></div></div>
+ <div class="row"><div><label>Количество повозок</label><input id="tradeWagons" type="number" min="1" step="1" value="1"></div></div>
+ <div id="tradeRouteResult"></div>
+ <div class="muted" style="font-size:11px;margin-top:9px">Выплата — опубликованная сумма для выбранного направления. Учитывай дневной лимит: 3 разрешения на мирный канал и 3 на конфликтный; товар хранится 1 440 минут. Торговая повозка стоит 100 золота, её грузоподъёмность — 7 единиц (слоты: 1 / 5 / 7). Цены и ограничения могут меняться после обновлений.</div>
+</div>
+<div class="panel">
+ <h2>Награда за конкретный груз</h2>
+ <p class="muted" style="font-size:13px">Проверь два частых варианта: купленный товар Братства Синей Соли (платит золотом) и региональные ящики трав (дают саженцы). Выбери груз и пункт назначения — приложение покажет именно его награду.</p>
+ <div class="row"><div><label>Какой груз везём</label><select id="tradeRewardCargo"><option value="bluesalt">Товар Братства Синей Соли — из Гавани</option><option value="diamondHerb">Ящик трав Алмазных берегов — от Наблюдателей</option><option value="gyldenHerb">Ящик трав Руин Гилдана — из Водного Предела</option><option value="astronHerb">Ящик трав Равнин Астрон — из Храма Теневой Тропы</option></select></div><div><label>Куда доставляем</label><select id="tradeRewardTo"></select></div></div>
+ <div class="row"><div><label>Количество грузов</label><input id="tradeRewardQty" type="number" min="1" step="1" value="1"></div><div><label>Количество повозок</label><input id="tradeRewardWagons" type="number" min="1" step="1" value="1"></div></div>
+ <div id="tradeRewardResult" class="trade-result"></div>
+</div>
+<div class="panel">
+ <h2>Обмен материалов между регионами</h2>
+ <p class="muted" style="font-size:13px">Это отдельный тип груза: ты создаёшь торговый товар из своих материалов и сертификата, а на другом посту получаешь материал местной специализации — не золото. Выбери стартовый пост, материал и качество, чтобы увидеть количество на выходе.</p>
+ <div class="row"><div><label>Откуда везём</label><select id="exchangeFrom"></select></div><div><label>Куда везём</label><select id="exchangeTo"></select></div></div>
+ <div class="row"><div id="exchangeSourceTypeWrap" style="display:none"><label>Материал на стартовом посту</label><select id="exchangeSourceType"><option value="archeum">Археум</option><option value="stone">Камень</option></select></div><div><label>Качество</label><select id="exchangeTier"><option value="standard">Стандартное</option><option value="fine">Тонкое (Fine)</option><option value="superior">Превосходное (Superior)</option></select></div><div><label>Количество торговых товаров</label><input id="exchangeQty" type="number" min="1" step="1" value="1"></div></div>
+ <div class="row"><div><label>Количество повозок</label><input id="exchangeWagons" type="number" min="1" step="1" value="1"></div></div>
+ <div id="exchangeResult" class="trade-result"></div>
+</div>
+<div class="panel">
+ <h2>Как работает торговля</h2>
+ <ul style="padding-left:20px;line-height:1.55">
+  <li>Сначала выбери конкретный груз на стартовом посту. Его карточка показывает список пунктов назначения и тип награды: золото, материалы, саженцы или предметы.</li>
+  <li>Купленные товары компании и изготовленные из ресурсов торговые товары — разные грузы. Один маршрут может платить золотом за первый груз и выдавать материалы за второй.</li>
+  <li>Повозка стоит 100 золота; вместимость зависит от веса торгового товара (лимит нагрузки — 7). Сертификат — 20 золота на один товар, если он требуется.</li>
+  <li>Лимит разрешений: 3 в мирном канале и 3 в конфликтном канале в день.</li>
+  <li>Товар с ограниченным сроком действия нужно доставить в течение 24 часов.</li>
+ </ul>
+ <div class="muted" style="font-size:11px">Справочные данные: таблица маршрутов RaidDex (67 грузов и 335 направлений, данные до патча 10.12.2026), справочник Astralia. Это сторонние базы, не официальная публикация XLGAMES. Перед погрузкой сверяй тип награды и сумму в окне продажи игры: оно имеет приоритет при изменении баланса.</div>
+ <div class="actions"><a class="btn" href="https://raiddex.com/en/archeage-chronicles/trade-routes" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;flex:1">Полная база маршрутов ↗</a><a class="btn" href="https://astralia.gg/ru/games/archeage-chronicles/guides/le-commerce" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;flex:1">Гайд по торговле ↗</a></div>
+</div>
+</section>
+<section id="classes" class="view hidden">
+ <div class="panel">
+  <h2>Классы персонажей</h2>
+  <p class="muted">Выбери класс, чтобы посмотреть его стиль боя, сильные и слабые стороны, доступное оружие и рекомендации по характеристикам.</p>
+  <div id="classGrid" class="class-grid"><div class="empty">Загружаем справочник классов…</div></div>
+ </div>
+ <div id="classDetail" class="panel class-detail"><div class="empty">Выбери класс выше.</div></div>
+ <div class="panel">
+  <h3>Что дают основные характеристики</h3>
+  <div class="stat-glossary">
+   <div><b>Сила</b><span>Повышает физическую атаку.</span></div>
+   <div><b>Ловкость</b><span>Повышает шанс критического удара и физическую атаку.</span></div>
+   <div><b>Интеллект</b><span>Повышает магическую атаку.</span></div>
+   <div><b>Телосложение</b><span>Увеличивает здоровье и сопротивление критическим ударам.</span></div>
+   <div><b>Выносливость</b><span>Повышает запас выносливости и защиту.</span></div>
+   <div><b>Талант</b><span>Повышает магическую атаку и нужен для требований к экипировке; с 30-го уровня предмета часто требуется определённое значение.</span></div>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:10px">За каждый уровень персонажа даётся 3 очка характеристик. Очки талантов оружия — отдельная система. Советы по распределению — стартовые ориентиры, а не обязательный билд; проверяй требование к показателю «Талант» у выбранного оружия.</p>
+ </div>
+</section>
+<section id="profile" class="view hidden"><div id="profileBody"></div></section>
+<section id="chronicles" class="view hidden">
+ <div class="panel">
+  <h2>Хроники мира</h2>
+  <p class="muted">Справочник предметов и материалов ArcheAge Chronicles. Ищи по русскому или английскому названию и отбирай предметы по категории.</p>
+  <div class="row"><div><label>Поиск предмета</label><input id="chronicleSearch" type="search" placeholder="Например: железная руда, Wolf Fang…"></div><div><label>Категория предметов</label><select id="chronicleCategory"><option value="all">Все категории</option></select></div></div>
+  <div id="chroniclesStatus" class="notice">Загружаем предметы из каталога…</div>
+  <div id="chronicleList" class="chronicle-list"><div class="empty">Справочник загружается…</div></div>
+ </div>
+ <div class="panel">
+  <h3>О полноте справочника</h3>
+  <p class="muted" style="font-size:12px">В локальном каталоге сейчас 368 предметов и 253 рецепта. Это всё ещё не полный игровой справочник: RaidDex показывает около 2 125 предметов и 333 рецепта. Следующий этап — импортировать недостающие записи партиями, сверяя названия, составы, редкость и источники добычи. Неизвестные места и ингредиенты будут отмечаться отдельно, а не додумываться.</p>
+  <div class="actions"><a class="btn" href="https://archeagedb.cc/database/" target="_blank" rel="noopener noreferrer">Открыть внешний справочник предметов ↗</a></div>
+ </div>
+</section>
+<section id="stones" class="view hidden">
+ <div class="panel">
+  <h2>Лунные камни и гнёзда</h2>
+  <p class="muted">Lunastones выбираются по типу экипировки (Weapon / Armor / Accessory). Lunagems — отдельно по форме гнезда (circular / square / triangular). Эти две системы совместимости не смешиваются.</p>
+  <div class="row"><div><label>Поиск камня</label><input id="stoneSearch" type="search" placeholder="Название, характеристика или предмет…"></div><div><label>Тип записи</label><select id="stoneType"><option value="all">Все</option><option value="lunastone">Lunastones</option><option value="lunagem">Lunagems</option></select></div></div>
+  <div class="row"><div><label>Тип экипировки Lunastone</label><select id="stoneSocket"><option value="all">Все</option><option value="Weapon">Оружие</option><option value="Armor">Броня</option><option value="Accessory">Аксессуар</option></select></div><div><label>Форма Lunagem</label><select id="stoneShape"><option value="all">Все</option><option value="circular">Круглая</option><option value="square">Квадратная</option><option value="triangular">Треугольная</option></select></div><div><label>Статус проверки</label><select id="stoneStatus"><option value="all">Все</option><option value="verified">Проверено</option><option value="pending_crosscheck">Нужна сверка</option><option value="metadata_only">Только метаданные</option></select></div></div>
+  <div id="stonesStatus" class="notice">Загружаем справочник камней…</div>
+  <div id="stoneList" class="stone-list"><div class="empty">Справочник загружается…</div></div>
+ </div>
+ <div class="panel">
+  <h3>Как учитываются встроенные камни</h3>
+  <p class="muted" style="font-size:12px">У предмета хранится ссылка на начальный камень, а у камня — обратная ссылка на предметы. Это одна и та же встроенная руна, а не два эффекта. В расчёте персонажа её характеристика должна учитываться ровно один раз. Диапазон показывает возможный бросок; фактическое значение нужно будет вводить отдельно.</p>
+  <p class="muted" style="font-size:12px">Локальная база частичная: новые записи со статусом «Нужна сверка» показываются отдельно и не считаются полностью подтверждёнными.</p>
+ </div>
+</section>
+<section id="news" class="view hidden">
+<div class="panel">
+  <div class="row" style="align-items:center">
+    <div><h2 style="margin:0">Новости ArcheAge Chronicles</h2><div class="muted" style="font-size:12px;margin-top:5px">Официальные публикации XLGAMES · автоматический архив</div></div>
+    <button id="refreshNews" type="button">Обновить</button>
+  </div>
+  <div id="newsStatus" class="news-status">Загружаем архив официальных объявлений…</div>
+  <div class="news-toolbar"><input id="newsSearch" type="search" placeholder="Поиск по названию…"></div>
+  <div id="newsList" class="news-list"><div class="empty">Новости загружаются…</div></div>
+  <div class="news-status" style="margin-top:12px">Показываются заголовки, даты и ссылки на оригиналы. Тексты и изображения разработчиков не копируются в калькулятор.</div>
+  <div class="actions"><a class="btn" href="https://steamcommunity.com/app/3218230/allnews/" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;flex:1">Открыть полный архив Steam</a><a class="btn" href="https://archeagechronicles.xlgames.com/en/" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;flex:1">Сайт XLGAMES</a></div>
+</div>
+</section>
+</main>
+<footer>Фанатский помощник • Неофициальный проект сообщества</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let socketStoneData=null,expandedSocketStoneId=null;
+if(window.AndroidBridge?.checkForUpdate){$("appUpdatePanel").classList.remove("hidden");$("appCheckUpdate").onclick=()=>AndroidBridge.checkForUpdate();}
+const AAC_ADMIN_BUILD=!!window.AndroidBridge?.isAdminBuild?.();
+const recipeAdminPanel=$("recipeAdminPanel");
+if(recipeAdminPanel)recipeAdminPanel.classList.toggle("hidden",!AAC_ADMIN_BUILD);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;e.preventDefault();const id=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));if(id==="news")loadNews();if(id==="trade")initTrade();if(id==="classes")renderClasses();if(id==="chronicles")renderChronicles();if(id==="stones")loadSocketStones();});
+const TRADE_POSTS=[
+ {id:"seaglass",name:"Гавань Стеклянного моря",en:"Seaglass Harbor",region:"Алмазные берега",company:"Братство Синей Соли",companyEn:"Bluesalt Brotherhood",pays:"Древесина",goods:"Товар Братства Синей Соли (Bluesalt Brotherhood Trade Goods); мешок очищенного ячменя (Refined Barley Sack); торговые товары из стандартной, тонкой и превосходной древесины (Standard / Fine / Superior Lumber Trade Goods); кейс наследия старого гладиатора (Old Gladiator’s Legacy Case); кейс молота Шатигона (Shatigon’s Hammer Case); сундук заряженной молнии (Charged Lightning Chest); коробка приправ Михелана (Michelan’s Gourmet Seasoning Box); связка натурального грубого меха (Natural Crude Fur Bundle); связка переработанной ткани (Recycled Cloth Bundle); сверкающий набор камней закалки оружия (Brilliant Weapon Tempering Stone Bundle)"},
+ {id:"watcher",name:"Торговый пост Наблюдателей",en:"Watcher's Trading Post",region:"Алмазные берега",company:"Братство Синей Соли",companyEn:"Bluesalt Brotherhood",pays:"Добавки",goods:"Ящик трав Алмазных берегов (Diamond Shores Herb Box); торговые товары из стандартных, тонких и превосходных добавок (Standard / Fine / Superior Additive Trade Goods); кейс брони Авангарда (Vanguard Armor Case); сундук закалённых железных пластин (Tempered Iron Plating Chest); ящик знаков батальона леопардов (Captured Leopard Battalion Mark Crate); ящик очищенных от ржавчины компасов (Rust-Cleaned Compass Crate); набор слабых камней закалки оружия (Faint Weapon Tempering Stone Bundle)"},
+ {id:"waterdrift",name:"Водный Предел",en:"Waterdrift",region:"Руины Гилдана",company:"Синдикат Ястреба Тени",companyEn:"Shadowhawk Syndicate",pays:"Слитки",goods:"Товар Синдиката Ястреба Тени (Shadowhawk Syndicate Trade Goods); ящик золотых маринованных овощей (Golden Pickled Vegetable Crate); торговые товары из стандартных, тонких и превосходных слитков (Standard / Fine / Superior Ingot Trade Goods); кейс Воющего песка (Howling Sandstorm Case); сундук спокойного ветра (Tranquil Wind Chest); ящик трав Руин Гилдана (Gylden Ruins Herb Box); ящик запечатанных фрагментов души (Sealed Soul Fragment Crate); ящик знаков батальона гаргулий (Captured Gargoyle Battalion Mark Crate); связка ярких камней закалки оружия (Vivid Weapon Tempering Stone Bundle)"},
+ {id:"jubilant",name:"Деревня Ликующая",en:"Jubilant Village",region:"Руины Гилдана",company:"Синдикат Ястреба Тени",companyEn:"Shadowhawk Syndicate",pays:"Кожа",goods:"Товар Синдиката Ястреба Тени (Shadowhawk Syndicate Trade Goods); ящик зернового спирта (Grain Spirits Crate); торговые товары из стандартной, тонкой и превосходной кожи (Standard / Fine / Superior Leather Trade Goods); кейс рога созвездия (Constellation Horn Case); кейс проклятия Гильденлорда (Gyldenlord’s Curse Case); сундук сжатого огня (Compressed Fire Chest); ящик закалённых клыков (Hardened Fang Crate); ящик знаков батальона ликанов (Captured Lycaon Battalion Mark Crate); набор слабых камней закалки брони (Faint Armor Tempering Stone Bundle); ящик трёхцветного снежного образца (Tri-Color Snow Specimen Box)"},
+ {id:"stargazer",name:"Поселение Звездочётов",en:"Stargazer",region:"Равнины Астрон",company:"Общество антикваров",companyEn:"Antiquary Society",pays:"Текстиль",goods:"Товар Общества антикваров (Antiquary Society Trade Goods); мешок крахмала (Starch Sack); торговые товары из стандартного, тонкого и превосходного текстиля (Standard / Fine / Superior Textile Trade Goods); кейс основ эльфийской медитации (Foundations of Elven Meditation Case); сундук дремлющего льда (Dormant Ice Chest); кейс катализатора тёмной магии (Dark Sorcery Catalyst Case); ящик покрытой инеем чешуи (Frosted Scale Crate); ящик памятных вещей солдата (Recovered Soldier Keepsake Crate); набор ярких камней закалки брони (Vivid Armor Tempering Stone Bundle)"},
+ {id:"shadowpath",name:"Храм Теневой Тропы",en:"Shadowpath Temple",region:"Равнины Астрон",company:"Общество антикваров",companyEn:"Antiquary Society",pays:"Археум или камень",goods:"Ящик радужного фруктового джема (Rainbow Fruit Jam Crate); торговые товары из стандартного, необычного и превосходного археума (Standard / Uncommon / Superior Archeum Trade Goods); торговые товары из стандартного, тонкого и превосходного камня (Standard / Fine / Superior Stone Trade Goods); кейс Цельтака Вечного Кошмара (Eternal Nightmare Celtak Case); сундук очищенного яда (Refined Poison Chest); ящик трав Равнин Астрон (Astron Plains Herb Box); ящик очищенных ритуальных масок (Purified Ritual Mask Crate); мешок переработанного металлолома (Recycled Scrap Metal Sack); набор сверкающих камней закалки брони (Brilliant Armor Tempering Stone Bundle)"}
+];
+const TRADE_ROUTES=[
+ ["jubilant","seaglass",60007,"Ящик зернового спирта",80],["jubilant","shadowpath",69239,"Ящик зернового спирта",80],["jubilant","stargazer",64623,"Ящик зернового спирта",80],["jubilant","watcher",55391,"Ящик зернового спирта",80],["jubilant","waterdrift",60007,"Ящик зернового спирта",80],
+ ["seaglass","jubilant",317206,"Коробка приправ Михелана",1000],["seaglass","shadowpath",390404,"Коробка приправ Михелана",1000],["seaglass","stargazer",366006,"Коробка приправ Михелана",1000],["seaglass","watcher",268405,"Коробка приправ Михелана",1000],["seaglass","waterdrift",341604,"Коробка приправ Михелана",1000],
+ ["shadowpath","jubilant",68345,"Ящик радужного фруктового джема",80],["shadowpath","seaglass",75415,"Ящик радужного фруктового джема",80],["shadowpath","stargazer",56561,"Ящик радужного фруктового джема",80],["shadowpath","watcher",70702,"Ящик радужного фруктового джема",80],["shadowpath","waterdrift",63632,"Ящик радужного фруктового джема",80],
+ ["stargazer","jubilant",59074,"Мешок крахмала",200],["stargazer","seaglass",65639,"Мешок крахмала",200],["stargazer","shadowpath",52511,"Мешок крахмала",200],["stargazer","watcher",61263,"Мешок крахмала",200],["stargazer","waterdrift",54699,"Мешок крахмала",200],
+ ["watcher","jubilant",13550,"Набор слабых камней закалки оружия",80],["watcher","seaglass",13460,"Набор слабых камней закалки оружия",80],["watcher","shadowpath",13700,"Набор слабых камней закалки оружия",80],["watcher","stargazer",null,"Награда материалами",80],["watcher","waterdrift",null,"Награда материалами",80],
+ ["waterdrift","jubilant",52578,"Ящик золотых маринованных овощей",80],["waterdrift","seaglass",56623,"Ящик золотых маринованных овощей",80],["waterdrift","shadowpath",54600,"Ящик золотых маринованных овощей",80],["waterdrift","stargazer",50556,"Ящик золотых маринованных овощей",80],["waterdrift","watcher",54600,"Ящик золотых маринованных овощей",80]
+];
+const TRADE_REWARD_CARGO={
+ bluesalt:{name:"Товар Братства Синей Соли",from:"seaglass",kind:"gold",buyCost:1800,rewards:{watcher:2070,waterdrift:2520,jubilant:2340,stargazer:2700,shadowpath:2880},note:"Купленный товар компании. Гавань Стеклянного моря → Торговый пост Наблюдателей даёт 2 070 золота за груз до вычета цены покупки и аренды повозки."},
+ diamondHerb:{name:"Ящик трав Алмазных берегов",from:"watcher",kind:"items",buyCost:1000,rewards:{seaglass:"6 саженцев арбуза",waterdrift:"12 саженцев капусты",jubilant:"12 саженцев кукурузы",stargazer:"6 саженцев пшеницы",shadowpath:"6 саженцев дыни"},note:"Вместо золота выдаёт саженцы. В Гавани Стеклянного моря — 6 саженцев арбуза за один ящик."},
+ gyldenHerb:{name:"Ящик трав Руин Гилдана",from:"waterdrift",kind:"items",buyCost:1000,rewards:{seaglass:"6 саженцев арбуза",watcher:"12 саженцев тыквы",jubilant:"12 саженцев кукурузы",stargazer:"6 саженцев пшеницы",shadowpath:"6 саженцев дыни"},note:"Вместо золота выдаёт саженцы; набор зависит от пункта назначения."},
+ astronHerb:{name:"Ящик трав Равнин Астрон",from:"shadowpath",kind:"items",buyCost:1000,rewards:{seaglass:"6 саженцев арбуза",watcher:"12 саженцев тыквы",waterdrift:"12 саженцев капусты",jubilant:"12 саженцев кукурузы",stargazer:"6 саженцев пшеницы"},note:"Вместо золота выдаёт саженцы; набор зависит от пункта назначения."}
+};
+let tradeInitialized=false;
+function tradePost(id){return TRADE_POSTS.find(p=>p.id===id)}
+function initTrade(){
+ if(!tradeInitialized){
+  const options=TRADE_POSTS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join("");
+  ["tradeFrom","tradeTo","exchangeFrom","exchangeTo","tradeRewardTo"].forEach(id=>$(id).innerHTML=options);
+  $("tradeFrom").value="seaglass";$("tradeTo").value="shadowpath";$("exchangeFrom").value="seaglass";$("exchangeTo").value="stargazer";$("tradeRewardCargo").value="bluesalt";$("tradeRewardTo").value="watcher";
+  $("tradePosts").innerHTML=TRADE_POSTS.map(p=>'<button type="button" class="trade-post" data-trade-post="'+p.id+'"><strong>'+esc(p.name)+'</strong><span>'+esc(p.region)+'</span><small>За материальные торговые товары выдаёт: '+esc(p.pays)+'</small><span class="trade-post-hint">Нажми, чтобы открыть описание ниже</span></button>').join("")+$("tradePostDetail").outerHTML;
+  $("tradePosts").onclick=e=>{const b=e.target.closest("[data-trade-post]");if(b)renderTradePost(b.dataset.tradePost)};
+  ["tradeFrom","tradeTo","tradeQty","tradeIngredientCost","tradeWagons"].forEach(id=>$(id).addEventListener("input",renderTradeRoute));
+  ["tradeFrom","tradeTo"].forEach(id=>$(id).onchange=renderTradeRoute);
+  ["tradeRewardCargo","tradeRewardTo","tradeRewardQty","tradeRewardWagons"].forEach(id=>$(id).addEventListener("input",renderTradeReward));
+  ["tradeRewardCargo","tradeRewardTo"].forEach(id=>$(id).addEventListener("change",renderTradeReward));
+  ["exchangeFrom","exchangeTo","exchangeTier","exchangeQty","exchangeWagons","exchangeSourceType"].forEach(id=>$(id).addEventListener("input",renderExchange));
+  ["exchangeFrom","exchangeTo","exchangeTier","exchangeSourceType"].forEach(id=>$(id).addEventListener("change",renderExchange));
+  tradeInitialized=true;renderTradePost("seaglass");renderTradeBestRoutes();
+ }
+ renderTradeRoute();renderExchange();renderTradeReward();
+}
+function renderTradePost(id){
+ const p=tradePost(id);if(!p)return;
+ const detail=$("tradePostDetail"),card=document.querySelector('[data-trade-post="'+id+'"]');
+ if(card&&detail)card.insertAdjacentElement("afterend",detail);
+ document.querySelectorAll("[data-trade-post]").forEach(b=>b.classList.toggle("selected",b.dataset.tradePost===id));
+ detail.classList.remove("empty");
+ const goodsList=p.goods.split(";").map(x=>x.trim()).filter(Boolean).map(x=>"<li>"+esc(x)+"</li>").join("");
+ detail.innerHTML='<div class="trade-detail-head"><span class="pill">'+esc(p.region)+'</span><h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.en)+'</div></div><div class="trade-detail-grid"><div><small>Торговая компания</small><strong>'+esc(p.company)+'</strong><span class="muted">'+esc(p.companyEn)+'</span></div><div><small>Что этот пост выдаёт за материальные торговые товары</small><strong>'+esc(p.pays)+'</strong><span class="muted">Это тип материала на выходе для специальных материальных грузов, не награда за любой товар.</span></div></div><h4>Ассортимент этой точки</h4><ul class="trade-goods-list">'+goodsList+'</ul><p class="trade-reward-note">У каждого груза свой список пунктов назначения и своя награда. Один и тот же пост может платить золотом за купленный товар компании, но выдавать саженцы или материалы за другой груз. Перед погрузкой сверяй конкретный товар и награду в окне продажи.</p>';
+}
+function renderTradeBestRoutes(){
+ const best=[
+  ["Коробка приправ Михелана","Гавань Стеклянного моря → Храм Теневой Тропы",390404,1000],
+  ["Коробка приправ Михелана","Гавань Стеклянного моря → Поселение Звездочётов",366006,1000],
+  ["Коробка приправ Михелана","Гавань Стеклянного моря → Водный Предел",341604,1000],
+  ["Коробка приправ Михелана","Гавань Стеклянного моря → Деревня Ликующая",317206,1000],
+  ["Коробка приправ Михелана","Гавань Стеклянного моря → Торговый пост Наблюдателей",268405,1000],
+  ["Ящик радужного фруктового джема","Храм Теневой Тропы → Гавань Стеклянного моря",75415,80],
+  ["Ящик радужного фруктового джема","Храм Теневой Тропы → Торговый пост Наблюдателей",70702,80],
+  ["Ящик зернового спирта","Деревня Ликующая → Храм Теневой Тропы",69239,80],
+  ["Ящик радужного фруктового джема","Храм Теневой Тропы → Деревня Ликующая",68345,80],
+  ["Мешок крахмала","Поселение Звездочётов → Гавань Стеклянного моря",65639,200]
+ ];
+ $("tradeBestRoutes").innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Торговый товар и направление</th><th class="num">Выплата</th><th class="num">После сборов*</th></tr></thead><tbody>'+best.map(x=>'<tr><td><b>'+esc(x[0])+'</b><br><span class="muted">'+esc(x[1])+'</span></td><td class="num">'+x[2].toLocaleString("ru-RU")+'</td><td class="num good">'+(x[2]-x[3]-20-100).toLocaleString("ru-RU")+'</td></tr>').join("")+'</tbody></table></div><p class="muted" style="font-size:10px;margin:7px 0 0">* После упаковки, сертификата и одной повозки; до стоимости ингредиентов. Цифры сверены с таблицей маршрутов RaidDex, 17.12.2026.</p>';
+}
+function renderTradeRoute(){
+ const from=$("tradeFrom").value,to=$("tradeTo").value;
+ if(from===to){$("tradeRouteResult").innerHTML='<div class="empty">Выбери разные торговые точки.</div>';return}
+ const r=TRADE_ROUTES.find(x=>x[0]===from&&x[1]===to);
+ if(!r){$("tradeRouteResult").innerHTML='<div class="empty">Для этого направления нет подтверждённой суммы выплаты в справочнике. Проверь награду в игре.</div>';return}
+ const p1=tradePost(from),p2=tradePost(to);
+ if(r[2]===null){$("tradeRouteResult").innerHTML='<div class="trade-result"><span class="pill">Награда предметами или материалами</span><h3>'+esc(r[3])+'</h3><p>'+esc(p1.name)+' → '+esc(p2.name)+'</p><p class="muted">В таблице не указана универсальная золотая выплата. Выбери конкретный груз в блоке «Награда за конкретный груз» или проверь карточку груза в игре.</p></div>';return}
+ const qty=Math.max(1,Math.floor(Number($("tradeQty").value)||1)),ingredient=Math.max(0,Number($("tradeIngredientCost").value)||0),wagons=Math.max(1,Math.floor(Number($("tradeWagons").value)||1));
+ const payout=r[2]*qty,packing=r[4]*qty,cert=20*qty,wagon=100*wagons,net=payout-packing-cert-wagon-ingredient*qty;
+ $("tradeRouteResult").innerHTML='<div class="trade-result"><span class="pill">Лучший известный груз за золото · '+qty+' шт.</span><div class="trade-gold">'+payout.toLocaleString("ru-RU")+' золота</div><strong>'+esc(r[3])+'</strong><p>'+esc(p1.name)+' → '+esc(p2.name)+'</p><div class="trade-stats"><div><small>Упаковка</small><b>'+packing.toLocaleString("ru-RU")+' зол.</b></div><div><small>Сертификаты</small><b>'+cert.toLocaleString("ru-RU")+' зол.</b></div><div><small>Повозки ('+wagons+' шт.)</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div><div><small>Ингредиенты</small><b>'+(ingredient*qty).toLocaleString("ru-RU")+' зол.</b></div></div><div class="trade-gold '+(net>=0?"good":"bad")+'">Остаток после указанных расходов: '+net.toLocaleString("ru-RU")+' зол.</div><p class="muted" style="font-size:11px">Это лучший опубликованный вариант именно для получения золота на данном направлении, а не награда за любой груз. Расчёт вычитает упаковку, сертификаты, аренду повозок и указанную тобой себестоимость ингредиентов. Не включает прочие расходы и не заменяет проверку конкретного товара в игре.</p></div>';
+}
+function renderTradeReward(){
+ const cargo=TRADE_REWARD_CARGO[$("tradeRewardCargo").value],to=$("tradeRewardTo").value;if(!cargo)return;
+ const qty=Math.max(1,Math.floor(Number($("tradeRewardQty").value)||1)),wagons=Math.max(1,Math.floor(Number($("tradeRewardWagons").value)||1)),from=tradePost(cargo.from),dest=tradePost(to);
+ if(to===cargo.from){$("tradeRewardResult").innerHTML='<span class="pill">Нельзя продать в том же посту</span><p>'+esc(cargo.name)+' создаётся или покупается в точке «'+esc(from.name)+'». Выбери другой пункт назначения.</p>';return}
+ const reward=cargo.rewards[to];
+ if(!reward){$("tradeRewardResult").innerHTML='<span class="pill">Нет подтверждённой награды для этого направления</span><p>'+esc(cargo.name)+' · '+esc(from.name)+' → '+esc(dest.name)+'</p><p class="trade-reward-note">В доступной таблице для этой пары нет записи. Не будем подставлять предполагаемую награду — проверь окно продажи в игре.</p>';return}
+ const purchase=cargo.buyCost*qty,wagon=100*wagons;
+ if(cargo.kind==="gold"){
+  const payout=reward*qty,net=payout-purchase-wagon;
+  $("tradeRewardResult").innerHTML='<span class="pill">Награда золотом</span><div class="trade-gold">'+payout.toLocaleString("ru-RU")+' золота</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена груза ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок ('+wagons+' шт.)</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><div class="trade-gold '+(net>=0?"good":"bad")+'">Остаток после покупки и аренды: '+net.toLocaleString("ru-RU")+' зол.</div><p class="trade-reward-note">'+esc(cargo.note)+' Остаток не учитывает дополнительные расходы и возможные изменения цен в игре.</p>';
+ }else{
+  const outputs=String(reward).replace(/^(d+)/,m=>String(Number(m)*qty));
+  $("tradeRewardResult").innerHTML='<span class="pill">Награда предметами · без золотой выплаты</span><div class="trade-gold">'+esc(outputs)+'</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена грузов ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><p class="trade-reward-note">'+esc(cargo.note)+' Это награда саженцами, а не золотом. Проверь итоговое количество в окне продажи: игровые значения могут изменяться.</p>';
+ }
+}
+function renderExchange(){
+ const from=$("exchangeFrom").value,to=$("exchangeTo").value,tier=$("exchangeTier").value,qty=Math.max(1,Math.floor(Number($("exchangeQty").value)||1));
+ const cfg={standard:{units:9,fee:80,label:"Стандартный"},fine:{units:3,fee:200,label:"Тонкий"},superior:{units:1,fee:1000,label:"Превосходный"}};
+ const materialNames={lumber:"древесина",additive:"добавка",ingot:"слиток",leather:"кожа",textile:"текстиль",stone:"камень",archeum:"археум"};
+ const routes={
+  seaglass:{watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
+  watcher:{seaglass:"lumber",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"stone"},
+  waterdrift:{seaglass:"lumber",watcher:"additive",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
+  jubilant:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",stargazer:"textile",shadowpath:"stone"},
+  stargazer:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",shadowpath:"stone"},
+  shadowpath:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}
+ };
+ const isShadowpath=from==="shadowpath";
+ $("exchangeSourceTypeWrap").style.display=isShadowpath?"block":"none";
+ const sourceType=isShadowpath?$("exchangeSourceType").value:"";
+ const sourceMaterial=isShadowpath?sourceType:({seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}[from]||"");
+ $("exchangeTier").querySelector('option[value="fine"]').textContent=isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":"Тонкий (Fine)";
+ if(from===to){$("exchangeResult").innerHTML='<div class="empty">Для обмена выбери две разные точки.</div>';return}
+ const target=routes[from]?.[to];
+ if(!target){$("exchangeResult").innerHTML='<div class="empty">Для этой пары постов нет подтверждённого маршрута обмена.</div>';return}
+ const c=cfg[tier],a=tradePost(from),b=tradePost(to),cert=qty*20,wagons=Math.max(1,Math.floor(Number($("exchangeWagons").value)||1)),wagon=100*wagons,total=c.fee*qty+cert+wagon;
+ const sourceLabel=materialNames[sourceMaterial],targetLabel=materialNames[target],outputQty=qty*c.units;
+ const sourceTierLabel=tier==="fine"&&isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":c.label;
+ const outputTierLabel=c.label,qualityName=tier==="standard"?"Стандартное":tier==="fine"?"Тонкое":"Превосходное";
+ $("exchangeResult").innerHTML='<div class="trade-result"><span class="pill">Подтверждённый обмен материалами</span><div class="trade-gold">'+outputQty.toLocaleString("ru-RU")+' ед.</div><strong>На выходе: '+outputQty.toLocaleString("ru-RU")+' ед. материала «'+esc(targetLabel)+'» · качество: '+esc(qualityName.toLowerCase())+'</strong><p>'+esc(a.name)+' → '+esc(b.name)+'</p><p>Торговый товар: '+esc(sourceTierLabel)+' материал «'+esc(sourceLabel)+'» · результат: '+esc(outputTierLabel)+' материал «'+esc(targetLabel)+'»</p><div class="trade-stats"><div><small>Торговых товаров</small><b>'+qty+'</b></div><div><small>Материал на выходе</small><b>'+outputQty.toLocaleString("ru-RU")+' ед.</b></div><div><small>Упаковка</small><b>'+(c.fee*qty).toLocaleString("ru-RU")+' зол.</b></div><div><small>Сертификаты</small><b>'+cert.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол. · '+wagons+' шт.</b></div><div><small>Фиксированные расходы</small><b>'+total.toLocaleString("ru-RU")+' зол.</b></div></div><p class="muted" style="font-size:11px">Норма на один торговый товар: 9 стандартных, 3 тонких/необычных или 1 превосходный материал. Суммы и типы материалов взяты из таблиц маршрутов RaidDex; стоимость исходных материалов и возможные дополнительные расходы не включены. Проверь актуальность рецепта в игре перед упаковкой.</p></div>';
+}
+let newsItems=[];
+let newsLoaded=false;
+function safeNewsUrl(value){
+ try{const url=new URL(String(value||""));return url.protocol==="https:"?url.href:"#"}
+ catch(_){return "#"}
+}
+function renderNews(){
+ const query=($("newsSearch")?.value||"").trim().toLocaleLowerCase("ru");
+ const filtered=newsItems.filter(n=>String(n.title||"").toLocaleLowerCase("ru").includes(query));
+ $("newsList").innerHTML=filtered.length?filtered.map(n=>{
+  const date=Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString("ru-RU"):"Дата неизвестна";
+  return '<article class="news-card"><div class="news-meta"><span>'+esc(date)+'</span><span>'+esc(n.source||"Steam · XLGAMES")+'</span></div><h3>'+esc(n.title)+'</h3><a href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer">Открыть оригинальную публикацию ↗</a></article>';
+ }).join(""):'<div class="empty">По этому запросу новости не найдены.</div>';
+}
+async function loadNews(force=false){
+ if(newsLoaded&&!force){renderNews();return}
+ $("newsStatus").textContent="Проверяем архив официальных объявлений…";
+ $("newsList").innerHTML='<div class="empty">Загружаем публикации…</div>';
+ try{
+  const archiveUrls=window.AndroidBridge?.isNativeApp?.()
+    ?["https://raw.githubusercontent.com/gameakonit-sys/chronicles-calculator/main/web/news.json",new URL("news.json",document.baseURI).href]
+    :[new URL("news.json",document.baseURI).href];
+   let response=null;
+   for(const url of archiveUrls){try{const candidate=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});if(candidate.ok){response=candidate;break}}catch(error){console.warn("News source unavailable",url,error)}}
+   if(!response)throw new Error("News archive unavailable");
+  const archive=await response.json();
+  newsItems=Array.isArray(archive.items)?archive.items:[];
+  newsLoaded=true;renderNews();
+  const updated=archive.fetchedAt?new Date(archive.fetchedAt).toLocaleString("ru-RU"):"ещё не запускалось";
+  $("newsStatus").textContent=newsItems.length+" публикаций в архиве · последнее обновление: "+updated+". Архив хранит только сведения и ссылки на официальные публикации.";
+ }catch(error){
+  $("newsStatus").textContent="Не удалось загрузить архив. Проверь подключение к интернету и попробуй ещё раз.";
+  $("newsList").innerHTML='<div class="empty">Архив временно недоступен.</div>';
+  console.warn("News archive load failed",error);
+ }
+}
+$("refreshNews").onclick=()=>loadNews(true);
+$("newsSearch").oninput=renderNews;
+const CATS=["Металлы и руды","Камни и кристаллы","Археум","Древесина","Кожа","Ткани","Добавки","Костные материалы","Ресурсы животных и боссов","Оружие","Броня","Аксессуары","Рюкзаки","Планеры","Инструменты","Расходники","Еда","Улучшение экипировки","Камни заточки","Постройки и станции","Чертежи","Материалы для построек","Мебель и украшения","Торговые товары","Прочее"];
+const Q=["Обычный","Стандартный","Качественный","Превосходный","Легендарный"];
+const QCLS=["q0","q1","q2","q3"];
+let data=(()=>{try{const v=JSON.parse(localStorage.getItem("aac_data")||'{"stock":[],"recipes":[]}');return v&&Array.isArray(v.stock)&&Array.isArray(v.recipes)?{...v,items:Array.isArray(v.items)?v.items:[]}:{stock:[],recipes:[],items:[]}}catch(e){console.warn("Повреждённые локальные данные AAC; запущено пустое хранилище",e);return {stock:[],recipes:[]}}})();
+let draft=[];
+let classCatalog=[],expandedClassId="warrior",expandedChronicleIndex=-1;
+function save(){localStorage.setItem("aac_data",JSON.stringify(data));renderStock();renderRecipes();fillRecipeSelect()}
+function fillSelect(id,arr){$(id).innerHTML=arr.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}
+["sCat","rCat"].forEach(id=>fillSelect(id,CATS));
+["sQuality","rQuality","iQuality"].forEach(id=>fillSelect(id,Q));
+["sQuality","rQuality","iQuality"].forEach(id=>$(id).insertAdjacentHTML("afterbegin",'<option value="none">Не применяется</option>'));
+["sQuality","rQuality","iQuality"].forEach(id=>$(id).value="0");
+function readQuality(id){return $(id).value==="none"?null:Number($(id).value)}
+function key(n,q,u){return [n.trim().toLowerCase(),q,u].join("|")}
+function addStock(){
+ const name=$("sName").value.trim(), qty=Number($("sQty").value), cat=CATS[+$("sCat").value], unit=$("sUnit").value;let quality=readQuality("sQuality");
+ if(!name||!Number.isFinite(qty)||qty<0){alert("Укажи название и корректное количество.");return}
+ const meta=itemMeta(name);if(meta&&Object.prototype.hasOwnProperty.call(meta,"quality"))quality=meta.quality;
+ let x=data.stock.find(x=>key(x.name,x.quality??null,x.unit)===key(name,quality,unit));
+ if(x){x.qty=qty;x.category=cat;x.rarity=(meta&&meta.rarity)||x.rarity||null}else data.stock.push({name,qty,category:cat,quality,rarity:(meta&&meta.rarity)||null,unit});
+ $("sQty").value="";save();
+}
+$("addStock").onclick=addStock;
+function renderStock(){
+ const q=$("stockSearch").value.toLowerCase(),list=data.stock.filter(x=>(x.name+" "+x.category).toLowerCase().includes(q)).sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
+ $("stockList").innerHTML=list.length?list.map(x=>{const meta=itemMeta(x.name),rarity=x.rarity||(meta&&meta.rarity)||null;return '<div class="item"><div class="ingredient-heading">'+itemIcon(x.name,meta&&meta.originalName)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(materialInfo(x.quality??null,rarity))+'</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="qty">'+fmt(x.qty)+' '+esc(x.unit)+'</span><button data-delstock="'+encodeURIComponent(key(x.name,x.quality??null,x.unit))+'" class="danger">×</button></div></div>'}).join(""):'<div class="empty">Склад пока пуст. Добавь первый ресурс.</div>';
+ document.querySelectorAll("[data-delstock]").forEach(b=>b.onclick=()=>{let k=decodeURIComponent(b.dataset.delstock);data.stock=data.stock.filter(x=>key(x.name,x.quality??null,x.unit)!==k);save()});
+}
+$("stockSearch").oninput=renderStock;
+$("addIngredient").onclick=()=>{
+ let name=$("iName").value.trim(),qty=Number($("iQty").value);
+ if(!name||!Number.isFinite(qty)||qty<=0){alert("Укажи ингредиент и количество больше нуля.");return}
+ draft.push({name,qty,quality:readQuality("iQuality"),unit:$("iUnit").value});
+ $("iName").value="";$("iQty").value="";renderDraft();
+};
+function renderDraft(){$("ingredientDraft").innerHTML=draft.length?draft.map((x,i)=>`<div class="item"><span>${esc(x.name)} · ${qualityLabel(x.quality)} — ${fmt(x.qty)} ${esc(x.unit)}</span><button data-draft="${i}" class="danger">×</button></div>`).join(""):"Ингредиенты пока не добавлены.";document.querySelectorAll("[data-draft]").forEach(b=>b.onclick=()=>{draft.splice(+b.dataset.draft,1);renderDraft()})}
+$("saveRecipe").onclick=()=>{if(!AAC_ADMIN_BUILD){alert("Добавление рецептов доступно только в сборке владельца.");return}
+ let name=$("rName").value.trim(),yieldQty=Number($("rYield").value);
+ if(!name||!draft.length||yieldQty<=0){alert("Нужны название, количество результата и хотя бы один ингредиент.");return}
+ data.recipes.push({id:crypto.randomUUID(),name,category:CATS[+$("rCat").value],quality:+$("rQuality").value,yieldQty,unit:$("rUnit").value,ingredients:draft});
+ draft=[];$("rName").value="";renderDraft();save();
+};
+$("clearRecipe").onclick=()=>{draft=[];$("rName").value="";renderDraft()};
+function recipeCatalogKey(r){
+ return [r.originalName||r.name,r.station||"",Number(r.professionLevel)||1,Number(r.yieldQty)||1,Number(r.costGold)||0].join("::");
+}
+async function loadStarterCatalog(){
+ try{
+  const nativeApp=!!window.AndroidBridge?.isNativeApp?.();
+  const catalogUrls=nativeApp
+   ?["https://raw.githubusercontent.com/gameakonit-sys/chronicles-calculator/main/web/catalog.json?v="+Date.now(),new URL("catalog.json",document.baseURI).href]
+   :[new URL("catalog.json",document.baseURI).href];
+  let response=null;
+  for(const url of catalogUrls){
+   try{const candidate=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});if(candidate.ok){response=candidate;break}}
+   catch(error){console.warn("Catalog source unavailable",url,error)}
+  }
+  if(!response)throw new Error("Не удалось загрузить актуальный или встроенный каталог");
+  const catalog=await response.json();
+  let added=0,updated=0;
+  data.items=Array.isArray(catalog.items)?catalog.items:[];
+  classCatalog=Array.isArray(catalog.classes)?catalog.classes:[];
+  data.stock.forEach(s=>{const m=itemMeta(s.name);if(m&&Object.prototype.hasOwnProperty.call(m,"quality")){s.quality=m.quality;s.rarity=m.rarity||s.rarity||null}});
+  catalog.recipes.forEach(r=>{
+   const index=data.recipes.findIndex(x=>recipeCatalogKey(x)===recipeCatalogKey(r));
+   if(index<0){data.recipes.push({...r,id:crypto.randomUUID()});added++}
+   else if(r.originalName){data.recipes[index]={...data.recipes[index],...r,id:data.recipes[index].id};updated++}
+  });
+  save();localStorage.setItem("aac_catalog_loaded","2026-12-18-v15");
+  $("catalogStatus").textContent="Каталог загружен: "+data.recipes.length+" рецептов. Добавлено: "+added+". Обновлено: "+updated+". Русские названия — рабочие переводы; оригиналы показаны ниже.";
+  renderRecipes();fillRecipeSelect();renderStock();showCraftRecipe();renderClasses();renderChronicleCategories();renderChronicles();
+ }catch(e){$("catalogStatus").textContent="Ошибка загрузки каталога: "+e.message}
+}
+
+async function loadSocketStones(){
+ const status=$("stonesStatus"),list=$("stoneList");
+ if(socketStoneData){renderSocketStones();return}
+ if(status)status.textContent="Загружаем локальную базу Lunastones и Lunagems…";
+ const nativeApp=!!window.AndroidBridge?.isNativeApp?.();
+ const urls=nativeApp
+  ?["https://raw.githubusercontent.com/gameakonit-sys/chronicles-calculator/main/web/socket-stones.json?v=20261218-01",new URL("socket-stones.json",document.baseURI).href]
+  :[new URL("socket-stones.json",document.baseURI).href];
+ let response=null;
+ for(const url of urls){try{const candidate=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});if(candidate.ok){response=candidate;break}}catch(error){console.warn("Socket-stone source unavailable",url,error)}}
+ if(!response){if(status)status.textContent="Справочник камней пока недоступен. Проверь подключение или обнови приложение после публикации базы.";if(list)list.innerHTML='<div class="empty">Не удалось загрузить socket-stones.json.</div>';return}
+ try{socketStoneData=await response.json();renderSocketStones()}
+ catch(error){if(status)status.textContent="Ошибка чтения базы камней: "+error.message}
+}
+function renderSocketStones(){
+ if(!socketStoneData)return;
+ const all=Array.isArray(socketStoneData.stones)?socketStoneData.stones:[];
+ const q=($("stoneSearch")?.value||"").trim().toLowerCase();
+ const type=$("stoneType")?.value||"all",socket=$("stoneSocket")?.value||"all",shape=$("stoneShape")?.value||"all",status=$("stoneStatus")?.value||"all";
+ const filtered=all.filter(x=>{
+  if(type!=="all"&&x.type!==type)return false;
+  if(socket!=="all"&&(x.type!=="lunastone"||x.socket!==socket))return false;
+  if(shape!=="all"&&(x.type!=="lunagem"||x.shape!==shape))return false;
+  if(status!=="all"&&x.mappingStatus!==status)return false;
+  const hay=[x.name,x.id,x.socket,x.shape,x.rarity,x.preSocketedIn?.join(" "),x.stats?.map(z=>z.stat).join(" ")].join(" ").toLowerCase();
+  return !q||hay.includes(q);
+ }).sort((a,b)=>(a.name||"").localeCompare(b.name||"","en"));
+ const lunastones=all.filter(x=>x.type==="lunastone").length,lunagems=all.filter(x=>x.type==="lunagem").length;
+ const verified=all.filter(x=>x.type==="lunastone"&&x.mappingStatus==="verified").length;
+ const pending=all.filter(x=>x.type==="lunastone"&&x.mappingStatus==="pending_crosscheck").length;
+ $("stonesStatus").textContent="В локальной базе: "+lunastones+" Lunastones и "+lunagems+" Lunagems. Проверено связей: "+verified+"; ожидают сверки: "+pending+". Внешний актуальный индекс RaidDex показывает 183 Lunastones — локальная база пока частичная. Показано: "+filtered.length+".";
+ if(!filtered.length){$("stoneList").innerHTML='<div class="empty">По заданным фильтрам ничего не найдено.</div>';return}
+ $("stoneList").innerHTML=filtered.map(x=>{
+  const selected=expandedSocketStoneId===x.id;
+  const label=x.type==="lunagem"?"Lunagem · "+({circular:"круглая форма",square:"квадратная форма",triangular:"треугольная форма"}[x.shape]||x.shape||"форма не указана"):"Lunastone · "+({Weapon:"оружие",Armor:"броня",Accessory:"аксессуар"}[x.socket]||x.socket||"совместимость уточняется");
+  const state=x.mappingStatus==="verified"?"Проверено":x.mappingStatus==="pending_crosscheck"?"Нужна сверка":x.mappingStatus==="metadata_only"?"Только метаданные":"";
+  const stateClass=x.mappingStatus==="verified"?"verified":x.mappingStatus==="pending_crosscheck"?"pending":"metadata";
+  const stats=(x.stats||[]).length?x.stats.map(z=>z.stat+(z.min!==undefined?" "+z.min+"–"+z.max:"")).join("; "):"Боевые характеристики не указаны в источнике";
+  const detail=selected?'<div class="stone-detail"><p><b>Тип:</b> '+esc(label)+' · <b>Редкость:</b> '+esc(rarityLabel(x.rarity))+' · <b>Уровень:</b> '+esc(x.itemLevel??"—")+'</p><p><b>Свойства:</b> '+esc(stats)+'</p>'+(x.preSocketedIn?.length?'<p><b>Встроен в:</b> '+esc(x.preSocketedIn.join(", "))+'</p>':'')+(x.compatibleSocketShapes?.length?'<p><b>Подходящая форма гнезда:</b> '+esc(x.compatibleSocketShapes.join(", "))+'</p>':'')+(x.randomStatCount?'<p><b>Количество случайных характеристик:</b> '+esc(x.randomStatCount)+'</p>':'')+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+(x.sourceUrl?'<p><a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Источник ↗</a></p>':'')+'</div>':"";
+  return '<div class="stone-entry"><button type="button" class="stone-item" data-stone-id="'+esc(x.id)+'"><span class="stone-item-main"><b>'+esc(x.name)+'</b><small>'+esc(label)+'</small></span><span class="stone-meta">'+esc(rarityLabel(x.rarity))+'<br>Lv '+esc(x.itemLevel??"—")+(state?'<br><span class="stone-status '+stateClass+'">'+state+'</span>':"")+'</span></button>'+detail+'</div>';
+ }).join("");
+}
+const CHRONICLE_GATHERING_SOURCES={
+ "Iron Ore":{node:"Тёмная жила (Dark Vein)",spots:"432 точки",regions:[["Алмазные берега",250],["Руины Гилдана",145],["Равнины Астрон",37]],yield:"1–3 руды за сбор, 100%; высококачественная руда — 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/dark-vein"},
+ "High-Quality Iron Ore":{node:"Тёмная жила (Dark Vein)",spots:"432 точки",regions:[["Алмазные берега",250],["Руины Гилдана",145],["Равнины Астрон",37]],yield:"1 штука с шансом 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/dark-vein"},
+ "Archeum Shard":{node:"Археум (Archeum)",spots:"112 точек",regions:[["Руины Гилдана",91],["Равнины Астрон",11],["Алмазные берега",10]],yield:"1–3 осколка за сбор, 100%; магический осколок — 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/archeum"},
+ "Magic Archeum Shard":{node:"Археум (Archeum)",spots:"112 точек",regions:[["Руины Гилдана",91],["Равнины Астрон",11],["Алмазные берега",10]],yield:"1 штука с шансом 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/archeum"},
+ "Marble":{node:"Каменная жила (Rock)",spots:"404 точки",regions:[["Руины Гилдана",212],["Равнины Астрон",131],["Алмазные берега",61]],yield:"1–3 мрамора за сбор, 100%; белый мрамор — 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/rock"},
+ "White Marble":{node:"Каменная жила (Rock)",spots:"404 точки",regions:[["Руины Гилдана",212],["Равнины Астрон",131],["Алмазные берега",61]],yield:"1 штука с шансом 1%",tool:"Кирка",url:"https://raiddex.com/en/archeage-chronicles/gathering/rock"},
+ "Log":{node:"Зрелое дерево — бук (Mature Tree · Beech)",spots:"19 608 точек во всём мире; 12 196 в доступных регионах",regions:[["Руины Гилдана",8064],["Алмазные берега",2476],["Равнины Астрон",1656]],yield:"1–3 бревна за сбор, 100%; закалённые брёвна — 1%. В доступных регионах больше всего бука в Руинах Гилдана.",tool:"Топор лесоруба",url:"https://raiddex.com/en/archeage-chronicles/gathering/mature-tree-203"},
+ "Hardened Logs":{node:"Зрелое дерево — бук (Mature Tree · Beech)",spots:"19 608 точек во всём мире; 12 196 в доступных регионах",regions:[["Руины Гилдана",8064],["Алмазные берега",2476],["Равнины Астрон",1656]],yield:"1 штука с шансом 1%",tool:"Топор лесоруба",url:"https://raiddex.com/en/archeage-chronicles/gathering/mature-tree-203"},
+ "Wildfiber Herb":{node:"Трава дикого волокна (Wildfiber Herb)",spots:"34 208 точек во всём мире",regions:[["Берега Китовой песни",27618],["Равнины Астрон",3771],["Сердцевинные земли",1840],["Алмазные берега",737],["Руины Гилдана",242]],yield:"Основной источник дикого волокна. В трёх стартовых регионах больше всего точек на Равнинах Астрон.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/gathering/wildfiber-herb"},
+ "Wild Fiber":{node:"Трава дикого волокна (Wildfiber Herb)",spots:"34 208 точек во всём мире",regions:[["Берега Китовой песни",27618],["Равнины Астрон",3771],["Сердцевинные земли",1840],["Алмазные берега",737],["Руины Гилдана",242]],yield:"Основной источник дикого волокна для текстильных материалов; в стартовых регионах больше всего точек на Равнинах Астрон.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/gathering/wildfiber-herb"},
+ "Wild Petal":{node:"Лилия (Lily)",spots:"3 686 точек по базе узлов",regions:[["Равнины Астрон",1556],["Алмазные берега",1066],["Руины Гилдана",1064]],yield:"Базовый сбор Wild Petals с Wildflowers после патча 17.12.2026 — 4–6 штук; модификаторы могут менять итог. Ароматный лепесток указан отдельно в таблице добычи узла.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/gathering/lily"},
+ "Red Lightning-Infused Hide":{node:"Существа, заряженные красной молнией",spots:"Событийные появления у молниевых деревьев; точное число точек не опубликовано",regions:[],yield:"Эпическая шкура выпадает с монстров, заряженных красной молнией, вокруг Lightning-Struck Trees. Событие: 22:00–24:00 по серверу, только конфликтные каналы.",url:"https://raiddex.com/en/archeage-chronicles/patch-changes"},
+ "Thunderstruck Branch":{node:"Дерево, поражённое молнией",spots:"Событийные появления; точное число точек не опубликовано",regions:[],yield:"Редкая ветвь добывается с Lightning-Struck Trees. Событие: 22:00–24:00 по серверу, только конфликтные каналы.",url:"https://raiddex.com/en/archeage-chronicles/patch-changes"},
+ "Fragrant Wild Petal":{node:"Лилия (Lily)",spots:"3 686 точек по базе узлов",regions:[["Равнины Астрон",1556],["Алмазные берега",1066],["Руины Гилдана",1064]],yield:"Редкий вариант лепестка из узла Lily; проверь актуальную таблицу добычи по ссылке.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/gathering/lily"},
+ "Roseberry (Common)":{node:"Куст розовой ягоды (Roseberry Bush)",spots:"3 685 точек",regions:[["Руины Гилдана",1245],["Алмазные берега",1217],["Равнины Астрон",1154]],yield:"Собирается без инструмента; один из самых удобных источников розовой ягоды.",tool:"Не требуется",url:"https://raiddex.com/en/archeage-chronicles/guides/gathering-professions-guide"},
+ "Sea Mushroom":{node:"Морской грибной коралл (Sea Mushroom Coral)",spots:"482 точки",regions:[["Алмазные берега",302]],yield:"Собирается серпом; основная концентрация точек — Алмазные берега.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/guides/gathering-professions-guide"},
+ "Clam (Common)":{node:"Моллюск (Clam)",spots:"66 точек",regions:[["Руины Гилдана",30]],yield:"Редкий узел; собирается без инструмента. В Руинах Гилдана находится крупнейшая известная группа.",tool:"Не требуется",url:"https://raiddex.com/en/archeage-chronicles/guides/gathering-professions-guide"}
+};
+const CHRONICLE_CATEGORY_HINTS={
+ "Металлы и руды":"Руда и металлические заготовки для кузнечного дела и других рецептов.",
+ "Камни и кристаллы":"Каменные и кристаллические материалы для изготовления и улучшения предметов.",
+ "Археум":"Магические материалы, применяемые в рецептах и улучшении экипировки.",
+ "Костные материалы":"Материалы животного происхождения для ремесленных рецептов.",
+ "Добавки":"Компоненты для переработки и повышения уровня материалов.",
+ "Древесина":"Дерево и обработанные древесные материалы для ремесла и строительства.",
+ "Кожа":"Кожаные материалы для изготовления экипировки и других предметов.",
+ "Ткани":"Текстильные материалы для пошива и изготовления предметов.",
+ "Ресурсы животных и боссов":"Предметы, получаемые с животных, монстров или боссов; точный источник зависит от конкретного предмета.",
+ "Материалы боссов":"Редкие компоненты, связанные с наградами за боссов и рейды.",
+ "Броня":"Элементы защитной экипировки. Смотри материал, тип слота и редкость.",
+ "Оружие":"Оружие с собственными требованиями, параметрами и классовой привязкой, если она подтверждена.",
+ "Расходники":"Зелья, еда и другие предметы с временными или одноразовыми эффектами.",
+ "Улучшение экипировки":"Материалы, применяемые для усиления и заточки экипировки.",
+ "Еда":"Приготовленные блюда и ингредиенты для кулинарии.",
+ "Чертежи":"Чертежи для строительства, мебели и производственных объектов.",
+ "Материалы для построек":"Ресурсы, используемые при строительстве и улучшении жилья.",
+ "Производственные станции":"Станки и рабочие станции для ремесленных профессий.",
+ "Мебель и украшения":"Предметы обстановки и декора для дома.","Торговые товары":"Упакованные грузы, ящики и наборы для торговых компаний."
+};
+function renderClasses(){
+ const grid=$("classGrid"),detail=$("classDetail");if(!grid||!detail)return;
+ if(!classCatalog.length){grid.innerHTML='<div class="empty">Справочник классов загружается вместе с каталогом.</div>';detail.innerHTML='<div class="empty">Подробности появятся после загрузки каталога.</div>';return}
+ grid.innerHTML=classCatalog.map(c=>'<button type="button" class="class-card '+(c.id===expandedClassId?"selected":"")+'" data-class-id="'+esc(c.id)+'"><strong>'+esc(c.name)+'</strong><span>'+esc(c.role||c.originalName)+'</span></button>').join("");
+ const c=classCatalog.find(x=>x.id===expandedClassId)||classCatalog[0];expandedClassId=c.id;
+ const s=c.startingAttributes||{},labels={strength:"Сила",agility:"Ловкость",intelligence:"Интеллект",constitution:"Телосложение",endurance:"Выносливость",talent:"Талант"};
+ const stats=Object.keys(labels).map(k=>'<tr><td>'+labels[k]+'</td><td>'+(s[k]??"—")+'</td></tr>').join("");
+ const weapons=(c.weapons||[]).map(w=>'<div class="weapon-entry"><b>'+esc(w.name)+' <span class="muted">('+esc(w.originalName)+')</span></b><p>'+esc(w.feature)+'</p><small>'+(w.available?"Доступно":"Пока недоступно в текущей версии раннего доступа")+(w.added?" · добавлено "+esc(w.added):"")+'</small></div>').join("");
+ detail.innerHTML='<h3>'+esc(c.name)+' — '+esc(c.role||"")+'</h3><p>'+esc(c.description||"Описание уточняется.")+'</p><div class="class-columns"><div><h4>Преимущества</h4><ul>'+(c.advantages||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div><div><h4>Недостатки</h4><ul>'+(c.disadvantages||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div></div><h4>Оружие и особенности</h4><div class="weapon-list">'+weapons+'</div><h4>Стартовые характеристики</h4><table class="stat-table"><thead><tr><th>Характеристика</th><th>Значение</th></tr></thead><tbody>'+stats+'</tbody></table><h4>Рекомендация по прокачке</h4><div class="stat-priority">'+esc(c.statAdvice||"Распределяй очки с учётом оружия и его требований.")+'</div><p class="muted" style="font-size:10px;margin-top:10px">Источник: '+esc(c.source||"Справочные данные ArcheAge Chronicles")+'. Советы — ориентир по роли и требованиям оружия, не единственный правильный билд.</p>';
+}
+function renderChronicleCategories(){
+ const select=$("chronicleCategory");if(!select)return;
+ const current=select.value||"all",cats=[...new Set((data.items||[]).map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru"));
+ select.innerHTML='<option value="all">Все категории</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+ select.value=cats.includes(current)?current:"all";
+}
+function chronicleItemDetail(item){
+ const output=(data.recipes||[]).filter(r=>(r.originalName&&r.originalName===item.originalName)||r.name===item.name);
+ const used=(data.recipes||[]).filter(r=>(r.ingredients||[]).some(i=>(i.originalName&&i.originalName===item.originalName)||i.name===item.name));
+ const source=CHRONICLE_GATHERING_SOURCES[item.originalName]||item.bestSource||null;
+ const categoryText=CHRONICLE_CATEGORY_HINTS[item.category]||"Игровой предмет из каталога ArcheAge Chronicles.";
+ const recipeText=output.length?'<ul>'+output.slice(0,8).map(r=>'<li>'+esc(r.professionRu||r.profession||"Ремесло")+' · '+esc(recipeStationLabel(r))+' · выход '+Number(r.yieldQty||1)+' шт.</li>').join("")+'</ul>':'<p>В текущей базе нет подтверждённого рецепта изготовления этого предмета.</p>';
+ const usedText=used.length?'<p>Используется в рецептах: '+used.slice(0,6).map(r=>esc(r.name)).join(", ")+(used.length>6?" и ещё "+(used.length-6):"")+'.</p>':'<p>Связанные рецепты в текущей базе не найдены.</p>';
+ const facts=[];
+ if(item.itemLevel!==undefined&&item.itemLevel!==null)facts.push("Уровень предмета: "+item.itemLevel);
+ if(item.capacity!==undefined&&item.capacity!==null)facts.push("Вместимость: "+Number(item.capacity).toLocaleString("ru-RU"));
+ if(item.weight!==undefined&&item.weight!==null)facts.push("Вес: "+item.weight);
+ if(item.baseValue!==undefined&&item.baseValue!==null)facts.push("Базовая стоимость: "+Number(item.baseValue).toLocaleString("ru-RU")+" зол.");
+ if(item.vendorPrice!==undefined&&item.vendorPrice!==null)facts.push("Цена у торговца: "+Number(item.vendorPrice).toLocaleString("ru-RU")+" зол.");
+ if(item.sellPrice!==undefined&&item.sellPrice!==null)facts.push("Продажа торговцу: "+Number(item.sellPrice).toLocaleString("ru-RU")+" зол.");
+ if(item.packingCost!==undefined&&item.packingCost!==null)facts.push("Упаковка: "+Number(item.packingCost).toLocaleString("ru-RU")+" зол.");
+ if(item.dailyLimit!==undefined&&item.dailyLimit!==null)facts.push("Дневной лимит: "+item.dailyLimit);
+ if(item.purchaseLimit!==undefined&&item.purchaseLimit!==null)facts.push("Лимит покупки: "+item.purchaseLimit);
+ if(item.monthlyPurchaseLimit!==undefined&&item.monthlyPurchaseLimit!==null)facts.push("Месячный лимит: "+item.monthlyPurchaseLimit);
+ if(item.stackLimit!==undefined&&item.stackLimit!==null)facts.push("Размер стака: "+item.stackLimit);
+ if(item.validHours!==undefined&&item.validHours!==null)facts.push("Срок действия: "+item.validHours+" ч.");
+ if(item.socket)facts.push("Совместимость сокета: "+item.socket);
+ if(item.socketCapacity!==undefined&&item.socketCapacity!==null)facts.push("Ёмкость сокетов: "+item.socketCapacity);
+ if(item.initialLunastone)facts.push("Встроенный лунный камень: "+item.initialLunastone);
+ if(item.randomStats&&item.randomStats.length)facts.push("Свойства встроенного камня: "+item.randomStats.map(x=>x.stat+" "+x.min+"–"+x.max+(x.grade?" ("+x.grade+")":"")).join(", "));
+ if(item.requiredRank)facts.push("Требуемый ранг: "+item.requiredRank);
+ if(item.requiredTalent!==undefined&&item.requiredTalent!==null)facts.push("Требование: "+item.requiredTalent+" Talent");
+ if(item.preSocketedIn)facts.push("Уже вставлен в: "+item.preSocketedIn);
+ if(item.extractedFrom)facts.push("Извлекается из: "+item.extractedFrom);
+ if(item.extractionConsumesGear)facts.push("Извлечение уничтожает предмет экипировки");
+ if(item.extractedBy&&item.extractedBy.length)facts.push("Извлекают NPC: "+item.extractedBy.join(", "));
+ if(item.disassemblesInto&&item.disassemblesInto.length)facts.push("Разборка: "+item.disassemblesInto.map(x=>x.originalName+" ×"+x.qty).join(", "));
+ if(item.statusEffect)facts.push("Эффект: "+item.statusEffect);
+ const factsText=facts.length?'<p>'+facts.map(esc).join(" · ")+'</p>':"";
+ let sourceText=source?'<div class="chronicle-source"><b>Где добывать в большом количестве</b><p>'+esc(source.node)+' · '+esc(source.spots||"")+' · инструмент: '+esc(source.tool||"указан в источнике")+'</p><p>'+esc(source.yield||"")+'</p>'+(source.regions&&source.regions.length?'<p>Регионы по числу точек: '+(source.regions||[]).map(x=>esc(x[0])+" — "+Number(x[1]).toLocaleString("ru-RU")).join("; ")+'.</p>':'')+'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">Источник и карта точек ↗</a></div>':'<div class="chronicle-source"><b>Где добыть</b><p>Для этого предмета точное место и наиболее выгодная зона добычи пока не подтверждены в локальной базе. Не будем указывать случайную локацию. Можно открыть карточку внешнего справочника и сверить источник.</p><a href="https://raiddex.com/en/archeage-chronicles/items" target="_blank" rel="noopener noreferrer">Открыть базу предметов RaidDex ↗</a></div>';
+ return '<div class="chronicle-detail"><p>'+esc(item.description||categoryText)+'</p><p><b>Оригинальное название:</b> '+esc(item.originalName||"не указано")+'</p>'+factsText+'<p><b>Редкость:</b> '+esc(rarityLabel(item.rarity))+' · <b>Уровень материала:</b> '+esc(qualityLabel(item.quality))+'</p>'+sourceText+'<h4>Изготовление</h4>'+recipeText+'<h4>Где используется</h4>'+usedText+'</div>';
+}
+function renderChronicles(){
+ const list=$("chronicleList"),status=$("chroniclesStatus");if(!list||!status)return;
+ const items=Array.isArray(data.items)?data.items:[],q=($("chronicleSearch")?.value||"").trim().toLowerCase(),cat=$("chronicleCategory")?.value||"all";
+ const filtered=items.map((item,index)=>({item,index})).filter(x=>(cat==="all"||x.item.category===cat)&&(!q||[x.item.name,x.item.originalName,x.item.category].join(" ").toLowerCase().includes(q))).sort((a,b)=>recipeRarityRank(a.item)-recipeRarityRank(b.item)||(a.item.name||"").localeCompare(b.item.name||"","ru"));
+ status.textContent="Показано "+filtered.length+" из "+items.length+" предметов в текущем каталоге. Выбери запись, чтобы увидеть описание, способы изготовления и подтверждённые места добычи.";
+ if(!filtered.length){list.innerHTML='<div class="empty">Ничего не найдено. Измени запрос или категорию.</div>';return}
+ list.innerHTML=filtered.map(({item,index})=>'<div class="chronicle-entry"><button type="button" class="chronicle-item" data-chronicle-index="'+index+'">'+itemIcon(item.name,item.originalName)+'<span class="chronicle-item-main"><b>'+esc(item.name)+'</b><small>'+esc(item.originalName||"")+' · '+esc(item.category||"Без категории")+'</small></span><span class="chronicle-meta">'+esc(rarityLabel(item.rarity))+(item.quality!==null&&item.quality!==undefined?"<br>"+esc(qualityLabel(item.quality)):"")+'</span></button>'+(expandedChronicleIndex===index?chronicleItemDetail(item):"")+'</div>').join("");
+}
+function rarityLabel(r){return ({Common:"Обычная",Uncommon:"Необычная",Rare:"Редкая",Epic:"Эпическая",Legendary:"Легендарная"}[r]||r||"—")}
+function qualityLabel(q){return q!==null&&q!==undefined&&Number.isInteger(Number(q))&&Q[Number(q)]?Q[Number(q)]:"—"}
+function itemMeta(name,originalName){return (data.items||[]).find(x=>(originalName&&x.originalName===originalName)||x.name===name||x.originalName===name)||null}
+function safeIconUrl(value){if(typeof value!=="string"||!/^\.\/assets\/icons\/[A-Za-z0-9_./-]+\.svg$/.test(value)||value.split("/").includes("..")||value.includes("\\"))return "";return value}
+function itemIcon(name,originalName){const m=itemMeta(name,originalName),iconUrl=safeIconUrl(m&&m.iconUrl);if(!m||!iconUrl)return '<span class="item-icon-frame item-rarity-none"><span class="item-icon-fallback">'+esc((name||"?").trim().slice(0,1).toUpperCase())+'</span></span>';const slug=(iconUrl.match(/([^/]+)\.svg$/)||[])[1]||"generic",custom=m.iconLicense==="Original artwork",rarity=({Common:"common",Uncommon:"uncommon",Rare:"rare",Epic:"epic",Legendary:"legendary"})[m.rarity]||"none",author=m.iconAuthor||"Источник не указан";return '<span class="item-icon-frame item-rarity-'+rarity+'" title="'+esc((m.iconLicense||"")+" · "+author)+'"><img class="item-icon '+(custom?"item-icon-custom":"item-icon-game item-icon-"+slug)+'" src="'+esc(iconUrl)+'" alt="'+esc(name)+'" loading="lazy"></span>'}
+function materialInfo(q,rarity){const a=[];if(q!==null&&q!==undefined)a.push("Уровень материала: "+qualityLabel(q));a.push("Редкость: "+(rarity?rarityLabel(rarity):"не проверена"));return a.join(" · ")}
+function classInfo(r){const c={warrior:"Воин",ranger:"Следопыт",berserker:"Берсерк",mage:"Маг"};if(r.equipmentType==="housing")return "Для дома";if(r.classes&&r.classes.length)return r.classes.map(x=>c[x]||x).join(", ");if(r.equipmentType==="weapon")return "Класс не подтверждён";if(r.equipmentType==="armor")return "Класс не указан; смотри тип брони";return "Класс не указан в базе"}
+function recipeStationLabel(r){
+ const stations={"Smelting Furnace":"Плавильная печь","Weapon Workbench":"Оружейный верстак","Blacksmith's Workbench":"Кузнечный верстак","Armor Workbench":"Бронный верстак","Engineering Workbench":"Инженерный верстак","Alchemy Table":"Алхимический стол","Spagyric Table":"Стол спагирика","Cook's Workbench":"Поварской верстак"};
+ return [r.station,...(Array.isArray(r.alternateStations)?r.alternateStations:[])].filter(Boolean).map(s=>stations[s]||s).join(" / ")||r.stationRu||"Станция не указана";
+}
+function recipeDescription(r){
+ const armor={light:"Лёгкая броня",heavy:"Тяжёлая броня",cloth:"Тканевая броня"};
+
+ return [r.category||"Рецепт",r.rarity?rarityLabel(r.rarity):qualityLabel(r.quality),r.armorType?armor[r.armorType]||r.armorType:"",recipeStationLabel(r),r.professionRu||r.profession||"",r.professionLevel?"Уровень профессии: "+r.professionLevel:"",r.costGold!=null?"Стоимость: "+fmt(r.costGold)+" золота":"", "Класс: "+classInfo(r)].filter(Boolean).join(" · ");
+}
+function renderIngredientRow(i){
+ const meta=itemMeta(i.name,i.originalName),rarity=i.rarity||(meta&&meta.rarity)||null;
+ return '<div class="ingredient-row">'+itemIcon(i.name,i.originalName)+'<div class="ingredient-copy"><b>'+esc(i.name)+'</b><small>'+fmt(i.qty)+' '+esc(i.unit||"шт.")+' · '+esc(materialInfo(i.quality,rarity))+'</small></div></div>';
+}
+function recipeQualityFilterKey(r){
+ const meta=itemMeta(r.name,r.originalName),rarity=r.rarity||(meta&&meta.rarity);
+ if(rarity)return ({Common:"q0",Uncommon:"q1",Rare:"q2",Epic:"q3",Legendary:"legendary"})[rarity]||"unknown";
+ if(r.quality!==null&&r.quality!==undefined&&Number.isInteger(Number(r.quality))&&Number(r.quality)>=0&&Number(r.quality)<=4)return "q"+Number(r.quality);
+ return "unknown";
+}
+function renderRecipes(){
+ const q=($("recipeSearch")?.value||"").trim().toLowerCase(),cat=$("recipeCategoryFilter")?.value||"all",quality=$("recipeQualityFilter")?.value||"all";
+ const list=data.recipes.filter(r=>(cat==="all"||r.category===cat)&&(quality==="all"||recipeQualityFilterKey(r)===quality)&&(!q||(r.name+" "+(r.originalName||"")+" "+(r.category||"")).toLowerCase().includes(q))).sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||(a.category||"").localeCompare(b.category||"")||a.name.localeCompare(b.name));
+ $("recipeList").innerHTML=list.length?list.map(r=>'<details class="recipe-card"><summary><div class="recipe-heading">'+itemIcon(r.name,r.originalName)+'<div><b>'+esc(r.name)+'</b><small class="original-name">'+esc(r.originalName||"")+'</small><div class="recipe-meta">'+esc(recipeDescription(r))+' · выход '+fmt(r.yieldQty)+' '+esc(r.unit||"шт.")+'</div></div></div></summary><b style="display:block;margin-top:10px;color:var(--gold2)">Требуемые материалы</b><div class="ingredient-list">'+((r.ingredients||[]).map(renderIngredientRow).join("")||'<span class="muted">Состав не указан</span>')+'</div>'+(AAC_ADMIN_BUILD?'<button class="danger" data-delrecipe="'+esc(r.id)+'" style="margin-top:10px">Удалить запись</button>':'')+'</details>').join(""):'<div class="empty">По этому фильтру рецептов нет.</div>';
+ document.querySelectorAll("[data-delrecipe]").forEach(b=>b.onclick=()=>{if(!AAC_ADMIN_BUILD)return;if(!confirm("Удалить рецепт?"))return;data.recipes=data.recipes.filter(r=>r.id!==b.dataset.delrecipe);save()});
+}
+function recipeRarityRank(r){
+ const meta=itemMeta(r.name,r.originalName),rarity=r.rarity||(meta&&meta.rarity)||null;
+ return ({Legendary:0,Epic:1,Rare:2,Uncommon:3,Common:4})[rarity]??5;
+}
+function sortRecipesByRarity(list){
+ return [...list].sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||(a.name||"").localeCompare(b.name||"","ru"));
+}
+const PICKER_MATERIAL_CATEGORIES=["Металлы и руды","Камни и кристаллы","Археум","Костные материалы","Добавки","Древесина","Кожа","Ткани","Материалы для крафта"];
+function craftPickerRecipes(){
+ const cls=$("classFilter")?.value||"all",type=$("recipePickerType")?.value||"all";
+ return data.recipes.filter(r=>{
+  const classMatch=cls==="all"||(!["weapon","armor"].includes(r.equipmentType))||!Array.isArray(r.classes)||r.classes.length===0||r.classes.includes(cls);
+  const typeMatch=type==="all"||(type==="materials"?PICKER_MATERIAL_CATEGORIES.includes(r.category):r.category===type);
+  return classMatch&&typeMatch;
+ });
+}
+function renderRecipePicker(list,autoSelect=true){
+ const sorted=sortRecipesByRarity(list),current=$("recipeSelect").value;
+ $("recipePickerList").innerHTML=sorted.length?sorted.map(r=>'<button type="button" class="recipe-picker-option '+(r.id===current?"selected":"")+'" data-recipe-pick="'+esc(r.id)+'">'+itemIcon(r.name,r.originalName)+'<span class="recipe-picker-option-copy"><b>'+esc(r.name)+'</b><small>'+esc(r.rarity?rarityLabel(r.rarity):qualityLabel(r.quality))+' · '+esc(classInfo(r))+' · партия ×'+fmt(r.yieldQty||1)+' · профессия Lv.'+fmt(r.professionLevel||1)+'</small></span></button>').join(""):'<div class="recipe-picker-empty">Для этого класса рецептов пока нет.</div>';
+ const chosen=sorted.find(r=>r.id===current)||(autoSelect?sorted[0]:null);
+ if(chosen&&chosen.id!==current){$("recipeSelect").value=chosen.id;showCraftRecipe();}
+ const selected=data.recipes.find(r=>r.id===$("recipeSelect").value);
+ $("recipePickerCurrent").textContent=selected?selected.name+(selected.originalName?" · "+selected.originalName:""):(sorted.length?"Выбери предмет из результатов":"Рецептов нет");
+}
+function fillRecipeSelect(){
+ const list=sortRecipesByRarity(craftPickerRecipes());
+ const previous=$("recipeSelect").value;
+ $("recipeSelect").innerHTML=list.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("")||'<option value="">Для этого класса рецептов пока нет</option>';
+ if(list.some(r=>r.id===previous))$("recipeSelect").value=previous;
+ renderRecipePicker(list);
+ $("recipeCategoryFilter").innerHTML='<option value="all">Все категории</option>'+[...new Set(data.recipes.map(r=>r.category).filter(Boolean))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+}
+function showCraftRecipe(){
+ const r=data.recipes.find(x=>x.id===$("recipeSelect").value);if(!r){$("craftRecipeDetails").innerHTML="";return}
+ const rarity=r.rarity?rarityLabel(r.rarity):qualityLabel(r.quality);
+ $("craftRecipeDetails").innerHTML='<div class="recipe-card"><div class="recipe-heading recipe-output">'+itemIcon(r.name,r.originalName)+'<div><b>'+esc(r.name)+'</b><small class="original-name">'+esc(r.originalName||"")+'</small><div class="recipe-meta">'+esc(recipeDescription(r)+' · выход за цикл ×'+fmt(r.yieldQty||1))+'</div><span class="pill">'+esc(rarity)+'</span></div></div><b style="display:block;margin-top:12px;color:var(--gold2)">Ингредиенты рецепта</b><div class="ingredient-list">'+((r.ingredients||[]).map(renderIngredientRow).join("")||'<span class="muted">Состав не указан</span>')+'</div></div>';
+}
+let selectedCraftStage=0;
+function calculate(){
+ const r=data.recipes.find(x=>x.id===$("recipeSelect").value),n=Number($("craftQty").value);
+ if(!r||!Number.isFinite(n)||n<=0){$("calcResult").innerHTML='<p class="empty">Выбери рецепт и количество.</p>';return}
+ const stockLeft=new Map();
+ data.stock.forEach(s=>{
+  const k=key(s.name,s.quality??null,s.unit);
+  stockLeft.set(k,(stockLeft.get(k)||0)+(Number(s.qty)||0));
+ });
+ const outputKey=key(r.name,r.quality??null,r.unit);
+ const outputHave=stockLeft.get(outputKey)||0;
+ const outputUsed=Math.min(outputHave,n);
+ const outputToCraft=Math.max(0,n-outputUsed);
+ stockLeft.set(outputKey,Math.max(0,outputHave-outputUsed));
+ if(outputToCraft<=0){
+  $("calcResult").innerHTML='<div class="notice">Готовое изделие уже есть на складе: учтено '+fmt(outputUsed)+' из '+fmt(n)+' '+esc(r.unit||"шт.")+'. Дополнительное изготовление не требуется.</div>';
+  return;
+ }
+ const needs=new Map();
+ function findRecipe(name,originalName,quality,unit,rootId){
+  const candidates=data.recipes.filter(x=>x.id!==rootId&&x.unit===unit&&((originalName&&x.originalName===originalName)||x.name.toLowerCase()===String(name).toLowerCase()));
+  return candidates.filter(x=>(quality===null||quality===undefined?x.quality===null||x.quality===undefined:Number(x.quality)===Number(quality))).sort((a,b)=>(Number(a.professionLevel)||1)-(Number(b.professionLevel)||1)||(Number(a.costGold)||0)-(Number(b.costGold)||0))[0]||null;
+ }
+ function buildNode(name,originalName,quality,rarity,unit,amount,path,rootId){
+  const q=quality??null,k=key(name,q,unit),have=stockLeft.get(k)||0,used=Math.min(have,amount),left=Math.max(0,amount-used);stockLeft.set(k,Math.max(0,have-used));
+  const meta=itemMeta(name,originalName),resolvedRarity=rarity||(meta&&meta.rarity)||null;
+  const node={name,originalName,quality:q,rarity:resolvedRarity,unit,qty:amount,used,remaining:left,children:[],crafts:0,recipe:null};
+  if(left<=0)return node;
+  const rec=findRecipe(name,originalName,q,unit,rootId);
+  if(rec&&!path.includes(rec.id)){
+   const yieldQty=Number(rec.yieldQty)||1,crafts=Math.ceil(left/yieldQty);
+   node.recipe=rec;node.crafts=crafts;node.output=crafts*yieldQty;
+   node.children=(rec.ingredients||[]).map(i=>buildNode(i.name,i.originalName,i.quality,i.rarity,i.unit,i.qty*crafts,[...path,rec.id],rootId));
+  }else{
+   const prev=needs.get(k)||{name,originalName,quality:q,rarity:resolvedRarity,unit,qty:0,used:0};
+   prev.qty+=left;prev.used+=used;needs.set(k,prev);
+  }
+  return node;
+ }
+ const mainCrafts=Math.ceil(outputToCraft/(Number(r.yieldQty)||1));
+ const root={name:r.name,originalName:r.originalName,quality:r.quality??null,rarity:r.rarity||null,unit:r.unit,qty:outputToCraft,requestedQty:n,stockUsed:outputUsed,crafts:mainCrafts,children:(r.ingredients||[]).map(i=>buildNode(i.name,i.originalName,i.quality,i.rarity,i.unit,i.qty*mainCrafts,[r.id],r.id))};
+ let selectedCraftPath=[];
+ function nodeAt(path){return path.reduce((node,index)=>node.children[index],root)}
+ function renderNodeButton(node,path){
+  const canExpand=!!(node.recipe&&node.remaining>0&&node.children.length);
+  const selected=selectedCraftPath.length===path.length&&selectedCraftPath.every((v,i)=>v===path[i]);
+  const status=node.remaining<=0?"Уже есть на складе":canExpand?"Нажми — раскрыть рецепт":"Сырьё · нужно "+fmt(node.remaining)+" "+(node.unit||"шт.");
+  const detail="В рецепте: "+fmt(node.qty)+" "+(node.unit||"шт.")+" · со склада: "+fmt(node.used);
+  return '<button type="button" class="chain-item '+(selected?"selected":"")+'" data-tree-path="'+path.join(".")+'" aria-expanded="'+(selected&&canExpand?"true":"false")+'">'+itemIcon(node.name,node.originalName)+'<span><b>'+esc(node.name)+'</b><small>'+esc(materialInfo(node.quality,node.rarity))+' · '+esc(detail)+'<br>'+esc(status)+'</small></span></button>';
+ }
+ function renderLevel(parent,parentPath){
+  const children=parent.children||[];
+  if(!children.length)return "";
+  const label=parent===root?"Компоненты выбранного рецепта":"Что требуется для: "+parent.name;
+  return '<section class="craft-level"><div class="craft-level-title">'+esc(label)+'</div><div class="craft-chain">'+children.map((child,i)=>renderNodeButton(child,[...parentPath,i])).join("")+'</div></section>';
+ }
+ function renderTree(){
+  let out='<div class="craft-tree-inline">'+renderLevel(root,[]);
+  for(let depth=0;depth<selectedCraftPath.length;depth++){
+   const path=selectedCraftPath.slice(0,depth+1),node=nodeAt(path);
+   if(node.recipe&&node.remaining>0&&node.children.length){
+    out+='<div class="craft-tree-connector" aria-hidden="true">↓</div>'+renderLevel(node,path);
+   }
+  }
+  if(selectedCraftPath.length){
+   const selected=nodeAt(selectedCraftPath);
+   if(!selected.recipe||selected.remaining<=0){
+    out+='<div class="craft-tree-note">'+esc(selected.name)+' — '+(selected.remaining<=0?"нужное количество уже есть на складе.":"это исходный материал, отдельного рецепта в каталоге нет.")+'</div>';
+   }
+  }
+  return out+'</div>';
+ }
+ const rows=[...needs.values()].map(x=>({...x,required:x.qty+x.used,missing:x.qty}));
+ const rowsHtml=rows.map(x=>'<div class="item"><div class="ingredient-heading">'+itemIcon(x.name,x.originalName)+'<div><b>'+esc(x.name)+'</b><small>'+esc(materialInfo(x.quality,x.rarity))+' · всего нужно '+fmt(x.required)+' '+esc(x.unit||"шт.")+'</small></div></div><div style="text-align:right"><span class="'+(x.missing?"bad":"good")+'">'+(x.missing?"Не хватает "+fmt(x.missing):"Хватает")+'</span><small>Со склада: '+fmt(x.used)+'</small></div></div>').join("");
+ $("calcResult").innerHTML='<div class="notice">Цель: '+fmt(n)+' '+esc(r.unit||"шт.")+'. Уже на складе: '+fmt(outputUsed)+'. Нужно изготовить: '+fmt(outputToCraft)+'. План крафта: '+fmt(mainCrafts)+' запуск(ов) рецепта, выход '+fmt(mainCrafts*(Number(r.yieldQty)||1))+' '+esc(r.unit||"шт.")+'.</div><h3>Дерево крафта</h3><p class="muted" style="font-size:12px;margin:0 0 8px">Нажми на компонент рецепта. Его следующий этап появится отдельной горизонтальной строкой прямо под ним. Каждый уровень показывает только ингредиенты своего рецепта.</p><div id="craftChainHost">'+renderTree()+'</div><h3 style="margin-top:16px">Сырьё к сбору</h3>'+(rowsHtml||'<div class="muted">Все необходимые исходные материалы уже есть на складе либо дополнительных материалов не требуется.</div>')+'<div class="notice">В этом списке только исходное сырьё к добыче. Промежуточные изделия не складываются с сырьём повторно — их рецепты раскрываются по уровням выше.</div>';
+ $("craftChainHost").onclick=e=>{
+  const b=e.target.closest("[data-tree-path]");if(!b)return;
+  selectedCraftPath=b.dataset.treePath?b.dataset.treePath.split(".").map(Number):[];
+  $("craftChainHost").innerHTML=renderTree();
+ };
+}
+$("calculate").onclick=calculate;
+$("classFilter").onchange=()=>{fillRecipeSelect();showCraftRecipe();$("calcResult").innerHTML="";};
+$("recipePickerType").onchange=()=>{fillRecipeSelect();showCraftRecipe();$("calcResult").innerHTML="";};
+$("recipeSelect").onchange=()=>{showCraftRecipe();$("calcResult").innerHTML="";renderRecipePicker(data.recipes.filter(r=>Array.from($("recipeSelect").options).some(o=>o.value===r.id)));};
+$("recipePickerToggle").onclick=()=>{const panel=$("recipePickerPanel"),open=panel.classList.contains("hidden");panel.classList.toggle("hidden",!open);panel.style.display=open?"block":"none";$("recipePickerToggle").setAttribute("aria-expanded",String(open));if(open){$("recipePickerSearch").value="";renderRecipePicker(craftPickerRecipes(),false);$("recipePickerSearch").focus();}};
+$("recipePickerSearch").oninput=()=>{const q=$("recipePickerSearch").value.trim().toLowerCase();const list=craftPickerRecipes().filter(r=>(r.name+" "+(r.originalName||"")).toLowerCase().includes(q));renderRecipePicker(list,false);};
+$("recipePickerList").onclick=e=>{const b=e.target.closest("[data-recipe-pick]");if(!b)return;$("recipeSelect").value=b.dataset.recipePick;showCraftRecipe();$("calcResult").innerHTML="";const list=data.recipes.filter(r=>Array.from($("recipeSelect").options).some(o=>o.value===r.id));renderRecipePicker(list);$("recipePickerPanel").classList.add("hidden");$("recipePickerSearch").value="";};
+document.addEventListener("click",e=>{if(!e.target.closest("#recipePicker")){$("recipePickerPanel").classList.add("hidden");$("recipePickerPanel").style.display="none";$("recipePickerToggle").setAttribute("aria-expanded","false");}});
+$("recipeSearch").oninput=renderRecipes;
+$("recipeCategoryFilter").onchange=renderRecipes;
+$("recipeQualityFilter").onchange=renderRecipes;
+$("loadCatalog").onclick=loadStarterCatalog;
+// Переключение вкладок подключено в начале скрипта.
+
+const TEMPER={
+ weapon:{
+ Common:{gold:[100,100,200,400,1000,1000,1500,2000,4000,7000,4500,6000,8000,11000,14500],stones:[1,2,3,4,5,1,2,3,4,5,1,2,3,4,5]},
+ Uncommon:{gold:[500,500,1000,2000,3500,4500,6000,8000,16500,29000,19500,26000,34500,46000,61000],stones:[1,2,4,6,8,1,2,4,6,8,1,2,4,6,8]},
+ Rare:{gold:[1500,2000,3000,5500,10000,13000,17500,23500,47000,83000,55500,73500,98000,131000,174000],stones:[1,3,6,9,12,1,3,6,9,12,1,3,6,9,12]},
+ Epic:{gold:[4500,6000,8000,16000,28500,38000,50500,67500,134000,238000,159000,211000,281000,374000,497000],stones:[1,5,15,20,30,1,5,15,20,30,1,5,15,20,30]},
+ Legendary:{gold:[21000,28000,38000,75000,132000,176000,235000,311000,621000,1102000,698000,930000,1236000,1644000,2186000],stones:[1,40,80,120,160,1,40,80,120,160,1,15,30,45,60]}
+ },
+ armor:{
+ Common:{gold:[100,100,400,300,400,2000,1500,2000,4000,7000],stones:[1,2,3,1,2,3,1,2,3,4]},
+ Uncommon:{gold:[500,500,2000,1500,1500,9000,6000,8000,16500,29000],stones:[1,2,4,1,2,4,1,2,4,6]},
+ Rare:{gold:[1500,2000,5500,3500,5000,26500,17500,23500,47000,83000],stones:[1,3,6,1,3,6,1,3,6,9]},
+ Epic:{gold:[4500,6000,16000,10500,14500,76000,50500,67500,134000,238000],stones:[1,5,15,1,5,15,1,5,15,20]},
+ Legendary:{gold:[16000,22000,58000,38000,51000,272000,224000,296000,592000,1050000],stones:[1,40,80,1,40,80,1,20,40,60]}
+ }
+};
+const TSTONES={weapon:["Тусклый камень заточки оружия","Яркий камень заточки оружия","Сверкающий камень заточки оружия"],armor:["Тусклый камень заточки брони","Яркий камень заточки брони","Сверкающий камень заточки брони"]};
+const TSTONE_EN={weapon:["Faint Weapon Tempering Stone","Vivid Weapon Tempering Stone","Brilliant Weapon Tempering Stone"],armor:["Faint Armor Tempering Stone","Vivid Armor Tempering Stone","Brilliant Armor Tempering Stone"]};
+function tTier(type,level){return type==="weapon"?Math.floor((level-1)/5):level<=3?0:level<=6?1:2}
+function tRefreshLevels(){let max=$("tType").value==="weapon"?15:10,from=$("tFrom").value||"0",to=$("tTo").value||String(max);$("tFrom").innerHTML=Array.from({length:max+1},(_,i)=>'<option value="'+i+'">+'+i+'</option>').join("");$("tTo").innerHTML=Array.from({length:max+1},(_,i)=>'<option value="'+i+'">+'+i+'</option>').join("");$("tFrom").value=String(Math.min(+from,max));$("tTo").value=String(Math.min(Math.max(+to,+from+1),max));if(+$("tTo").value<=+$("tFrom").value)$("tTo").value=String(max)}
+function tCalculate(){
+ const type=$("tType").value,rarity=$("tRarity").value,from=+$("tFrom").value,to=+$("tTo").value,table=TEMPER[type][rarity];
+ if(to<=from){$("tResult").innerHTML='<p class="bad">Желаемый уровень должен быть выше текущего.</p>';return}
+ let rows=[],goldMin=0,goldAvg=0,stonesMin=[0,0,0],stonesAvg=[0,0,0],attempts=0;
+ for(let level=from+1;level<=to;level++){
+  const i=level-1,p=type==="weapon"?[1,.6,.4,.3,.2,1,.6,.4,.3,.2,1,.6,.4,.2,.1][i]:[1,.6,.4,1,.6,.4,1,.4,.3,.2][i];
+  const tier=tTier(type,level),stone=table.stones[i],gold=table.gold[i],expected=1/p;
+  stonesMin[tier]+=stone;stonesAvg[tier]+=stone*expected;goldMin+=gold;goldAvg+=gold*expected;attempts+=expected;
+  rows.push({level,p,stone,gold,tier,expected});
+ }
+ const have=TSTONES[type].map((n,i)=>data.stock.find(x=>x.name.toLowerCase()===n.toLowerCase()||x.name.toLowerCase()===TSTONE_EN[type][i].toLowerCase())?.qty||0);
+ const stones=TSTONES[type].map((name,i)=>({name,have:have[i],min:stonesMin[i],avg:stonesAvg[i],missing:Math.max(0,Math.ceil(stonesAvg[i]-have[i]))}));
+ const fmtGold=n=>Math.round(n).toLocaleString("ru-RU");
+ $("tResult").innerHTML='<div class="row" style="margin-top:14px"><div class="panel"><small class="muted">Минимум без неудач</small><h3>'+fmtGold(goldMin)+' золота</h3></div><div class="panel"><small class="muted">Математическое ожидание</small><h3>'+fmtGold(goldAvg)+' золота</h3></div></div><div class="row"><div class="panel"><small class="muted">Попыток в среднем</small><h3>'+attempts.toFixed(1)+'</h3></div><div class="panel"><small class="muted">Шанс разрушения</small><h3 class="good">0%</h3></div></div><h3>Камни заточки</h3>'+stones.map(s=>'<div class="item"><div><b>'+esc(s.name)+'</b><small>Минимум: '+fmt(s.min)+' · В среднем: '+fmt(s.avg)+'</small></div><div style="text-align:right"><b>'+fmt(s.have)+'</b><small class="'+(s.have>=s.avg?'good':'bad')+'">'+(s.have>=s.avg?'По среднему хватает':'Ориентировочно не хватает '+s.missing)+'</small></div></div>').join("")+'<h3 style="margin-top:16px">Расходы по уровням</h3><div style="overflow:auto"><table><thead><tr><th>Уровень</th><th>Шанс</th><th>Камни за попытку</th><th>Золото</th><th>Попыток в среднем</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>+'+r.level+'</td><td>'+(r.p*100)+'%</td><td>'+r.stone+' ('+TSTONES[type][r.tier]+')</td><td class="num">'+fmtGold(r.gold)+'</td><td class="num">'+r.expected.toFixed(2)+'</td></tr>').join("")+'</tbody></table></div><div class="notice" style="margin-top:12px">Средний расход — математическое ожидание при независимых попытках и сохранении текущего уровня после неудачи. Это не гарантия: фактический расход может быть ниже или выше. Минимум — если каждый этап пройдёт с первой попытки. Расчёт не включает стоимость покупки камней и расходников для их получения.</div>';
+}
+$("tType").onchange=tRefreshLevels;$("tFrom").onchange=()=>{if(+$("tTo").value<=+$("tFrom").value)$("tTo").value=$("tType").value==="weapon"?"15":"10"};$("tCalc").onclick=tCalculate;tRefreshLevels();
+
+
+const RAID_EVENTS=[
+ {name:"Багровый разлом",mode:"Обычный",start:"18:00",end:"18:25",secondCurrent:"22:00",secondEndCurrent:"22:25",secondAnnounced:"22:00",secondEndAnnounced:"22:25"},
+ {name:"Багровый разлом",mode:"Сложный",start:"18:30",end:"19:00",secondCurrent:"22:30",secondEndCurrent:"23:00",secondAnnounced:"22:30",secondEndAnnounced:"23:00"},
+ {name:"Кошмар — Цельтак",mode:"Обычный",start:"19:00",end:"19:55",secondCurrent:"23:00",secondEndCurrent:"23:55",secondAnnounced:"23:00",secondEndAnnounced:"23:55"},
+ {name:"Кошмар — Цельтак",mode:"Сложный",start:"20:00",end:"21:00",secondCurrent:"00:00",secondEndCurrent:"01:00",secondAnnounced:"00:00",secondEndAnnounced:"01:00"},
+ {name:"Каршид",mode:"Рейд на 4 игроков",start:"21:00",end:"22:00",secondCurrent:"01:00",secondEndCurrent:"02:00",secondAnnounced:"01:00",secondEndAnnounced:"02:00"}
+];
+const RAID_ZONES={ "Europe/Berlin":"Европа — Германия","America/New_York":"Америка — US East","America/Los_Angeles":"Америка — US West","America/Sao_Paulo":"Америка — São Paulo","Asia/Seoul":"Азия — Seoul","Asia/Hong_Kong":"Азия — Hong Kong","Asia/Singapore":"Азия — Singapore" };
+const AAC_MSK="Europe/Moscow";
+const raidPhoneZone=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";try{new Intl.DateTimeFormat("en",{timeZone:z});return z}catch{return "UTC"}};
+function raidParts(date,zone){const p=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=+x.value});return o}
+function raidZonedDate(y,m,d,hh,mm,zone){let guess=Date.UTC(y,m-1,d,hh,mm);for(let i=0;i<4;i++){const p=raidParts(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);const target=Date.UTC(y,m-1,d,hh,mm);const delta=target-represented;if(!delta)break;guess+=delta}return new Date(guess)}
+function raidDateLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
+function raidTimeLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
+function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>now)return candidate}return new Date(now.getTime()+86400000)}
+function raidDuration(ms){if(ms<=0)return"сейчас";const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+" д ":"")+(hours?hours+" ч ":"")+(mins?mins+" мин ":"")+secs+" сек"}
+function renderRaids(){
+ const server=$("raidServer").value,phone=raidPhoneZone(),mode=$("raidMode").value,now=new Date();
+ const events=RAID_EVENTS.flatMap(e=>[{...e,window:"Первое",time:e.start,endTime:e.end},{...e,window:"Второе",time:mode==="current"?e.secondCurrent:e.secondAnnounced,endTime:mode==="current"?e.secondEndCurrent:e.secondEndAnnounced}]);
+ const rows=events.map(e=>{const at=raidNextAt(e.time,server,now),end=raidNextAt(e.endTime,server,now);return {...e,at,end,local:raidTimeLabel(at,phone),msk:raidTimeLabel(at,AAC_MSK),mskDate:raidDateLabel(at,AAC_MSK),localDate:raidDateLabel(at,phone),serverDate:raidDateLabel(at,server),count:at-now}});
+ rows.sort((a,b)=>a.at-b.at);
+ $("raidZoneInfo").textContent="Сервер: "+server+" · Телефон: "+phone+" · Сейчас у сервера: "+raidTimeLabel(now,server)+" · На телефоне: "+raidTimeLabel(now,phone);
+ const next=rows[0];$("raidNext").innerHTML='<div class="raid-tag">СЛЕДУЮЩИЙ РЕЙД · '+esc(next.window)+'</div><h3 style="margin:5px 0">'+esc(next.name)+' — '+esc(next.mode)+'</h3><div class="raid-clock">'+next.local+' <span style="font-size:13px;font-weight:500">('+next.time+' сервер)</span></div><div>'+esc(next.localDate)+' · МСК '+esc(next.mskDate)+' '+esc(next.msk)+' · начнётся через <b>'+raidDuration(next.count)+'</b></div>';
+ $("raidSchedule").innerHTML=rows.map(r=>'<article class="raid-row"><div class="raid-row-main"><b>'+esc(r.name)+'</b><span class="raid-tag">'+esc(r.mode)+' · '+esc(r.window)+'</span></div><div style="text-align:right"><div class="raid-row-time">'+r.local+' · сервер '+r.time+'</div><span class="raid-tag">МСК '+esc(r.mskDate)+' '+esc(r.msk)+'</span><span class="raid-tag">'+esc(r.localDate)+' · до '+r.endTime+'</span></div><div class="raid-row-count"><span class="raid-tag">До начала</span><strong>'+raidDuration(r.count)+'</strong></div></article>').join("");
+
+}
+$("raidServer").onchange=()=>{try{renderRaids()}catch(error){console.error("Raid render failed",error);$("raidNext").textContent="Не удалось построить расписание рейдов: "+(error.message||error);}};
+$("raidMode").onchange=()=>{try{renderRaids()}catch(error){console.error("Raid render failed",error);$("raidNext").textContent="Не удалось построить расписание рейдов: "+(error.message||error);}};
+try{renderRaids()}catch(error){console.error("Raid initial render failed",error);$("raidNext").textContent="Ошибка расписания: "+(error.message||error);$("raidSchedule").textContent="Проверь часовой пояс устройства и выбранный сервер."}
+setInterval(()=>{if(!$("raids").classList.contains("hidden")){try{renderRaids()}catch(error){console.error("Raid refresh failed",error)}}},1000);
+
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmt(n){return Number(n.toFixed(3)).toString()}
+$("exportData").onclick=()=>{const backup=JSON.stringify(data,null,2);if(window.AndroidBridge?.isNativeApp?.()){AndroidBridge.saveBackup(backup);return}let blob=new Blob([backup],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="archeage-calculator-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importData").onclick=()=>$("importFile").click();
+function validBackup(d){
+ const textValue=(v,max=200)=>typeof v==="string"&&v.trim().length>0&&v.length<=max;
+ const quantity=(v,min=0)=>typeof v==="number"&&Number.isFinite(v)&&v>=min&&v<=1000000000;
+ const quality=v=>v===null||v===undefined||(Number.isInteger(v)&&v>=0&&v<=4);
+ if(!d||typeof d!=="object"||!Array.isArray(d.stock)||!Array.isArray(d.recipes)||d.stock.length>10000||d.recipes.length>5000)return false;
+ if(d.items!==undefined&&(!Array.isArray(d.items)||d.items.length>20000||!d.items.every(x=>x&&typeof x==="object"&&!Array.isArray(x))))return false;
+ if(!d.stock.every(x=>x&&typeof x==="object"&&textValue(x.name,160)&&quantity(x.qty)&&textValue(x.category,100)&&textValue(x.unit,24)&&quality(x.quality)))return false;
+ return d.recipes.every(r=>r&&typeof r==="object"&&textValue(r.id,100)&&textValue(r.name,160)&&quantity(r.yieldQty,0.000001)&&textValue(r.unit,24)&&(r.category===undefined||textValue(r.category,100))&&(r.originalName===undefined||typeof r.originalName==="string"&&r.originalName.length<=200)&&(r.rarity===undefined||r.rarity===null||typeof r.rarity==="string"&&r.rarity.length<=40)&&(r.classes===undefined||Array.isArray(r.classes)&&r.classes.length<=10&&r.classes.every(x=>typeof x==="string"&&x.length<=40))&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&typeof i==="object"&&textValue(i.name,160)&&quantity(i.qty,0.000001)&&textValue(i.unit||"шт.",24)&&quality(i.quality)&&(i.originalName===undefined||typeof i.originalName==="string"&&i.originalName.length<=200)));
+}
+$("importFile").onchange=async e=>{try{const file=e.target.files?.[0];if(!file||file.size>5*1024*1024)throw new Error("Файл пустой или превышает 5 МБ");const d=JSON.parse(await file.text());if(!validBackup(d))throw new Error("Структура резервной копии не прошла проверку");d.items=Array.isArray(d.items)?d.items:[];data=d;save();window.dispatchEvent(new Event("aac-profile-imported"));alert("Данные импортированы")}catch(error){alert("Не удалось импортировать резервную копию: "+(error.message||"проверь файл"))}finally{e.target.value=""}};
+if("serviceWorker"in navigator&&!window.AndroidBridge?.isNativeApp?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.warn("SW update failed",err)));
+try{renderStock()}catch(error){console.error("Stock render failed",error)}
+try{renderRecipes()}catch(error){console.error("Recipe list render failed",error)}
+try{fillRecipeSelect()}catch(error){console.error("Craft picker init failed",error)}
+try{renderDraft();showCraftRecipe()}catch(error){console.error("Craft details init failed",error)}
+loadNews();
+if($("classGrid"))renderClasses();
+if($("chronicleSearch")){$("chronicleSearch").addEventListener("input",renderChronicles);$("chronicleCategory").addEventListener("change",renderChronicles);}
+if($("classGrid"))$("classGrid").addEventListener("click",e=>{const b=e.target.closest("[data-class-id]");if(!b)return;expandedClassId=b.dataset.classId;renderClasses();});
+if($("chronicleList"))$("chronicleList").addEventListener("click",e=>{const b=e.target.closest("[data-chronicle-index]");if(!b)return;const idx=Number(b.dataset.chronicleIndex);expandedChronicleIndex=expandedChronicleIndex===idx?-1:idx;renderChronicles();});
+if($("stoneList"))$("stoneList").addEventListener("click",e=>{const b=e.target.closest("[data-stone-id]");if(!b)return;expandedSocketStoneId=expandedSocketStoneId===b.dataset.stoneId?null:b.dataset.stoneId;renderSocketStones();});
+["stoneSearch","stoneType","stoneSocket","stoneShape","stoneStatus"].forEach(id=>{const el=$(id);if(el)el.addEventListener(id==="stoneSearch"?"input":"change",renderSocketStones)});
+if(window.AndroidBridge?.isNativeApp?.()||!data.recipes.length||localStorage.getItem("aac_catalog_loaded")!=="2026-12-18-v15")loadStarterCatalog();
+else $("catalogStatus").textContent="Каталог рецептов загружен. Нажми «Обновить каталог рецептов», чтобы проверить обновления.";
+</script>
+<script src="profile.js"></script>
+<div class="asset-credits">Иллюстрации предметов: Game-icons.net (CC BY 3.0) и оригинальные SVG проекта; это не официальные иконки игры. <a href="./assets/icons/ATTRIBUTION.md" target="_blank" rel="noopener">Авторы, источники и лицензии</a>.</div>
+</body></html>

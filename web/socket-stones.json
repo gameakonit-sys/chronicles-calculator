@@ -1,0 +1,1384 @@
+{
+  "schemaVersion": 1,
+  "game": "ArcheAge Chronicles",
+  "updatedAt": "2026-12-18",
+  "status": "partial_verified",
+  "counts": {
+    "lunastones": 47,
+    "lunagems": 15
+  },
+  "notes": [
+    "Lunastones are selected by equipment family: Weapon, Armor or Accessory; the actual rolled stat is entered separately and must not be treated as the midpoint of the listed range.",
+    "Lunagems are matched by socket shape only (circular, square, triangular). Do not use Lunastone gear-family compatibility to filter Lunagems.",
+    "Pre-socketed Lunastones are represented once by the equipment.initialLunastone link and once by the stone.preSocketedIn reverse link. A character stat engine must count the embedded stone once, not once per link.",
+    "mappingStatus=verified requires both the Lunastone page and the equipment page to agree. pending_crosscheck means the equipment page confirms the built-in stone but the Lunastone page has not been independently rechecked.",
+    "The 4 Karshid entries are Wrathful Tyrant's Horn, Claw, Fang and Scale. Tail, Wing, Roar and Breath were inconsistent with current item/recipe pages and were removed from the working catalog."
+  ],
+  "stones": [
+    {
+      "id": "faint-circular",
+      "name": "Faint Circular Lunagem",
+      "type": "lunagem",
+      "rarity": "Common",
+      "itemLevel": 1,
+      "shape": "circular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "circular"
+      ]
+    },
+    {
+      "id": "faint-square",
+      "name": "Faint Square Lunagem",
+      "type": "lunagem",
+      "rarity": "Common",
+      "itemLevel": 1,
+      "shape": "square",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "square"
+      ]
+    },
+    {
+      "id": "faint-triangular",
+      "name": "Faint Triangular Lunagem",
+      "type": "lunagem",
+      "rarity": "Common",
+      "itemLevel": 1,
+      "shape": "triangular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "triangular"
+      ]
+    },
+    {
+      "id": "vivid-circular",
+      "name": "Vivid Circular Lunagem",
+      "type": "lunagem",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "shape": "circular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "circular"
+      ]
+    },
+    {
+      "id": "vivid-square",
+      "name": "Vivid Square Lunagem",
+      "type": "lunagem",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "shape": "square",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "square"
+      ]
+    },
+    {
+      "id": "vivid-triangular",
+      "name": "Vivid Triangular Lunagem",
+      "type": "lunagem",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "shape": "triangular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "triangular"
+      ]
+    },
+    {
+      "id": "lucid-circular",
+      "name": "Lucid Circular Lunagem",
+      "type": "lunagem",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "shape": "circular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "circular"
+      ]
+    },
+    {
+      "id": "lucid-square",
+      "name": "Lucid Square Lunagem",
+      "type": "lunagem",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "shape": "square",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "square"
+      ]
+    },
+    {
+      "id": "lucid-triangular",
+      "name": "Lucid Triangular Lunagem",
+      "type": "lunagem",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "shape": "triangular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "triangular"
+      ]
+    },
+    {
+      "id": "radiant-circular",
+      "name": "Radiant Circular Lunagem",
+      "type": "lunagem",
+      "rarity": "Epic",
+      "itemLevel": 30,
+      "shape": "circular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "circular"
+      ]
+    },
+    {
+      "id": "radiant-square",
+      "name": "Radiant Square Lunagem",
+      "type": "lunagem",
+      "rarity": "Epic",
+      "itemLevel": 30,
+      "shape": "square",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "square"
+      ]
+    },
+    {
+      "id": "radiant-triangular",
+      "name": "Radiant Triangular Lunagem",
+      "type": "lunagem",
+      "rarity": "Epic",
+      "itemLevel": 30,
+      "shape": "triangular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "triangular"
+      ]
+    },
+    {
+      "id": "luminous-circular",
+      "name": "Luminous Circular Lunagem",
+      "type": "lunagem",
+      "rarity": "Legendary",
+      "itemLevel": 40,
+      "shape": "circular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "circular"
+      ]
+    },
+    {
+      "id": "luminous-square",
+      "name": "Luminous Square Lunagem",
+      "type": "lunagem",
+      "rarity": "Legendary",
+      "itemLevel": 40,
+      "shape": "square",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "square"
+      ]
+    },
+    {
+      "id": "luminous-triangular",
+      "name": "Luminous Triangular Lunagem",
+      "type": "lunagem",
+      "rarity": "Legendary",
+      "itemLevel": 40,
+      "shape": "triangular",
+      "stats": [],
+      "statModel": "no-stats-listed",
+      "source": "RaidDex Lunastones & Lunagems database",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones",
+      "compatibleSocketShapes": [
+        "triangular"
+      ]
+    },
+    {
+      "id": "ancient-soldier-i",
+      "name": "Ancient Soldier Lunastone I",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Magic ATK",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Ancient Soldier's Helmet",
+        "South Aust Helmet",
+        "Ironbone Helmet",
+        "Shacklestone Helmet",
+        "Owl Knights' Helmet"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/ancient-soldier-lunastone-i",
+      "note": "Карточка камня подтверждает Magic ATK 2–3 и пять предметов. Обратная сверка карточек экипировки ещё не выполнена.",
+      "type": "lunastone",
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Magic ATK 2–3 и пять предметов. Обратная сверка карточек экипировки ещё не выполнена. Обратная проверка пройдена: карточка соответствующего предмета повторяет этот Lunastone и его характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bestower-of-grace",
+      "name": "Bestower of Grace Lunastone",
+      "rarity": "Epic",
+      "itemLevel": 33,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Magic Crit Chance ↑",
+          "min": 53,
+          "max": 288
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bestower of Grace"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bestower-of-grace-lunastone",
+      "note": "Карточка камня подтверждает Magic Crit Chance ↑ 53–288 и одноимённый предмет. Обратная сверка карточки оружия ещё не выполнена.",
+      "type": "lunastone",
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Magic Crit Chance ↑ 53–288 и одноимённый предмет. Обратная сверка карточки оружия ещё не выполнена. Обратная проверка пройдена: карточка соответствующего предмета повторяет этот Lunastone и его характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bloodfed-beast",
+      "name": "Bloodfed Beast Lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Wind ATK",
+          "min": 8,
+          "max": 19
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bloodfed Beast"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bloodfed-beast-lunastone",
+      "note": "Карточка камня подтверждает Wind ATK 8–19 и одноимённый предмет. Обратная сверка карточки оружия ещё не выполнена.",
+      "type": "lunastone",
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Wind ATK 8–19 и одноимённый предмет. Обратная сверка карточки оружия ещё не выполнена. Обратная проверка пройдена: карточка соответствующего предмета повторяет этот Lunastone и его характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bluefeather-i",
+      "name": "Bluefeather Lunastone I",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Damage to Elite Monsters ↑",
+          "min": 5,
+          "max": 14
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bluefeather Ritual Hood"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bluefeather-lunastone-i",
+      "note": "Карточка камня подтверждает Damage to Elite Monsters ↑ 5–14 и Bluefeather Ritual Hood. Обратная сверка карточки брони ещё не выполнена.",
+      "type": "lunastone",
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Damage to Elite Monsters ↑ 5–14 и Bluefeather Ritual Hood. Обратная сверка карточки брони ещё не выполнена. Обратная проверка пройдена: карточка соответствующего предмета повторяет этот Lunastone и его характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bluefeather-ii",
+      "name": "Bluefeather Lunastone II",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fire DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bluefeather Ritual Robe"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bluefeather-lunastone-ii",
+      "note": "Карточка камня подтверждает Fire DEF 21–60 и Bluefeather Ritual Robe. Обратная сверка карточки брони ещё не выполнена.",
+      "type": "lunastone",
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Fire DEF 21–60 и Bluefeather Ritual Robe. Обратная сверка карточки брони ещё не выполнена. Обратная проверка пройдена: карточка соответствующего предмета повторяет этот Lunastone и его характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "ancient-soldier-iii",
+      "name": "Ancient Soldier Lunastone III",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Physical ATK",
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Ancient Soldier's Gauntlets"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/ancient-soldier-lunastone-iii",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня: Physical ATK 2–3, Armor, Uncommon, item level 10. Обратная проверка Ancient Soldier's Gauntlets подтверждает этот камень и характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "ancient-soldier-iv",
+      "name": "Ancient Soldier Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Potion Potency",
+          "min": 60,
+          "max": 69
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Ancient Soldier's Greaves"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/ancient-soldier-lunastone-iv",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня: Potion Potency 60–69, Armor, Uncommon, item level 10. Обратная проверка Ancient Soldier's Greaves подтверждает этот камень и характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bluefeather-iii",
+      "name": "Bluefeather Lunastone III",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Damage to Elite Monsters ↑",
+          "min": 5,
+          "max": 14
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bluefeather Ritual Sleeves"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bluefeather-lunastone-iii",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня: Damage to Elite Monsters ↑ 5–14, Armor, Rare, item level 20. Обратная проверка Bluefeather Ritual Sleeves подтверждает этот камень и характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "bluefeather-iv",
+      "name": "Bluefeather Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fog DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Bluefeather Ritual Shoes"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/bluefeather-lunastone-iv",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня: Fog DEF 21–60, Armor, Rare, item level 20. Обратная проверка Bluefeather Ritual Shoes подтверждает этот камень и характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "id": "ancient-soldier-ii",
+      "name": "Ancient Soldier Lunastone II",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Potion Potency",
+          "min": 60,
+          "max": 69
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Ancient Soldier's Armor",
+        "South Aust Heavy Armor",
+        "Ironbone Heavy Armor",
+        "Shacklestone Heavy Armor",
+        "Owl Knights' Heavy Armor"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/ancient-soldier-lunastone-ii",
+      "sourceUpdatedAt": "2026-11-27",
+      "notes": "Карточка камня подтверждает Potion Potency 60–69 и пять предметов. Обратная проверка всех пяти карточек экипировки подтверждает Ancient Soldier Lunastone II и ту же характеристику.",
+      "mappingVerifiedAt": "2026-12-18"
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Weapon",
+      "randomStatCount": 1,
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingStatus": "verified",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "city-guard-axe",
+      "name": "City Guard Axe Lunastone",
+      "stats": [
+        {
+          "stat": "Physical Crit Chance ↑",
+          "min": 53,
+          "max": 61
+        }
+      ],
+      "preSocketedIn": [
+        "City Guard Axe"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/city-guard-axe-lunastone",
+      "notes": "Карточка камня подтверждает Physical Crit Chance ↑ 53–61, Weapon, Uncommon, item level 10. Обратная проверка карточки City Guard Axe подтверждает этот Lunastone и ту же характеристику."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Weapon",
+      "randomStatCount": 1,
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingStatus": "verified",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "city-guard-crossbow",
+      "name": "City Guard Crossbow Lunastone",
+      "stats": [
+        {
+          "stat": "Magic Crit Chance ↑",
+          "min": 53,
+          "max": 61
+        }
+      ],
+      "preSocketedIn": [
+        "City Guard Crossbow"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/city-guard-crossbow-lunastone",
+      "notes": "Карточка камня подтверждает Magic Crit Chance ↑ 53–61, Weapon, Uncommon, item level 10. Обратная проверка карточки City Guard Crossbow подтверждает этот Lunastone и ту же характеристику."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Weapon",
+      "randomStatCount": 1,
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingStatus": "verified",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "city-guard-hatchet",
+      "name": "City Guard Hatchet Lunastone",
+      "stats": [
+        {
+          "stat": "Physical Crit Chance ↑",
+          "min": 53,
+          "max": 61
+        }
+      ],
+      "preSocketedIn": [
+        "City Guard Hatchet"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/city-guard-hatchet-lunastone",
+      "notes": "Карточка камня подтверждает Physical Crit Chance ↑ 53–61, Weapon, Uncommon, item level 10. Обратная проверка карточки City Guard Hatchet подтверждает этот Lunastone и ту же характеристику."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Weapon",
+      "randomStatCount": 1,
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingStatus": "verified",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "city-guard-longsword",
+      "name": "City Guard Longsword Lunastone",
+      "stats": [
+        {
+          "stat": "Physical Crit Chance ↑",
+          "min": 53,
+          "max": 61
+        }
+      ],
+      "preSocketedIn": [
+        "City Guard Longsword"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/city-guard-longsword-lunastone",
+      "notes": "Карточка камня подтверждает Physical Crit Chance ↑ 53–61, Weapon, Uncommon, item level 10. Обратная проверка карточки City Guard Longsword подтверждает этот Lunastone и ту же характеристику."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Weapon",
+      "randomStatCount": 1,
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingStatus": "verified",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "city-guard-staff",
+      "name": "City Guard Staff Lunastone",
+      "stats": [
+        {
+          "stat": "Magic Crit Chance ↑",
+          "min": 53,
+          "max": 61
+        }
+      ],
+      "preSocketedIn": [
+        "City Guard Staff"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/city-guard-staff-lunastone",
+      "notes": "Карточка камня подтверждает Magic Crit Chance ↑ 53–61, Weapon, Uncommon, item level 10. Обратная проверка карточки City Guard Staff подтверждает этот Lunastone и ту же характеристику."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Tidal ATK",
+          "min": 13,
+          "max": 33
+        }
+      ],
+      "randomStatCount": 1,
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "centurions-axe",
+      "name": "Centurion's Axe Lunastone",
+      "preSocketedIn": [
+        "Centurion's Axe"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/centurions-axe-lunastone",
+      "notes": "Карточка камня подтверждает Tidal ATK 13–33. Обратная карточка Centurion's Axe показывает тот же pre-socketed Lunastone и диапазон."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Tidal ATK",
+          "min": 13,
+          "max": 33
+        }
+      ],
+      "randomStatCount": 1,
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "centurions-gladius",
+      "name": "Centurion's Gladius Lunastone",
+      "preSocketedIn": [
+        "Centurion's Gladius"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/centurions-gladius-lunastone",
+      "notes": "Карточка камня подтверждает Tidal ATK 13–33. Обратная карточка Centurion's Gladius показывает тот же pre-socketed Lunastone и диапазон."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Tidal ATK",
+          "min": 13,
+          "max": 33
+        }
+      ],
+      "randomStatCount": 1,
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "centurions-hatchet",
+      "name": "Centurion's Hatchet Lunastone",
+      "preSocketedIn": [
+        "Centurion's Hatchet"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/centurions-hatchet-lunastone",
+      "notes": "Карточка камня подтверждает Tidal ATK 13–33. Обратная карточка Centurion's Hatchet показывает тот же pre-socketed Lunastone и диапазон."
+    },
+    {
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Tidal ATK",
+          "min": 13,
+          "max": 33
+        }
+      ],
+      "randomStatCount": 1,
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone card; updated 27 Nov 2026",
+      "sourceUpdatedAt": "2026-11-27",
+      "mappingVerifiedAt": "2026-12-18",
+      "id": "centurions-wavesword",
+      "name": "Centurion's Wavesword Lunastone",
+      "preSocketedIn": [
+        "Centurion's Wavesword"
+      ],
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/centurions-wavesword-lunastone",
+      "notes": "Карточка камня подтверждает Tidal ATK 13–33. Обратная карточка Centurion's Wavesword показывает тот же pre-socketed Lunastone и диапазон."
+    },
+    {
+      "id": "golden-tree-i",
+      "name": "Golden Tree Lunastone I",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Move Speed",
+          "min": 11,
+          "max": 42
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Golden Tree Warden's Hood"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/golden-tree-wardens-hood",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "golden-tree-ii",
+      "name": "Golden Tree Lunastone II",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Move Speed",
+          "min": 11,
+          "max": 42
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Golden Tree Warden's Light Armor"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/golden-tree-wardens-light-armor",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "golden-tree-iv",
+      "name": "Golden Tree Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Move Speed",
+          "min": 11,
+          "max": 42
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Golden Tree Warden's Boots"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/golden-tree-wardens-boots",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "earth-i",
+      "name": "Earth Lunastone I",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Exhaust RES",
+          "min": 1,
+          "max": 10
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Radiant Earth Helm"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/radiant-earth-helm",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "earth-ii",
+      "name": "Earth Lunastone II",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fire DEF",
+          "min": 21,
+          "max": 188
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Radiant Earth Armor"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/radiant-earth-armor",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "dreadscale-i",
+      "name": "Dreadscale Lunastone I",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Tidal ATK",
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Dreadscale Hood"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/dreadscale-hood",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "dreadscale-ii",
+      "name": "Dreadscale Lunastone II",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Tidal DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Dreadscale Robe"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/dreadscale-robe",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "dreadscale-iv",
+      "name": "Dreadscale Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Tidal DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Dreadscale Boots"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/dreadscale-boots",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "razorwind-ii",
+      "name": "Razorwind Lunastone II",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Wind DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Razorwind Light Armor"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/razorwind-light-armor",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "razorwind-iii",
+      "name": "Razorwind Lunastone III",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Wind ATK",
+          "min": 3,
+          "max": 7
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Razorwind Gloves"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/razorwind-gloves",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "razorwind-iv",
+      "name": "Razorwind Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Wind DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Razorwind Boots"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/razorwind-boots",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "howling-slayer-i",
+      "name": "Howling Slayer Lunastone I",
+      "type": "lunastone",
+      "rarity": "Epic",
+      "itemLevel": 28,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Magic Crit Chance ↑",
+          "min": 27,
+          "max": 89
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Howling Slayer's Hat"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/howling-slayers-hat",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "grisly-predator-i",
+      "name": "Grisly Predator's Lunastone I",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fog ATK",
+          "min": 5,
+          "max": 12
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Grisly Predator's Helmet"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/grisly-predators-helmet",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "high-priest-ii",
+      "name": "High Priest Lunastone II",
+      "type": "lunastone",
+      "rarity": "Epic",
+      "itemLevel": 28,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Physical DEF",
+          "min": 6,
+          "max": 37
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Ruthless High Priest Robe"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/ruthless-high-priest-robe",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "mirage-i",
+      "name": "Mirage Lunastone I",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 3,
+          "max": 23
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Garden's Mirage Hood"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/gardens-mirage-hood",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "mirage-ii",
+      "name": "Mirage Lunastone II",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Wind DEF",
+          "min": 21,
+          "max": 188
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Garden's Mirage Robe"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/gardens-mirage-robe",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "mirage-iii",
+      "name": "Mirage Lunastone III",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 3,
+          "max": 23
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Garden's Mirage Sleeves"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/gardens-mirage-sleeves",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "mirage-iv",
+      "name": "Mirage Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Potion Potency",
+          "min": 60,
+          "max": 115
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Garden's Mirage Slippers"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/gardens-mirage-slippers",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "vengeful-chainmail-ii",
+      "name": "Vengeful Chainmail Lunastone II",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Steel DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Vengeful Chainmail Armor"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/vengeful-chainmail-armor",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "vengeful-chainmail-iv",
+      "name": "Vengeful Chainmail Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Rare",
+      "itemLevel": 20,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Tidal DEF",
+          "min": 21,
+          "max": 60
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Vengeful Chainmail Greaves"
+      ],
+      "mappingStatus": "pending_crosscheck",
+      "source": "RaidDex individual equipment entry; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/items/vengeful-chainmail-greaves",
+      "notes": "Предметная карточка подтверждает встроенный камень и диапазон. Требуется отдельная сверка карточки самого камня."
+    },
+    {
+      "id": "wrathful-tyrant-horn",
+      "name": "Wrathful Tyrant's Horn Lunastone",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 10,
+          "max": 76
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Wrathful Tyrant's Horn"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and weapon entries; updated 17 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/wrathful-tyrants-horn-lunastone",
+      "notes": "Проверено по отдельной карточке камня и соответствующей карточке оружия; извлечение уничтожает экипировку."
+    },
+    {
+      "id": "wrathful-tyrant-claw",
+      "name": "Wrathful Tyrant's Claw Lunastone",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 10,
+          "max": 76
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Wrathful Tyrant's Claw"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and weapon entries; updated 17 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/wrathful-tyrants-claw-lunastone",
+      "notes": "Проверено по отдельной карточке камня и соответствующей карточке оружия; извлечение уничтожает экипировку."
+    },
+    {
+      "id": "wrathful-tyrant-fang",
+      "name": "Wrathful Tyrant's Fang Lunastone",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 10,
+          "max": 76
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Wrathful Tyrant's Fang"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and weapon entries; updated 17 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/wrathful-tyrants-fang-lunastone",
+      "notes": "Проверено по отдельной карточке камня и соответствующей карточке оружия; извлечение уничтожает экипировку."
+    },
+    {
+      "id": "wrathful-tyrant-scale",
+      "name": "Wrathful Tyrant's Scale Lunastone",
+      "type": "lunastone",
+      "rarity": "Legendary",
+      "itemLevel": 33,
+      "socket": "Weapon",
+      "stats": [
+        {
+          "stat": "Fire ATK",
+          "min": 10,
+          "max": 76
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Wrathful Tyrant's Scale"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and weapon entries; updated 17 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/wrathful-tyrants-scale-lunastone",
+      "notes": "Проверено по отдельной карточке камня и соответствующей карточке оружия; извлечение уничтожает экипировку."
+    },
+    {
+      "id": "cultist-i",
+      "name": "Cultist Lunastone I",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "SP Regen",
+          "min": 5,
+          "max": 6
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Cultist Hood",
+        "Golden Anchor Bandana",
+        "Martyr's Hood",
+        "Starwanderer Hood",
+        "Worshiper Helm"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and equipment pages; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/cultist-lunastone-i",
+      "notes": "Камень и обратные связи со встроенными предметами сверены по отдельным карточкам. Эффект учитывается только один раз."
+    },
+    {
+      "id": "cultist-ii",
+      "name": "Cultist Lunastone II",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Steel DEF",
+          "min": 21,
+          "max": 25
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Cultist Robe"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and equipment pages; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/cultist-lunastone-ii",
+      "notes": "Камень и обратные связи со встроенными предметами сверены по отдельным карточкам. Эффект учитывается только один раз."
+    },
+    {
+      "id": "cultist-iii",
+      "name": "Cultist Lunastone III",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "SP Regen",
+          "min": 5,
+          "max": 6
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Cultist Sleeves"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and equipment pages; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/cultist-lunastone-iii",
+      "notes": "Камень и обратные связи со встроенными предметами сверены по отдельным карточкам. Эффект учитывается только один раз."
+    },
+    {
+      "id": "cultist-iv",
+      "name": "Cultist Lunastone IV",
+      "type": "lunastone",
+      "rarity": "Uncommon",
+      "itemLevel": 10,
+      "socket": "Armor",
+      "stats": [
+        {
+          "stat": "Wind DEF",
+          "min": 21,
+          "max": 25
+        }
+      ],
+      "randomStatCount": 1,
+      "preSocketedIn": [
+        "Cultist Shoes",
+        "Golden Anchor Shoes",
+        "Martyr's Shoes",
+        "Starwanderer Boots",
+        "Worshiper Shoes"
+      ],
+      "mappingStatus": "verified",
+      "source": "RaidDex individual Lunastone and equipment pages; verified 18 Dec 2026",
+      "sourceUrl": "https://raiddex.com/en/archeage-chronicles/lunastones/cultist-lunastone-iv",
+      "notes": "Камень и обратные связи со встроенными предметами сверены по отдельным карточкам. Эффект учитывается только один раз."
+    }
+  ]
+}

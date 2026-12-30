@@ -1,0 +1,684 @@
+{
+  "source": "Steam News API — ArcheAge Chronicles (App ID 3218230)",
+  "sourceUrl": "https://steamcommunity.com/app/3218230/allnews/",
+  "fetchedAt": "2026-12-30T17:14:17.406758+00:00",
+  "total": 75,
+  "archiveLimit": 2000,
+  "items": [
+    {
+      "id": "aac-manual-2026-12-24-0",
+      "title": "Письмо руководителя XLGAMES: будущее ArcheAge Chronicles",
+      "url": "https://steamcommunity.com/app/3218230/allnews/",
+      "publishedAt": "2026-12-24",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "aac-manual-2026-12-23-1",
+      "title": "Технические работы завершены — патч 23 декабря",
+      "url": "https://steamcommunity.com/app/3218230/allnews/",
+      "publishedAt": "2026-12-23",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "aac-manual-2026-12-23-2",
+      "title": "Объявление о плановых технических работах",
+      "url": "https://steamcommunity.com/app/3218230/allnews/",
+      "publishedAt": "2026-12-23",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "aac-manual-2026-12-22-3",
+      "title": "Объявлены победители события первого убийства Каршида",
+      "url": "https://steamcommunity.com/app/3218230/allnews/",
+      "publishedAt": "2026-12-22",
+      "category": "События",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "aac-patch-2026-12-17",
+      "title": "Scheduled Maintenance Completed & Patch Notes",
+      "url": "https://store.steampowered.com/news/app/3218230/view/726931999235768323",
+      "publishedAt": "2026-12-17T09:09:20.000Z",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1852363463723461",
+      "title": "Scheduled Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463723461",
+      "publishedAt": "2026-12-16T07:30:04.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851729137113984",
+      "title": "[Event] Be the First to Defeat Karshid on Your Server!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113984",
+      "publishedAt": "2026-12-10T10:32:39.000Z",
+      "category": "События",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851729137113704",
+      "title": "December 10 Update Patch Notes",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137113704",
+      "publishedAt": "2026-12-10T09:14:55.000Z",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851729137112907",
+      "title": "Privacy Policy Update Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112907",
+      "publishedAt": "2026-12-10T04:00:14.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851729137110112",
+      "title": "December 10 First Major Update Announcement",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137110112",
+      "publishedAt": "2026-12-09T12:08:25.000Z",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851095567586390",
+      "title": "[Notice] Account Sanction Notice for Terms of Service Violation",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586390",
+      "publishedAt": "2026-12-07T07:30:06.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1851095567576809",
+      "title": "[Notice] Account Sanctions for Use of Unauthorized Programs",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567576809",
+      "publishedAt": "2026-12-04T07:51:40.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460853002434",
+      "title": "Scheduled Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002434",
+      "publishedAt": "2026-12-01T08:20:54.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460853001694",
+      "title": "Scheduled Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853001694",
+      "publishedAt": "2026-12-01T03:31:35.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460852998076",
+      "title": "Machine Translation Coming for Ukrainian, Russian, and German",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998076",
+      "publishedAt": "2026-11-30T08:25:59.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460852984142",
+      "title": "[Ham’s Letter] On Recent Balance Changes and Upcoming Updates",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852984142",
+      "publishedAt": "2026-11-26T06:00:30.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460852980300",
+      "title": "Temporary Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852980300",
+      "publishedAt": "2026-11-25T08:41:17.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1850460852979447",
+      "title": "Temporary Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852979447",
+      "publishedAt": "2026-11-25T01:58:53.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849827110431414",
+      "title": "Jay's Notes — About the Shop Sell Price Adjustment",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110431414",
+      "publishedAt": "2026-11-20T09:22:03.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849827110431317",
+      "title": "[Notice] Account Sanctions for Use of Unauthorized Programs",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110431317",
+      "publishedAt": "2026-11-20T08:45:12.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849827110431312",
+      "title": "Temporary Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110431312",
+      "publishedAt": "2026-11-20T08:40:24.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849827110430546",
+      "title": "Temporary Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110430546",
+      "publishedAt": "2026-11-20T02:09:19.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849827110423959",
+      "title": "Client Update Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110423959",
+      "publishedAt": "2026-11-18T12:06:22.000Z",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849458702692830",
+      "title": "[Notice] Account Sanction Notice for Terms of Service Violation",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702692830",
+      "publishedAt": "2026-11-17T08:57:53.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849458702692723",
+      "title": "Scheduled Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702692723",
+      "publishedAt": "2026-11-17T08:20:05.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849458702688683",
+      "title": "Scheduled Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702688683",
+      "publishedAt": "2026-11-16T08:40:46.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849192144186491",
+      "title": "Jay's Notes — Class and Crafting Balance Improvements",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144186491",
+      "publishedAt": "2026-11-13T09:22:36.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849192144182122",
+      "title": "Temporary Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144182122",
+      "publishedAt": "2026-11-12T09:01:46.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849192144181140",
+      "title": "Temporary Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144181140",
+      "publishedAt": "2026-11-12T01:56:11.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1849192144177579",
+      "title": "Jay's Notes — About the Equipment Temper Balance Adjustments",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144177579",
+      "publishedAt": "2026-11-11T07:29:59.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643358706",
+      "title": "[Notice] Account Sanction Notice for Terms of Service Violation",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643358706",
+      "publishedAt": "2026-11-10T09:51:58.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643355427",
+      "title": "[Notice] Incorrect Stats Applied When Tempering Certain Equipment Items",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643355427",
+      "publishedAt": "2026-11-09T13:28:48.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643354637",
+      "title": "[Notice] Account Sanction Notice for Terms of Service Violation",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643354637",
+      "publishedAt": "2026-11-09T08:17:42.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643348762",
+      "title": "Temporary Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643348762",
+      "publishedAt": "2026-11-07T08:30:53.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643348117",
+      "title": "Temporary Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643348117",
+      "publishedAt": "2026-11-07T02:06:07.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848664643340629",
+      "title": "[Notice] Account Sanction Notice for Terms of Service Violation",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643340629",
+      "publishedAt": "2026-11-05T10:19:08.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848557880480627",
+      "title": "Temporary Maintenance Completed",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880480627",
+      "publishedAt": "2026-11-04T19:53:17.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848557880479291",
+      "title": "Temporary Maintenance Notice",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880479291",
+      "publishedAt": "2026-11-04T14:10:18.000Z",
+      "category": "Технические работы",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848557880478691",
+      "title": "[Notice] Key Issues on Early Access Launch Day and Our Response Plan",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880478691",
+      "publishedAt": "2026-11-04T10:57:25.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1848557880478435",
+      "title": "В раннем доступе Steam состоялся релиз ArcheAge Chronicles с пиком в 26 тысяч игроков и смешанными отзывами",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1848557880478435",
+      "publishedAt": "2026-11-04T09:20:44.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1848557880477098",
+      "title": "ArcheAge Chronicles – Early Access Is Now Live!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880477098",
+      "publishedAt": "2026-11-03T23:16:31.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847920302252017",
+      "title": "Early Access Pre-Download Now Available!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302252017",
+      "publishedAt": "2026-11-03T13:38:11.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847920302250804",
+      "title": "[Notice] Language Support and Steam Family Sharing",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302250804",
+      "publishedAt": "2026-11-03T06:28:42.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847920302248591",
+      "title": "Продюсер ArcheAge Chronicles рассказал о графике выхода обновлений, дизайне и развитии жанра MMO",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1847920302248591",
+      "publishedAt": "2026-11-02T15:13:42.000Z",
+      "category": "Обновления и патчи",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1847920302247074",
+      "title": "ArcheAge Chronicles раскрыла системные требования: для 60 FPS в 1080p понадобится 32 ГБ ОЗУ",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1847920302247074",
+      "publishedAt": "2026-11-02T06:03:42.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1847920302247056",
+      "title": "[Notice] Server Transfers and Cross-Server Play",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302247056",
+      "publishedAt": "2026-11-02T05:56:25.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847920302234195",
+      "title": "A Letter from Producer Ham — From the Demo to Early Access",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302234195",
+      "publishedAt": "2026-10-29T10:20:30.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847286114050136",
+      "title": "ArcheAge Chronicles отправляет в Аурорию - ранний доступ стартует 3 ноября",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1847286114050136",
+      "publishedAt": "2026-10-27T15:51:08.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1847286114049261",
+      "title": "ArcheAge Chronicles Release Date Revealed — Pre-Orders Now Open",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114049261",
+      "publishedAt": "2026-10-27T15:08:42.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847286114045726",
+      "title": "ArcheAge Chronicles – Steam Next Fest Demo Has Ended",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114045726",
+      "publishedAt": "2026-10-26T17:00:23.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847286114035008",
+      "title": "[Notice] New Server Added",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114035008",
+      "publishedAt": "2026-10-23T05:00:32.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847286114028968",
+      "title": "[ArcheAge Chronicles] Early Access Content, Future Plans & Pricing",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114028968",
+      "publishedAt": "2026-10-21T14:03:09.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1847286114027712",
+      "title": "[Notice] Black Screen When Launching ArcheAge Chronicles",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114027712",
+      "publishedAt": "2026-10-21T06:29:13.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1846651706693103",
+      "title": "ArcheAge Chronicles открывает демо в Steam и зовёт к древним руинам",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1846651706693103",
+      "publishedAt": "2026-10-19T21:51:10.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1846651706691788",
+      "title": "Разработчики ArcheAge Chronicles запустили демоверсию в Steam и раскрыли детали раннего доступа",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1846651706691788",
+      "publishedAt": "2026-10-19T17:17:33.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1846651706691186",
+      "title": "ArcheAge Chronicles – Steam Next Fest Demo Is Now Live!",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706691186",
+      "publishedAt": "2026-10-19T16:45:04.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1846651706685895",
+      "title": "A Letter from Producer Ham — Steam Next Fest Demo Details",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706685895",
+      "publishedAt": "2026-10-18T01:00:40.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1846651706679841",
+      "title": "ArcheAge Chronicles – Introducing Our Partner Creators",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706679841",
+      "publishedAt": "2026-10-16T02:04:32.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1846651706677839",
+      "title": "How Progression Works in ArcheAge Chronicles",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706677839",
+      "publishedAt": "2026-10-15T14:00:43.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1846018067926240",
+      "title": "The Direction We're Taking with ArcheAge Chronicles",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067926240",
+      "publishedAt": "2026-10-07T14:02:00.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1845383656394152",
+      "title": "ArcheAge Chronicles вернет дух первой ArcheAge - PvP построят вокруг добровольного риска и конфликтов между гильдиями",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1845383656394152",
+      "publishedAt": "2026-10-05T15:34:50.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1845383656391372",
+      "title": "Let's Talk PvP in ArcheAge Chronicles",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656391372",
+      "publishedAt": "2026-10-04T14:00:28.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1845383656385538",
+      "title": "ArcheAge Chronicles впервые даст попробовать PvP - бесплатное демо будет доступно целую неделю",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru - официальная группа/1845383656385538",
+      "publishedAt": "2026-10-02T08:55:30.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "PlayGround.ru - официальная группа"
+    },
+    {
+      "id": "1845383656381550",
+      "title": "ArcheAge Chronicles - Steam Next Fest Demo Announcement",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656381550",
+      "publishedAt": "2026-10-01T14:30:33.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1844115010493554",
+      "title": "[Global PM] Introducing Don",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010493554",
+      "publishedAt": "2026-09-18T01:00:28.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1844115010489203",
+      "title": "ArcheAge Chronicles – Partner Creator Program",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844115010489203",
+      "publishedAt": "2026-09-16T14:00:27.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1843481262703349",
+      "title": "A Letter from Producer Ham — Network Test & Publishing Update",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262703349",
+      "publishedAt": "2026-09-15T01:51:07.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1843481262698846",
+      "title": "ArcheAge Chronicles - Network Test Has Ended",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262698846",
+      "publishedAt": "2026-09-13T05:00:08.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1843481262698496",
+      "title": "ArcheAge Chronicles - Network Test Now Live",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262698496",
+      "publishedAt": "2026-09-12T23:01:51.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1843481262696661",
+      "title": "ArcheAge Chronicles – Network Test Pre-Download",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1843481262696661",
+      "publishedAt": "2026-09-11T23:30:17.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1842846814443457",
+      "title": "ArcheAge Chronicles - Network Test Announcement",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1842846814443457",
+      "publishedAt": "2026-09-03T14:09:52.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1833968530886953",
+      "title": "Official ArcheAge Chronicles Discord Now Open",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1833968530886953",
+      "publishedAt": "2026-05-28T02:37:39.000Z",
+      "category": "Объявления",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "1806698490681773",
+      "title": "ArcheAge Chronicles Producer's Letter – Pioneering a New Era",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1806698490681773",
+      "publishedAt": "2025-07-31T13:00:23.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "6931694080292949827",
+      "title": "[ArcheAge Chronicles] Developer Diary - Our Vision",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6931694080292949827",
+      "publishedAt": "2024-10-10T23:05:14.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    },
+    {
+      "id": "6339469370176204586",
+      "title": "[ArcheAge Chronicles] A letter from the Executive Producer",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/6339469370176204586",
+      "publishedAt": "2024-09-24T23:03:06.000Z",
+      "category": "Письма разработчиков",
+      "source": "Steam · XLGAMES",
+      "feed": "Community Announcements"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const path=require('node:path');
+const file=path.join(__dirname,'../web/profile.js');
+const store={};const nodes=new Map();const handlers={};const documentEvents={};
+function node(id){if(!nodes.has(id))nodes.set(id,{textContent:'',innerHTML:'',value:'',classList:{contains:()=>false},addEventListener:(name,fn)=>{handlers[name]=fn}});return nodes.get(id)}
+const data={stock:[{name:'Тестовый ресурс',qty:7}],recipes:[],items:[]};
+const ctx=vm.createContext({URL,data,classCatalog:[],document:{baseURI:"https://appassets.androidplatform.net/assets/index.html",getElementById:node,addEventListener:(name,fn)=>{documentEvents[name]=fn}},window:{addEventListener:()=>{}},localStorage:{setItem:(k,v)=>{store[k]=v}},fetch:()=>Promise.resolve({json:()=>Promise.resolve({stones:[]})}),esc:s=>String(s).replace(/[&<>"']/g,'_'),itemIcon:()=>'',console});
+vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+const show=()=>documentEvents.click({target:{closest:()=>true}});
+const change=(scope,key,value,type='text')=>handlers.change({target:{dataset:{scope,key},value,checked:!!value,type}});
+const click=(dataset)=>handlers.click({target:{closest:()=>({dataset})}});
+show();assert.match(node('profileBody').innerHTML,/Мой персонаж/);
+change('base','nick','Следопыт');change('base','level',37);change('base','budget',108);change('points','agility',12);assert.match(node('profileBudget').textContent,/96/);
+click({action:'add-skill'});change('skill','0.name','Пример');change('skill','0.points',2);change('skill','0.active',true,'checkbox');assert.equal(data.profile.builds['ranger:Длинный лук'].skills[0].unlocked,true);
+change('base','weapon','Топор');assert.equal(data.profile.builds['ranger:Топор'].skills.length,0);change('base','weapon','Длинный лук');assert.equal(data.profile.builds['ranger:Длинный лук'].skills[0].name,'Пример');
+change('observed','hp','500');click({action:'snapshot'});change('observed','hp','450');assert.match(node('profileComparison').innerHTML,/-50/);
+assert.equal(JSON.parse(store.aac_data).stock[0].qty,7);assert.equal(JSON.parse(store.aac_data).profile.nick,'Следопыт');
+change('base','classId','warrior');assert.equal(data.profile.weapon,'Длинный меч');assert.equal(data.profile.builds['ranger:Длинный лук'].skills.length,1);
+show();assert.match(node('profileBody').innerHTML,/Следопыт/);console.log('PASS profile model: storage, budget, talent states per weapon, class switching, stat comparison, existing stock');

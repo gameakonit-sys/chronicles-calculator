@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "packageName": "com.gameakonit.aaccalculator",
+  "versionCode": 1000003,
+  "versionName": "1.0.3",
+  "apkUrl": "",
+  "sha256": "",
+  "sizeBytes": 0,
+  "changes": ["Раздел «Мой персонаж»", "Обновление новостей и расписания", "Сортировка по редкости"],
+  "releaseNotes": "Черновик. Уведомления отключены до проверки подписанной сборки."
+}

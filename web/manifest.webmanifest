@@ -1,0 +1,9 @@
+{
+  "name": "ArcheAge Chronicles Calculator",
+  "short_name": "AAC Calc",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11161b",
+  "theme_color": "#171b20",
+  "icons": []
+}
