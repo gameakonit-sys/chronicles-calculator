@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 import subprocess
 import urllib.parse
@@ -22,9 +23,10 @@ a = p.parse_args()
 try:
     u = urllib.parse.urlparse(a.url)
     prefix = "/gameakonit-sys/chronicles-calculator/releases/download/"
-    if (u.scheme != "https" or u.netloc != "github.com" or not u.path.startswith(prefix)
-            or len(u.path[len(prefix):].split("/")) != 2 or not u.path.lower().endswith(".apk") or u.query or u.fragment):
-        raise ValueError("Unexpected release URL: use the APK download URL from this repository's release")
+    expected_path = prefix + "v" + a.version_name + "/AAC-Calculator-v" + a.version_name + ".apk"
+    if (u.scheme != "https" or u.netloc != "github.com" or u.path != expected_path
+            or u.query or u.fragment or not re.fullmatch(r"[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}", a.version_name)):
+        raise ValueError("Unexpected release URL: use the exact vX.Y.Z tag and AAC-Calculator-vX.Y.Z.apk filename")
     if a.version_code <= 0 or not 1 <= len(a.version_name) <= 40 or len(a.change) > 12:
         raise ValueError("Invalid version or too many change notes")
     if a.signer_sha256.lower().replace(":", "") != SIGNER_SHA256:
