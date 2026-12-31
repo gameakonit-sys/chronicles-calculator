@@ -1,16 +1,16 @@
 {
-  "enabled": false,
+  "enabled": true,
   "packageName": "com.gameakonit.aaccalculator",
   "versionCode": 1000004,
   "versionName": "1.0.4",
-  "apkUrl": "",
-  "sha256": "",
-  "sizeBytes": 0,
+  "apkUrl": "https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v1.0.4/AAC-Calculator-v1.0.4.apk",
+  "sha256": "1ec44a36b37b105969db326f9d1df52b53dec22b3abf4d8e0ef909d80adcbfed",
+  "sizeBytes": 1862946,
   "changes": [
     "Раздел «Мой персонаж»",
     "Обновление новостей и расписания",
     "Сортировка по редкости",
     "Проверка обновлений без разрешения на установку приложений: открытие страницы релиза в браузере"
   ],
-  "releaseNotes": "Черновик. Обновления отключены до проверки новой подписанной сборки и разрешения проблемы Play Protect."
+  "releaseNotes": "• Раздел «Мой персонаж»\n• Обновление новостей и расписания\n• Сортировка по редкости\n• Проверка обновлений без разрешения на установку приложений: открытие страницы релиза в браузере"
 }
