@@ -32,4 +32,13 @@ for (const match of read('web/index.html').matchAll(/<script(?:\s[^>]*)?>([\s\S]
 }
 new vm.Script(read('web/profile.js'));
 new vm.Script(read('web/sw.js'));
+const androidManifest=read('android/app/src/main/AndroidManifest.xml');
+const updater=read('android/app/src/main/java/com/gameakonit/aaccalculator/Updater.java');
+const activity=read('android/app/src/main/java/com/gameakonit/aaccalculator/MainActivity.java');
+assert.doesNotMatch(androidManifest,/REQUEST_INSTALL_PACKAGES|FileProvider/);
+assert.doesNotMatch(updater,/canRequestPackageInstalls|ACTION_MANAGE_UNKNOWN_APP_SOURCES|application\/vnd\.android\.package-archive|FileProvider|FileOutputStream|PackageInstaller/);
+assert.doesNotMatch(activity,/INSTALL_PERMISSION|onPermissionResult/);
+assert.match(updater,/RELEASE_ROOT\+"tag\/v"\+r\.name/);
+assert.match(updater,/CATEGORY_BROWSABLE/);
+assert.ok(manifest.enabled===false || manifest.apkUrl===`https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v${manifest.versionName}/AAC-Calculator-v${manifest.versionName}.apk`);
 console.log('PASS assets, JSON catalogs, local icons, JavaScript syntax, OTA metadata');
