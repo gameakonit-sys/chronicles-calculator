@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 
 public final class MainActivity extends Activity {
     private static final String HOME = "https://appassets.androidplatform.net/assets/index.html";
-    private static final int EXPORT = 40, IMPORT = 41, INSTALL_PERMISSION = 42;
+    private static final int EXPORT = 40, IMPORT = 41;
     private WebView web;
     private Updater updater;
     private String pendingBackup;
@@ -65,7 +65,7 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
-        updater = new Updater(this,INSTALL_PERMISSION);
+        updater = new Updater(this);
         web.loadUrl(HOME);
     }
     @Override protected void onResume(){super.onResume();if(updater!=null)updater.check(false);}
@@ -74,7 +74,6 @@ public final class MainActivity extends Activity {
         super.onActivityResult(request,result,intent);
         if(request==EXPORT){String value=pendingBackup;pendingBackup=null;if(result==RESULT_OK&&intent!=null&&value!=null){try(OutputStream out=getContentResolver().openOutputStream(intent.getData())){if(out==null)throw new IllegalStateException();out.write(value.getBytes(StandardCharsets.UTF_8));toast("Резервная копия сохранена");}catch(Exception e){toast("Не удалось сохранить копию");}}}
         else if(request==IMPORT&&pendingImport!=null){Uri uri=result==RESULT_OK&&intent!=null?intent.getData():null;pendingImport.onReceiveValue(uri==null?null:new Uri[]{uri});pendingImport=null;}
-        else if(request==INSTALL_PERMISSION&&updater!=null){updater.onPermissionResult();}
     }
     void toast(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
     public final class Bridge {
