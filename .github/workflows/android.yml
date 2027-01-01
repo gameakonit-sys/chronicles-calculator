@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node tests/profile.test.cjs && node tests/stock.test.cjs && node tests/home.test.cjs && node tests/assets.test.cjs
+      - run: node tests/profile.test.cjs && node tests/stock.test.cjs && node tests/home.test.cjs && node tests/assets.test.cjs && node tests/i18n.test.cjs
       - run: python3 tests/test_release_tools.py
       - uses: actions/setup-java@v4
         with:

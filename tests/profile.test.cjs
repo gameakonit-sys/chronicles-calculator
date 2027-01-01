@@ -14,10 +14,10 @@ const click=(dataset)=>handlers.click({target:{closest:()=>({dataset})}});
 show();assert.match(node('profileBody').innerHTML,/Мой персонаж/);
 assert.equal(data.profile.observed.hp,'');assert.equal(data.profile.statTotals.agility,'');
 assert.match(node('profileBody').innerHTML,/data-key="hp" value=""[^>]+placeholder="0"/);
-assert.match(node('profileAnalysis').innerHTML,/серые нули — пустые поля/);
+assert.match(node('profileAnalysis').innerHTML,/серые нули — пустые поля/i);
 assert.doesNotMatch(node('profileAnalysis').innerHTML,/Слабые стороны и резервы/);
 
-change('base','nick','Следопыт');change('base','level',37);change('base','budget',108);for(const [k,v] of Object.entries({strength:15,agility:39,constitution:8,intelligence:12,talent:17,endurance:11}))change('statTotals',k,v);
+change('base','nick','Следопыт');change('base','classId','ranger');change('base','level',37);change('base','budget',108);for(const [k,v] of Object.entries({strength:15,agility:39,constitution:8,intelligence:12,talent:17,endurance:11}))change('statTotals',k,v);
 assert.match(node('profileBudget').textContent,/96/);
 change('statTotals','agility',115);change('statTotals','talent',37);change('base','remainingPoints',0);
 assert.equal(data.profile.points.agility,88);assert.equal(data.profile.points.talent,20);assert.match(node('profileBudget').textContent,/108 из 108/);assert.match(node('profileBudget').textContent,/В игре осталось: 0/);
@@ -46,4 +46,15 @@ change('base','classId','warrior');assert.equal(data.profile.weapon,'Длинн�
 show();assert.match(node('profileBody').innerHTML,/Следопыт/);
 data.profile={version:2,classId:'ranger',level:37,points:{agility:89,talent:19},observed:{hp:850}};show();
 assert.equal(data.profile.statTotals.agility,116);assert.equal(data.profile.statTotals.talent,36);assert.equal(data.profile.observed.hp,850);assert.equal(Object.values(data.profile.points).reduce((a,b)=>a+b,0),108);
+// The same level produces the same budget but different class plans, even before detailed stats.
+data.profile=undefined;show();
+assert.match(node('profileAllocation').innerHTML,/Выбери класс и укажи уровень/);
+change('base','level',37);assert.match(node('profileAllocation').innerHTML,/Выбери класс/);
+change('base','classId','ranger');const ranger=node('profileAllocation').innerHTML;
+assert.match(ranger,/108 очков/);assert.match(ranger,/Всего рекомендовано: 108 \/ 108/);assert.match(ranger,/Основной профиль: Ловкость/);
+change('base','classId','mage');const mage=node('profileAllocation').innerHTML;
+assert.match(mage,/Основной профиль: Интеллект/);assert.match(mage,/Всего рекомендовано: 108 \/ 108/);assert.notEqual(mage,ranger);
+change('base','classId','berserker');assert.match(node('profileAllocation').innerHTML,/Основной профиль: Сила/);
+change('base','level',40);assert.match(node('profileAllocation').innerHTML,/117 очков/);
+change('base','level',41);assert.match(node('profileAllocation').innerHTML,/Для уровня выше 40/);
 console.log('PASS profile model: storage, budget, talent states per weapon, class switching, stat comparison, existing stock');

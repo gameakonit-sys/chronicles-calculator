@@ -244,12 +244,13 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 .profile-stat-section{margin:10px 0}.profile-stat-section summary{font-size:15px}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profile-fields>label{margin:0;min-width:0;display:block;font-size:12px;color:var(--muted)}.profile-fields>label input{margin-top:5px;font-size:16px;padding:9px 8px;min-height:42px}
 .profile-fields .stat-pair{grid-column:1/-1;display:grid;gap:5px}.stat-pair-name{color:var(--gold2);font-size:13px}.profile-pair-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.profile-pair-inputs label{margin:0;font-size:11px;color:var(--muted)}.profile-pair-inputs input{margin-top:3px}
 .profile-exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.profile-exp label{margin:0}.profile-exp input{font-size:16px}.profile-exp-meter{height:6px;border-radius:9px;margin:9px 0;background:#101921;overflow:hidden}.profile-exp-fill{height:100%;background:#c9a66b;border-radius:9px}
+ .language-settings{margin:18px 4px 2px;padding:12px 4px 4px;border-top:1px solid #46515b}.language-settings label{margin:0 0 7px;color:var(--gold2);font-weight:600}.language-settings select{min-height:44px;font-size:15px}.language-settings select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="app-header"><button id="navToggle" type="button" aria-label="Открыть меню" aria-controls="appNav" aria-expanded="false">☰</button><div class="header-title"><div class="brand">ArcheAge Chronicles</div><div class="header-section" id="currentSection">Главная</div></div></header>
 <button id="navBackdrop" class="hidden" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
-<aside id="appNav" class="app-nav" aria-label="Разделы приложения"><div class="nav-top"><span>Калькулятор</span><button id="navClose" type="button" aria-label="Закрыть меню">×</button></div><nav class="tabs"><button class="active" type="button" data-tab="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</button><div class="nav-group">Ресурсы</div><button type="button" data-tab="stock"><span class="nav-icon" aria-hidden="true">▣</span>Склад</button><button type="button" class="" data-tab="calc" ><span class="nav-icon" aria-hidden="true">⚒</span>Крафт</button><button type="button" class="" data-tab="recipes" ><span class="nav-icon" aria-hidden="true">▤</span>Рецепты</button><button type="button" class="" data-tab="temper" ><span class="nav-icon" aria-hidden="true">✦</span>Заточка</button><button type="button" class="" data-tab="stones" ><span class="nav-icon" aria-hidden="true">◇</span>Камни</button><div class="nav-group">Персонаж</div><button type="button" class="" data-tab="profile" ><span class="nav-icon" aria-hidden="true">♙</span>Мой персонаж</button><button type="button" class="" data-tab="classes" ><span class="nav-icon" aria-hidden="true">⚔</span>Классы</button><div class="nav-group">Мир</div><button type="button" class="" data-tab="raids" ><span class="nav-icon" aria-hidden="true">◷</span>Рейды</button><button type="button" class="" data-tab="chronicles" ><span class="nav-icon" aria-hidden="true">▤</span>Хроники</button><button type="button" class="" data-tab="trade" ><span class="nav-icon" aria-hidden="true">⇄</span>Торговля</button><button type="button" class="" data-tab="news" ><span class="nav-icon" aria-hidden="true">▣</span>Новости</button><button type="button" class="" data-tab="patch" ><span class="nav-icon" aria-hidden="true">↻</span>Обновление</button></nav></aside>
+<aside id="appNav" class="app-nav" aria-label="Разделы приложения"><div class="nav-top"><span>Калькулятор</span><button id="navClose" type="button" aria-label="Закрыть меню">×</button></div><nav class="tabs"><button class="active" type="button" data-tab="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</button><div class="nav-group">Ресурсы</div><button type="button" data-tab="stock"><span class="nav-icon" aria-hidden="true">▣</span>Склад</button><button type="button" class="" data-tab="calc" ><span class="nav-icon" aria-hidden="true">⚒</span>Крафт</button><button type="button" class="" data-tab="recipes" ><span class="nav-icon" aria-hidden="true">▤</span>Рецепты</button><button type="button" class="" data-tab="temper" ><span class="nav-icon" aria-hidden="true">✦</span>Заточка</button><button type="button" class="" data-tab="stones" ><span class="nav-icon" aria-hidden="true">◇</span>Камни</button><div class="nav-group">Персонаж</div><button type="button" class="" data-tab="profile" ><span class="nav-icon" aria-hidden="true">♙</span>Мой персонаж</button><button type="button" class="" data-tab="classes" ><span class="nav-icon" aria-hidden="true">⚔</span>Классы</button><div class="nav-group">Мир</div><button type="button" class="" data-tab="raids" ><span class="nav-icon" aria-hidden="true">◷</span>Рейды</button><button type="button" class="" data-tab="chronicles" ><span class="nav-icon" aria-hidden="true">▤</span>Хроники</button><button type="button" class="" data-tab="trade" ><span class="nav-icon" aria-hidden="true">⇄</span>Торговля</button><button type="button" class="" data-tab="news" ><span class="nav-icon" aria-hidden="true">▣</span>Новости</button><button type="button" class="" data-tab="patch" ><span class="nav-icon" aria-hidden="true">↻</span>Обновление</button></nav><div class="language-settings"><label for="appLanguage"><span aria-hidden="true">◎</span> Язык приложения</label><select id="appLanguage" data-i18n-ignore aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option></select><p id="languageStatus" data-i18n-ignore class="muted" role="status" style="font-size:11px;line-height:1.4;margin:8px 0 0"></p></div></aside>
 <main id="appMain">
 <section id="home" class="view">
  <div class="home-grid">
@@ -481,6 +482,7 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 </main>
 <footer>Фанатский помощник • Неофициальный проект сообщества</footer>
 
+<script src="i18n.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let socketStoneData=null,expandedSocketStoneId=null;
@@ -488,6 +490,7 @@ if(window.AndroidBridge?.checkForUpdate){$("appUpdatePanel").classList.remove("h
 const AAC_ADMIN_BUILD=!!window.AndroidBridge?.isAdminBuild?.();
 const recipeAdminPanel=$("recipeAdminPanel");
 if(recipeAdminPanel)recipeAdminPanel.classList.toggle("hidden",!AAC_ADMIN_BUILD);
+const navTitles={home:"Главная",stock:"Склад",calc:"Крафт",recipes:"Рецепты",temper:"Заточка",stones:"Камни",profile:"Мой персонаж",classes:"Классы",raids:"Рейды",chronicles:"Хроники",trade:"Торговля",news:"Новости",patch:"Обновление"};
 const navMedia=window.matchMedia("(min-width:900px)");
 function setMenu(open,restore=false){
  if(navMedia.matches)open=false;
@@ -502,7 +505,7 @@ navMedia.addEventListener("change",()=>setMenu(false));setMenu(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("appNav").classList.contains("open"))setMenu(false,true)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;e.preventDefault();const id=b.dataset.tab;
  document.querySelectorAll("#appNav [data-tab]").forEach(x=>{x.classList.toggle("active",x.dataset.tab===id);if(x.dataset.tab===id)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
- document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));const navButton=$("appNav").querySelector('[data-tab="'+id+'"]');$("currentSection").textContent=(navButton?.textContent||b.textContent).replace(navButton?.querySelector(".nav-icon")?.textContent||"","").trim();setMenu(false,true);window.scrollTo(0,0);
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));const navButton=$("appNav").querySelector('[data-tab="'+id+'"]');$("currentSection").textContent=navTitles[id]||b.textContent.trim();setMenu(false,true);window.scrollTo(0,0);
  if(id==="home"){loadNews();renderRaids()}if(id==="raids")renderRaids();if(id==="news")loadNews();if(id==="trade")initTrade();if(id==="classes")renderClasses();if(id==="chronicles")renderChronicles();if(id==="stones")loadSocketStones();if(id==="stock")renderStock();
 });
 const TRADE_POSTS=[
@@ -632,7 +635,7 @@ function renderHomeNews(){
  const picks=(original.length?original:sorted).slice(0,4);
  const titles={"[CEO Letter] To Our Pioneers":"Письмо руководителя XLGAMES: будущее ArcheAge Chronicles","Scheduled Maintenance Completed":"Технические работы завершены","Scheduled Maintenance Notice":"Объявление о плановых технических работах","[Event] Karshid, Tyrant of the Ruins Server First Kill Event Winners":"Объявлены победители события первого убийства Каршида"};
  status.textContent=newsFetchedAt?"Steam · XLGAMES · архив "+new Date(newsFetchedAt).toLocaleDateString("ru-RU"):"Steam · XLGAMES";
- list.innerHTML=picks.length?picks.map(n=>'<a class="home-news-row" href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer"><span class="home-news-date">'+esc(Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString("ru-RU"):"Дата неизвестна")+'</span><strong>'+esc(Object.hasOwn(titles,n.title)?titles[n.title]:n.title)+'</strong><span class="home-news-open">Читать публикацию ↗</span></a>').join(""):'<p class="muted">В архиве пока нет публикаций.</p>';
+ list.innerHTML=picks.length?picks.map(n=>'<a class="home-news-row" href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer"><span class="home-news-date">'+esc(Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString("ru-RU"):"Дата неизвестна")+'</span><strong>'+esc((globalThis.AAC_I18N?.locale||'ru')==='ru'&&Object.hasOwn(titles,n.title)?titles[n.title]:n.title)+'</strong><span class="home-news-open">Читать публикацию ↗</span></a>').join(""):'<p class="muted">В архиве пока нет публикаций.</p>';
 }
 
 function safeNewsUrl(value){
@@ -641,7 +644,7 @@ function safeNewsUrl(value){
 }
 function renderNews(){
  const query=($("newsSearch")?.value||"").trim().toLocaleLowerCase("ru");
- const filtered=newsItems.filter(n=>String(n.title||"").toLocaleLowerCase("ru").includes(query));
+ const lang=globalThis.AAC_I18N?.locale||"ru";const filtered=newsItems.filter(n=>(lang==="ru"||!String(n.id||"").startsWith("aac-manual-"))&&String(n.title||"").toLocaleLowerCase(lang).includes(query));
  $("newsList").innerHTML=filtered.length?filtered.map(n=>{
   const date=Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString("ru-RU"):"Дата неизвестна";
   return '<article class="news-card"><div class="news-meta"><span>'+esc(date)+'</span><span>'+esc(n.source||"Steam · XLGAMES")+'</span></div><h3>'+esc(n.title)+'</h3><a href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer">Открыть оригинальную публикацию ↗</a></article>';
@@ -680,6 +683,7 @@ const CATS=["Металлы и руды","Камни и кристаллы","А�
 const Q=["Обычный","Стандартный","Качественный","Превосходный","Легендарный"];
 const QCLS=["q0","q1","q2","q3"];
 let data=(()=>{try{const v=JSON.parse(localStorage.getItem("aac_data")||'{"stock":[],"recipes":[]}');return v&&Array.isArray(v.stock)&&Array.isArray(v.recipes)?{...v,items:Array.isArray(v.items)?v.items:[]}:{stock:[],recipes:[],items:[]}}catch(e){console.warn("Повреждённые локальные данные AAC; запущено пустое хранилище",e);return {stock:[],recipes:[]}}})();
+window.AAC_I18N?.setCatalog(data.items||[],data.recipes||[]);
 let draft=[];
 let classCatalog=[],expandedClassId="warrior",expandedChronicleIndex=-1;
 function save(){localStorage.setItem("aac_data",JSON.stringify(data));renderStock();renderRecipes();fillRecipeSelect()}
@@ -815,7 +819,7 @@ async function loadStarterCatalog(){
    if(index<0){data.recipes.push({...r,id:crypto.randomUUID()});added++}
    else if(r.originalName){data.recipes[index]={...data.recipes[index],...r,id:data.recipes[index].id};updated++}
   });
-  save();localStorage.setItem("aac_catalog_loaded","2027-01-01-v16");
+  window.AAC_I18N?.setCatalog(data.items,data.recipes);save();localStorage.setItem("aac_catalog_loaded","2027-01-01-v16");
   $("catalogStatus").textContent="Каталог загружен: "+data.recipes.length+" рецептов. Добавлено: "+added+". Обновлено: "+updated+". Русские названия — рабочие переводы; оригиналы показаны ниже.";
   renderRecipes();fillRecipeSelect();renderStock();showCraftRecipe();renderClasses();renderChronicleCategories();renderChronicles();
  }catch(e){$("catalogStatus").textContent="Ошибка загрузки каталога: "+e.message}
@@ -1285,8 +1289,8 @@ const AAC_MSK="Europe/Moscow";
 const raidPhoneZone=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";try{new Intl.DateTimeFormat("en",{timeZone:z});return z}catch{return "UTC"}};
 function raidParts(date,zone){const p=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=+x.value});return o}
 function raidZonedDate(y,m,d,hh,mm,zone){let guess=Date.UTC(y,m-1,d,hh,mm);for(let i=0;i<4;i++){const p=raidParts(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);const target=Date.UTC(y,m-1,d,hh,mm);const delta=target-represented;if(!delta)break;guess+=delta}return new Date(guess)}
-function raidDateLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
-function raidTimeLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
+function raidDateLabel(date,zone){return new Intl.DateTimeFormat(globalThis.AAC_I18N?.locale||"ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
+function raidTimeLabel(date,zone){return new Intl.DateTimeFormat(globalThis.AAC_I18N?.locale||"ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
 function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>=now)return candidate}return new Date(now.getTime()+86400000)}
 function raidEndAt(at,start,end,zone){
  const p=raidParts(at,zone),[sh,sm]=start.split(":").map(Number),[eh,em]=end.split(":").map(Number);
@@ -1303,7 +1307,7 @@ function raidCurrentOrNext(e,zone,now){
  const at=raidNextAt(e.time,zone,now),end=raidEndAt(at,e.time,e.endTime,zone);
  return {at,end,active:false};
 }
-function raidDuration(ms){if(ms<=0)return"сейчас";const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+" д ":"")+(hours?hours+" ч ":"")+(mins?mins+" мин ":"")+secs+" сек"}
+function raidDuration(ms){const lang=globalThis.AAC_I18N?.locale||"ru",words=({ru:["сейчас"," д "," ч "," мин "," сек"],en:["now"," d "," h "," min "," sec"],ko:["지금","일 ","시간 ","분 ","초"],de:["jetzt"," T "," Std "," Min "," Sek"]})[lang];if(ms<=0)return words[0];const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+words[1]:"")+(hours?hours+words[2]:"")+(mins?mins+words[3]:"")+secs+words[4]}
 function compactCountdown(ms){const sec=Math.max(0,Math.floor(ms/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderHomeRaids(rows,server){
  const next=rows[0];if(!next)return;
@@ -1348,6 +1352,7 @@ function validBackup(d){
  return d.recipes.every(r=>r&&typeof r==="object"&&textValue(r.id,100)&&textValue(r.name,160)&&quantity(r.yieldQty,0.000001)&&textValue(r.unit,24)&&(r.category===undefined||textValue(r.category,100))&&(r.originalName===undefined||typeof r.originalName==="string"&&r.originalName.length<=200)&&(r.rarity===undefined||r.rarity===null||typeof r.rarity==="string"&&r.rarity.length<=40)&&(r.classes===undefined||Array.isArray(r.classes)&&r.classes.length<=10&&r.classes.every(x=>typeof x==="string"&&x.length<=40))&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&typeof i==="object"&&textValue(i.name,160)&&quantity(i.qty,0.000001)&&textValue(i.unit||"шт.",24)&&quality(i.quality)&&(i.originalName===undefined||typeof i.originalName==="string"&&i.originalName.length<=200)));
 }
 $("importFile").onchange=async e=>{try{const file=e.target.files?.[0];if(!file||file.size>5*1024*1024)throw new Error("Файл пустой или превышает 5 МБ");const d=JSON.parse(await file.text());if(!validBackup(d))throw new Error("Структура резервной копии не прошла проверку");d.items=Array.isArray(d.items)?d.items:[];data=d;save();window.dispatchEvent(new Event("aac-profile-imported"));alert("Данные импортированы")}catch(error){alert("Не удалось импортировать резервную копию: "+(error.message||"проверь файл"))}finally{e.target.value=""}};
+window.addEventListener("aac-language-changed",()=>{try{renderRaids();renderHomeNews();if(!$("news").classList.contains("hidden"))renderNews()}catch(error){console.warn("Language refresh",error)}});
 if("serviceWorker"in navigator&&!window.AndroidBridge?.isNativeApp?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.warn("SW update failed",err)));
 try{renderStock()}catch(error){console.error("Stock render failed",error)}
 try{renderRecipes()}catch(error){console.error("Recipe list render failed",error)}
@@ -1360,7 +1365,7 @@ if($("classGrid"))$("classGrid").addEventListener("click",e=>{const b=e.target.c
 if($("chronicleList"))$("chronicleList").addEventListener("click",e=>{const b=e.target.closest("[data-chronicle-index]");if(!b)return;const idx=Number(b.dataset.chronicleIndex);expandedChronicleIndex=expandedChronicleIndex===idx?-1:idx;renderChronicles();});
 if($("stoneList"))$("stoneList").addEventListener("click",e=>{const b=e.target.closest("[data-stone-id]");if(!b)return;expandedSocketStoneId=expandedSocketStoneId===b.dataset.stoneId?null:b.dataset.stoneId;renderSocketStones();});
 ["stoneSearch","stoneType","stoneSocket","stoneShape","stoneStatus"].forEach(id=>{const el=$(id);if(el)el.addEventListener(id==="stoneSearch"?"input":"change",renderSocketStones)});
-if(window.AndroidBridge?.isNativeApp?.()||!data.recipes.length||localStorage.getItem("aac_catalog_loaded")!=="2026-12-18-v15")loadStarterCatalog();
+if(window.AndroidBridge?.isNativeApp?.()||!data.recipes.length||localStorage.getItem("aac_catalog_loaded")!=="2027-01-01-v16")loadStarterCatalog();
 else $("catalogStatus").textContent="Каталог рецептов загружен. Нажми «Обновить каталог рецептов», чтобы проверить обновления.";
 </script>
 <script src="profile.js"></script>

@@ -35,10 +35,10 @@ const statGroups=[
  ['Прочее',['maxCarry','potionEffect','moveSpeed']]
 ];
 const benchmarks = {
- ranger:{primary:'agility',weights:{agility:60,constitution:25,endurance:14},url:'https://raiddex.com/en/archeage-chronicles/builds/storm-hatchet-ranger'},
- warrior:{primary:'strength',weights:{strength:60,constitution:32,endurance:13},url:'https://raiddex.com/en/archeage-chronicles/builds/crimson-blade-warrior-longsword'},
- berserker:{primary:'strength',weights:{strength:51,constitution:51,endurance:12},url:'https://raiddex.com/en/archeage-chronicles/builds/leveling-build-berserker-axe'},
- mage:{primary:'intelligence',weights:{intelligence:64,constitution:50},url:'https://raiddex.com/en/archeage-chronicles/builds/leveling-build-mage-elemental-staff'}
+ ranger:{primary:'agility',weights:{agility:60,constitution:25,endurance:14,talent:18},url:'https://raiddex.com/en/archeage-chronicles/builds/storm-hatchet-ranger'},
+ warrior:{primary:'strength',weights:{strength:60,constitution:32,endurance:13,talent:12},url:'https://raiddex.com/en/archeage-chronicles/builds/crimson-blade-warrior-longsword'},
+ berserker:{primary:'strength',weights:{strength:51,constitution:51,endurance:12,talent:3},url:'https://raiddex.com/en/archeage-chronicles/builds/leveling-build-berserker-axe'},
+ mage:{primary:'intelligence',weights:{intelligence:64,constitution:50,talent:3},url:'https://raiddex.com/en/archeage-chronicles/builds/leveling-build-mage-elemental-staff'}
 };
 const concerns={balanced:'Нет выраженной проблемы',survival:'Быстро погибаю / мало защиты',damage:'Не хватает урона',stamina:'Не хватает выносливости'};
 const rarities = {Common:'Обычная',Uncommon:'Необычная',Rare:'Редкая',Epic:'Эпическая',Legendary:'Легендарная'};
@@ -47,7 +47,7 @@ const str = (v,max=160) => typeof v==='string'?v.slice(0,max):'';
 const num = (v,min,max,empty=true) => {if(empty&&(v===''||v===null||v===undefined))return '';const n=Number(v);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):empty?'':min};
 const validClass = v => Object.hasOwn(classes,v)?v:'ranger';
 function normalized(raw){
- raw=raw&&typeof raw==='object'?raw:{};const c=validClass(raw.classId);const gear={};
+ raw=raw&&typeof raw==='object'?raw:{};const c=validClass(raw.classId);const classChosen=typeof raw.classChosen==='boolean'?raw.classChosen:Object.hasOwn(classes,raw.classId),levelChosen=typeof raw.levelChosen==='boolean'?raw.levelChosen:raw.level!==undefined&&raw.level!==''&&Number(raw.level)>=1;const gear={};
  for(const k of Object.keys(slots)){const g=raw.gear?.[k]||{};gear[k]={name:str(g.name),rarity:Object.hasOwn(rarities,g.rarity)?g.rarity:'',temper:num(g.temper,0,30),itemLevel:num(g.itemLevel,1,1000),builtIn:str(g.builtIn),stones:str(g.stones,500),effects:str(g.effects,500)};}
  const values={};for(const k of Object.keys(observed))values[k]=num(raw.observed?.[k],0,1e9);
  const previous={};for(const k of Object.keys(observed))previous[k]=num(raw.previous?.[k],0,1e9);
@@ -58,9 +58,9 @@ function normalized(raw){
   statTotals[k]=total!==''?Math.floor(total):legacy?classBase[c][k]+Math.floor(num(raw.points?.[k],0,999,false)):'';
   points[k]=statTotals[k]!==''?Math.max(0,statTotals[k]-classBase[c][k]):0;
  }
- const allocationKnown=Object.keys(attrs).every(k=>statTotals[k]!==''&&statTotals[k]>=classBase[c][k]);
+ const allocationKnown=classChosen&&levelChosen&&Object.keys(attrs).every(k=>statTotals[k]!==''&&statTotals[k]>=classBase[c][k]);
  const builds={};for(const [id,cl] of Object.entries(classes))for(const w of cl[1]){const k=id+':'+w;const b=raw.builds?.[k]||{};builds[k]={budget:num(b.budget,0,999),skills:Array.isArray(b.skills)?b.skills.slice(0,100).map(s=>({name:str(s?.name),points:Math.floor(num(s?.points,0,999,false)),active:s?.active===true,unlocked:s?.active===true||s?.unlocked===true})):[]};}
- return {version:3,statTotals,allocationKnown,remainingPoints:num(raw.remainingPoints,0,999),xp:num(raw.xp,0,1e12),xpTotal:num(raw.xpTotal,1,1e12),concern:Object.hasOwn(concerns,raw.concern)?raw.concern:'balanced',previousContext:raw.previousContext&&typeof raw.previousContext==='object'?{classId:validClass(raw.previousContext.classId),weapon:str(raw.previousContext.weapon),level:num(raw.previousContext.level,1,100)}:null,nick:str(raw.nick,80),classId:c,level:Math.floor(num(raw.level,1,100,false)),budget:num(raw.budget,0,999),mode:raw.mode==='pvp'?'pvp':'pve',weapon:classes[c][1].includes(raw.weapon)?raw.weapon:classes[c][1][0],gear,points,observed:values,previous,builds};
+ return {version:3,classChosen,levelChosen,statTotals,allocationKnown,remainingPoints:num(raw.remainingPoints,0,999),xp:num(raw.xp,0,1e12),xpTotal:num(raw.xpTotal,1,1e12),concern:Object.hasOwn(concerns,raw.concern)?raw.concern:'balanced',previousContext:raw.previousContext&&typeof raw.previousContext==='object'?{classId:validClass(raw.previousContext.classId),weapon:str(raw.previousContext.weapon),level:num(raw.previousContext.level,1,100)}:null,nick:str(raw.nick,80),classId:c,level:Math.floor(num(raw.level,1,100,false)),budget:num(raw.budget,0,999),mode:raw.mode==='pvp'?'pvp':'pve',weapon:classes[c][1].includes(raw.weapon)?raw.weapon:classes[c][1][0],gear,points,observed:values,previous,builds};
 }
 function profile(){data.profile=normalized(data.profile);return data.profile}
 function persist(){localStorage.setItem('aac_data',JSON.stringify(data))}
@@ -69,11 +69,11 @@ let stoneDb=[];
 function knownGear(type,p){return [...new Set((data.recipes||[]).filter(r=>r.equipmentType===type&&(type!=='weapon'||!r.classes?.length||r.classes.includes(p.classId))).map(r=>r.name).concat((data.items||[]).filter(r=>r.equipmentType===type).map(r=>r.name)))].sort((a,b)=>a.localeCompare(b,'ru'))}
 function buildKey(p){return p.classId+':'+p.weapon}
 function render(){const p=profile(),b=p.builds[buildKey(p)];
- form.innerHTML=`<div class="panel"><h2>Мой персонаж</h2><div class="row"><div><label>Никнейм</label>${input('base','nick',p.nick,'maxlength="80" placeholder="Имя персонажа"')}</div><div><label>Класс</label><select data-scope="base" data-key="classId">${Object.entries(classes).map(([v,c])=>opt(v,c[0],p.classId)).join('')}</select></div><div><label>Уровень</label>${input('base','level',p.level,'type="number" min="1" max="100"')}</div><div><label>Назначение билда</label><select data-scope="base" data-key="mode">${opt('pve','PvE',p.mode)}${opt('pvp','PvP',p.mode)}</select></div></div><label>Активное оружие (с которым сняты характеристики)</label><select data-scope="base" data-key="weapon">${classes[p.classId][1].map(w=>opt(w,w,p.weapon)).join('')}</select><div class="profile-exp"><div><label>Текущий EXP</label>${input('base','xp',p.xp,'type="number" min="0" step="1" placeholder="Необязательно"')}</div><div><label>EXP до уровня</label>${input('base','xpTotal',p.xpTotal,'type="number" min="1" step="1" placeholder="Необязательно"')}</div></div><div id="profileExpMeter"></div></div>
+ form.innerHTML=`<div class="panel"><h2>Мой персонаж</h2><div class="row"><div><label>Никнейм</label>${input('base','nick',p.nick,'maxlength="80" placeholder="Имя персонажа"')}</div><div><label>Класс</label><select data-scope="base" data-key="classId">${opt('','Выбери класс',p.classChosen?p.classId:'')}${Object.entries(classes).map(([v,c])=>opt(v,c[0],p.classChosen?p.classId:'')).join('')}</select></div><div><label>Уровень</label>${input('base','level',p.levelChosen?p.level:'','type="number" min="1" max="100" placeholder="Укажи уровень"')}</div><div><label>Назначение билда</label><select data-scope="base" data-key="mode">${opt('pve','PvE',p.mode)}${opt('pvp','PvP',p.mode)}</select></div></div><label>Активное оружие (с которым сняты характеристики)</label><select data-scope="base" data-key="weapon">${classes[p.classId][1].map(w=>opt(w,w,p.weapon)).join('')}</select><div class="profile-exp"><div><label>Текущий EXP</label>${input('base','xp',p.xp,'type="number" min="0" step="1" placeholder="Необязательно"')}</div><div><label>EXP до уровня</label>${input('base','xpTotal',p.xpTotal,'type="number" min="1" step="1" placeholder="Необязательно"')}</div></div><div id="profileExpMeter"></div></div>
  <div class="panel"><h2>Общие показатели</h2><p class="muted" style="font-size:12px">Серый 0 — поле ещё не заполнено. Впиши реальные числа из игры, включая настоящие нули. Анализ не считает незаполненные поля слабостью. Указывай значения при одинаковом оружии и условиях.</p><div class="profile-overview">${Object.entries(overview).map(([k,[label,icon]])=>`<div class="profile-stat"><span class="overview-icon" aria-hidden="true">${icon}</span><label>${label}</label>${input('observed',k,p.observed[k],'type="number" min="0" max="1000000000" step="any" placeholder="0"')}</div>`).join('')}</div>
  <label>Что мешает в бою?</label><select data-scope="base" data-key="concern">${Object.entries(concerns).map(([v,l])=>opt(v,l,p.concern)).join('')}</select>
  <div class="actions"><button data-action="snapshot">Сохранить текущие для сравнения</button><button data-action="clear-snapshot">Сбросить сравнение</button></div><div id="profileComparison"></div></div>
- <div class="panel"><h2>Анализ и советы</h2><div id="profileAnalysis"></div></div>
+ <div class="panel"><h2>Распределение очков усиления</h2><div id="profileAllocation"></div></div><div class="panel"><h2>Анализ и советы</h2><div id="profileAnalysis"></div></div>
  <div class="panel"><h2>Базовые физ. характеристики</h2><label>Очки усиления (оставшиеся)</label>${input('base','remainingPoints',p.remainingPoints,'type="number" min="0" max="999" step="1" placeholder="0"')}<p class="muted" style="font-size:12px">Перепиши итоговые числа из окна игры, без вычитания стартовых характеристик. Серый 0 — не введено.</p><div class="profile-fields">${Object.entries(attrs).map(([k,l])=>`<label>${l}${input('statTotals',k,p.statTotals[k],'type="number" min="0" max="9999" step="1" placeholder="0"')}</label>`).join('')}</div><p id="profileBudget" class="notice"></p><details class="profile-details"><summary>Уточнить общий бюджет очков</summary><label>Если отличается от расчёта по уровню</label>${input('base','budget',p.budget,'type="number" min="0" max="999" placeholder="Автоматически"')}</details></div>
  <div class="panel"><h2>Подробные характеристики</h2>${statGroups.map(([name,keys])=>`<details class="profile-details profile-stat-section"><summary>${name}</summary><div class="profile-fields">${keys.map(k=>Array.isArray(k)?`<div class="stat-pair"><div class="stat-pair-name">${observed[k[1]][0]}</div><div class="profile-pair-inputs"><label>Значение${input('observed',k[0],p.observed[k[0]],'type="number" min="0" step="any" placeholder="0"')}</label><label>Процент, %${input('observed',k[1],p.observed[k[1]],'type="number" min="0" step="any" placeholder="0"')}</label></div></div>`:`<label>${observed[k][0]}${observed[k][1]?' (%)':''}${input('observed',k,p.observed[k],'type="number" min="0" step="any" placeholder="0"')}</label>`).join('')}</div></details>`).join('')}</div>
  <div class="panel"><h2>Экипировка и камни</h2><p class="muted">Выбирай из каталога или вписывай названия из игры. Введи реальные свойства камней и уровень заточки. Неизвестные значения не считаются нулями.</p>${['weapon','armor','accessory'].map(t=>`<datalist id="gear-${t}">${knownGear(t,p).map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist>`).join('')}<datalist id="profileStoneNames">${stoneDb.map(s=>`<option value="${esc(s.name)}"></option>`).join('')}</datalist><div class="profile-gear">${Object.entries(slots).map(([k,[label,type]])=>{const g=p.gear[k];return `<details class="recipe-card" ${g.name?'':' ' }><summary class="recipe-heading">${itemIcon(g.name||label)}<div><b>${label}</b><small class="original-name">${esc(g.name||'Не выбран')}${g.temper!==''?' · +'+g.temper:''}</small></div></summary><label>Предмет</label>${input('gear',k+'.name',g.name,`list="gear-${type}" maxlength="160" placeholder="Название предмета"`)}<div class="row"><div><label>Редкость</label><select data-scope="gear" data-key="${k}.rarity">${opt('','Не указана',g.rarity)}${Object.entries(rarities).map(([v,l])=>opt(v,l,g.rarity)).join('')}</select></div><div><label>Заточка +</label>${input('gear',k+'.temper',g.temper,'type="number" min="0" max="30"')}</div></div><label>Уровень предмета (не уровень персонажа)</label>${input('gear',k+'.itemLevel',g.itemLevel,'type="number" min="1" max="1000" placeholder="Если известен"')}<label>Встроенный лунастоун</label>${input('gear',k+'.builtIn',g.builtIn,'list="profileStoneNames" maxlength="160"')}<label>Установленные руны и камни</label>${input('gear',k+'.stones',g.stones,'maxlength="500" placeholder="Названия через запятую"')}<label>Фактические свойства камней / экипировки</label>${input('gear',k+'.effects',g.effects,'maxlength="500" placeholder="Например: 16 физ. пробивания"')}<p class="muted" id="stoneHint-${k}"></p></details>`}).join('')}</div></div>
@@ -84,13 +84,47 @@ function budgetText(p,budget,points){const count=Object.values(points).reduce((a
 // These are planning references, NOT universal attack/defense/HP targets.
 function referenceAllocation(p){
  const ref=benchmarks[p.classId];const expected=(p.level-1)*3;
- const budget=p.budget===''?expected:p.budget;
- const total=Math.max(0,Math.floor(budget-p.points.talent));
- const weights=ref.weights,all=Object.values(weights).reduce((a,b)=>a+b,0);
+ const budget=p.budget===''?expected:Math.floor(p.budget);
+ const ready=p.classChosen&&p.levelChosen&&(p.level<=40||p.budget!=='');
+ const preserveTalent=p.statTotals.talent!==''&&p.statTotals.talent>=classBase[p.classId].talent;
+ const savedTalent=preserveTalent?Math.min(budget,p.points.talent):null;
+ const weights={...ref.weights};if(preserveTalent)delete weights.talent;
+ const total=Math.max(0,budget-(savedTalent??0));
+ if(p.concern==='survival'||p.concern==='stamina'){
+  const recipient=p.concern==='survival'?'constitution':'endurance';
+  const moved=Math.min(weights[ref.primary]||0,Math.round((weights[ref.primary]||0)*.20));
+  weights[ref.primary]-=moved;weights[recipient]=(weights[recipient]||0)+moved;
+ }else if(p.concern==='damage'){
+  const moved=Math.round((weights.constitution||0)*.15);
+  weights.constitution-=moved;weights[ref.primary]+=moved;
+ }
+ const all=Object.values(weights).reduce((a,b)=>a+b,0);
  const parts=Object.entries(weights).map(([k,w])=>({k,raw:total*w/all,n:Math.floor(total*w/all)}));
  let remaining=total-parts.reduce((a,x)=>a+x.n,0);
  [...parts].sort((a,b)=>(b.raw-b.n)-(a.raw-a.n)).forEach(x=>{if(remaining>0){x.n++;remaining--}});
- return {budget,expected,target:Object.fromEntries(parts.map(x=>[x.k,x.n])),ref};
+ const target={...Object.fromEntries(Object.keys(attrs).map(k=>[k,0])),...Object.fromEntries(parts.map(x=>[x.k,x.n]))};
+ if(preserveTalent)target.talent=savedTalent;
+ return {budget,expected,target,ref,ready,preserveTalent};
+}
+function allocationPanel(p){
+ const {budget,expected,target,ref,ready,preserveTalent}=referenceAllocation(p);
+ if(!p.classChosen||!p.levelChosen)return '<div class="notice">Выбери класс и укажи уровень персонажа. Тогда калькулятор рассчитает бюджет очков и предложит распределение для этого класса.</div>';
+ if(!ready)return '<div class="notice">Для уровня выше 40 введи фактическое количество доступных очков: формула подтверждена только до 40 уровня.</div>';
+ const totals=Object.values(target).reduce((a,b)=>a+b,0),allocated=Object.values(p.points).reduce((a,b)=>a+b,0);
+ const usable=p.allocationKnown&&allocated<=budget&&(p.remainingPoints===''||allocated+p.remainingPoints===budget);
+ const lines=Object.entries(attrs).map(([k,label])=>{
+  const base=classBase[p.classId][k],n=target[k],delta=usable?n-p.points[k]:null;
+  return '<tr><td>'+esc(label)+'</td><td>'+base+'</td><td>'+(usable?p.points[k]:'—')+'</td><td class="good">+'+n+'</td><td>'+ (base+n)+'</td><td>'+(delta===null?'—':delta>0?'+'+delta:String(delta))+'</td></tr>';
+ }).join('');
+ const donor=usable?Object.keys(attrs).filter(k=>k!=='talent'&&p.points[k]>target[k]).sort((a,b)=>(p.points[b]-target[b])-(p.points[a]-target[a])):[];
+ const recipient=usable?Object.keys(attrs).filter(k=>target[k]>p.points[k]).sort((a,b)=>(target[b]-p.points[b])-(target[a]-p.points[a])):[];
+ let advice='';
+ if(usable&&recipient.length){
+  const k=recipient[0],need=target[k]-p.points[k],unused=budget-allocated;
+  if(unused>0)advice='Сначала добавь '+Math.min(need,unused)+' свободных очк. в '+attrs[k].toLowerCase()+'.';
+  else if(donor.length)advice='Пробный перенос: '+Math.min(6,need,p.points[donor[0]]-target[donor[0]])+' очк. из «'+attrs[donor[0]]+'» в «'+attrs[k]+'». Сравни реальные показатели и результат боя.';
+ }
+ return '<p><b>'+esc(classes[p.classId][0])+' · '+p.level+' ур. · '+budget+' очков</b></p><p class="muted">Основной профиль: '+esc(attrs[ref.primary])+'. '+(p.budget===''?'3 очка за каждый уровень после первого.':'Используется введённый бюджет.')+' '+(preserveTalent?'Твоя доля умения сохранена.':'Умение взято из пропорции справочного билда; уточни по своей экипировке.')+'</p><div style="overflow-x:auto"><table class="stat-table"><thead><tr><th>Характеристика</th><th>Старт</th><th>Вложено</th><th>Совет +</th><th>Итого</th><th>Изменить</th></tr></thead><tbody>'+lines+'</tbody></table></div><p><b>Всего рекомендовано: '+totals+' / '+budget+'</b></p>'+(advice?'<div class="notice">'+esc(advice)+'</div>':'')+(!usable&&p.allocationKnown?'<div class="notice">Сверь введённые характеристики и остаток очков с игровым бюджетом, прежде чем перераспределять.</div>':'')+'<p class="muted">Это масштабированный справочный билд класса с поправкой на выбранную боевую проблему, а не гарантированный максимум урона/HP. <a href="'+ref.url+'" target="_blank" rel="noopener noreferrer">Пример билда ↗</a></p>';
 }
 // Only evidence-backed comparisons; thresholds below are planning flags, not game formulas.
 function combatDetail(p){
@@ -133,10 +167,11 @@ function verifiedStoneCandidates(p,survival,lowStamina,lowDamage){
  return '<div class="analysis-group"><h3>Что искать в игре</h3><p class="muted">Кандидаты из проверенных карточек камней. Сначала сверь совместимость, уровень предмета и доступность; бонусы против элитных и именных целей не считаются одинаковыми автоматически.</p><ul>'+found.map(s=>'<li>'+esc(s.name)+' · '+esc(s.socket||'гнездо уточнить')+' · '+esc(s.stats.filter(t=>needs.includes(t.stat)).map(t=>t.stat+': '+t.min+'–'+t.max).join(', '))+(s.preSocketedIn?.length?' · встречается в '+esc(s.preSocketedIn.slice(0,3).join(', ')):'')+'</li>').join('')+'</ul></div>';
 }
 function analyze(p,b){
+ if(!p.classChosen||!p.levelChosen)return '<div class="notice">Для персонального анализа обязательно выбери класс и укажи уровень. Серые нули — пустые поля.</div>';
  const pos=[],neg=[],next=[],missing=[];
  const push=(list,priority,msg)=>list.push({priority,msg});
- const {budget,expected,target,ref}=referenceAllocation(p);
- const allocation=Object.values(p.points).reduce((a,v)=>a+v,0),hasAllocation=p.allocationKnown;
+ const {budget,expected,target,ref,ready}=referenceAllocation(p);
+ const allocation=Object.values(p.points).reduce((a,v)=>a+v,0),hasAllocation=p.allocationKnown&&ready;
  const mode=p.mode==='pvp'?'PvP':'PvE';
  const compareOk=!p.previousContext||(p.previousContext.classId===p.classId&&p.previousContext.weapon===p.weapon&&p.previousContext.level===p.level);
  const known=Object.keys(overview).filter(k=>p.observed[k]!=='');
@@ -176,7 +211,7 @@ function analyze(p,b){
   else{
    if(p.remainingPoints!==''&&allocation+p.remainingPoints!==budget){missing.push('Введённые итоговые характеристики и оставшиеся очки не совпадают с расчётным бюджетом: '+allocation+' + '+p.remainingPoints+' вместо '+budget+'. Проверь класс, уровень и числа из игры.');}
    else if(allocation<budget){push(neg,90,'Не распределено '+(budget-allocation)+' очков по указанному бюджету.');push(next,100,'Сначала распредели оставшиеся '+(budget-allocation)+' очков; ориентир ниже. Перепроверь реальные доступные очки в игре.')}
-   const diff=Object.entries(target).map(([k,v])=>({k,v,d:p.points[k]-v})),tolerance=k=>Math.max(3,Math.round((target[k]||0)*.10));
+   const diff=Object.entries(target).filter(([k,v])=>v>0&&k!=='talent').map(([k,v])=>({k,v,d:p.points[k]-v})),tolerance=k=>Math.max(3,Math.round((target[k]||0)*.10));
    for(const {k,v,d} of diff){
     if(d>=-tolerance(k)&&p.points[k]>0)push(pos,k===ref.primary?80:60,attrs[k]+': '+p.points[k]+' вложенных очков, близко к ориентиру '+v+' для выбранного уровня или выше.');
     else if(d < -tolerance(k))push(neg,k==='constitution'&&survival?96:k===ref.primary?85:55,attrs[k]+': '+p.points[k]+' из ориентировочных '+v+' (разница '+d+' очков относительно примера, не обязательного норматива).');
@@ -224,7 +259,7 @@ function analyze(p,b){
  ${combatDetail(p)}
  ${verifiedStoneCandidates(p,survival,lowStamina,lowDamage)}
  <p class="muted">Введено боевых показателей: ${countKnown} из ${Object.keys(observed).length}. Незаданные поля не участвуют.</p>
- <details class="profile-details"><summary>Ориентир распределения для уровня ${p.level}</summary><p class="muted">Бюджет: ${budget} очков ${p.budget===''?'(3 за каждый уровень после первого, уточни по игре)':'(из игры)'}. Твоя доля умения сохранена. Пропорции взяты из примера билда 40 уровня и масштабированы; это ориентир, не обязательный максимум.</p><table class="stat-table"><thead><tr><th>Очки усиления</th><th>У тебя</th><th>Ориентир</th></tr></thead><tbody>${targetRows}</tbody></table><a href="${ref.url}" target="_blank" rel="noopener noreferrer">Справочный билд RaidDex ↗</a></details>
+ <p class="muted">Ориентир распределения для уровня ${p.level} — в отдельном блоке выше.</p>
  ${missing.length?'<div class="notice">'+missing.map(esc).join(' ')+'</div>':''}
  <p class="muted" style="font-size:11px">Точных норм общего показателя атаки, защиты, HP и выносливости по уровню нет в проверенной базе. Анализ использует введённые данные, сравнение снимков, относительные резервы экипировки и справочную пропорцию очков; не вычисляет скрытые игровые формулы.</p>`;
 }
@@ -235,9 +270,10 @@ function update(){const p=profile(),b=p.builds[buildKey(p)];const expected=p.bud
  const xpMeter=document.getElementById('profileExpMeter');
  if(xpMeter){const ratio=p.xp!==''&&p.xpTotal!==''?Math.min(100,p.xp/p.xpTotal*100):null;xpMeter.innerHTML=ratio===null?'':`<div class="profile-exp-meter" role="progressbar" aria-label="Опыт" aria-valuenow="${ratio}" aria-valuemax="100"><div class="profile-exp-fill" style="width:${ratio}%"></div></div><div class="muted">${ratio.toFixed(2).replace('.',',')}%</div>`;}
  document.getElementById('talentBudget').textContent=budgetText(p,b.budget,b.skills.map(s=>s.points));const rows=Object.entries(observed).filter(([k])=>p.previous[k]!==''&&p.observed[k]!=='').map(([k,[l,u]])=>{const diff=+(p.observed[k]-p.previous[k]).toFixed(3);return `<div class="item"><span>${l}</span><b class="${diff>0?'good':diff<0?'bad':''}">${diff>0?'+':''}${diff}${u?' п.п.':''}</b></div>`});document.getElementById('profileComparison').innerHTML=rows.length?rows.join(''):'<p class="muted">Для сравнения сохрани исходные характеристики и введи новые.</p>';
+ document.getElementById('profileAllocation').innerHTML=allocationPanel(p);
  document.getElementById('profileAnalysis').innerHTML=analyze(p,b);
  for(const [k,g] of Object.entries(p.gear)){const h=document.getElementById('stoneHint-'+k);const s=stoneDb.find(x=>x.name===g.builtIn);if(!s){h.textContent='';continue}const expected=slots[k][1];const incompatible=s.socket&&((expected==='weapon'&&s.socket!=='Weapon')||(expected==='armor'&&s.socket!=='Armor'));h.textContent=(incompatible?'Проверь совместимость слота. ':'')+(s.stats||[]).map(x=>`${x.stat}: ${x.min??'?'}–${x.max??'?'}`).join(' · ')+' · Диапазон из справочника; фактическое значение введи вручную.';}}
-form.addEventListener('change',e=>{const el=e.target;if(!el.dataset.scope)return;const p=profile(),s=el.dataset.scope,k=el.dataset.key;const v=el.type==='checkbox'?el.checked:el.value;if(s==='base'){p[k]=v;if(k==='classId')p.weapon=classes[validClass(v)][1][0];}else if(s==='points'){p.statTotals[k]=v===''?'':classBase[p.classId][k]+Number(v);}else if(s==='statTotals'||s==='observed')p[s][k]=v;else if(s==='gear'){const [slot,f]=k.split('.');p.gear[slot][f]=v;if(f==='name'){const x=itemMeta(v)||(data.recipes||[]).find(r=>r.name===v);p.gear[slot].rarity=x?.rarity||'';p.gear[slot].itemLevel=x?.itemLevel??'';}}else if(s==='build')p.builds[buildKey(p)][k]=v;else if(s==='skill'){const [i,f]=k.split('.'),q=p.builds[buildKey(p)].skills[i];q[f]=v;if(f==='unlocked'&&!v)q.active=false;if(f==='active'&&v)q.unlocked=true;}data.profile=normalized(p);persist();if((s==='base'&&['classId','weapon'].includes(k))||s==='skill'&&el.type==='checkbox'){render();return}if(s==='gear'&&k.endsWith('.name')){const [slot]=k.split('.');const g=data.profile.gear[slot];const details=el.closest('details');details.querySelector('summary small').textContent=(g.name||'Не выбран')+(g.temper!==''?' · +'+g.temper:'');details.querySelector('select[data-key$=".rarity"]').value=g.rarity;details.querySelector('input[data-key$=".itemLevel"]').value=g.itemLevel;}update()});
+form.addEventListener('change',e=>{const el=e.target;if(!el.dataset.scope)return;const p=profile(),s=el.dataset.scope,k=el.dataset.key;const v=el.type==='checkbox'?el.checked:el.value;if(s==='base'){p[k]=v;if(k==='classId'){p.classChosen=Object.hasOwn(classes,v);p.weapon=classes[validClass(v)][1][0];}if(k==='level')p.levelChosen=v!==''&&Number(v)>=1;}else if(s==='points'){p.statTotals[k]=v===''?'':classBase[p.classId][k]+Number(v);}else if(s==='statTotals'||s==='observed')p[s][k]=v;else if(s==='gear'){const [slot,f]=k.split('.');p.gear[slot][f]=v;if(f==='name'){const x=itemMeta(v)||(data.recipes||[]).find(r=>r.name===v);p.gear[slot].rarity=x?.rarity||'';p.gear[slot].itemLevel=x?.itemLevel??'';}}else if(s==='build')p.builds[buildKey(p)][k]=v;else if(s==='skill'){const [i,f]=k.split('.'),q=p.builds[buildKey(p)].skills[i];q[f]=v;if(f==='unlocked'&&!v)q.active=false;if(f==='active'&&v)q.unlocked=true;}data.profile=normalized(p);persist();if((s==='base'&&['classId','weapon'].includes(k))||s==='skill'&&el.type==='checkbox'){render();return}if(s==='gear'&&k.endsWith('.name')){const [slot]=k.split('.');const g=data.profile.gear[slot];const details=el.closest('details');details.querySelector('summary small').textContent=(g.name||'Не выбран')+(g.temper!==''?' · +'+g.temper:'');details.querySelector('select[data-key$=".rarity"]').value=g.rarity;details.querySelector('input[data-key$=".itemLevel"]').value=g.itemLevel;}update()});
 form.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=profile(),build=p.builds[buildKey(p)];if(b.dataset.action==='add-skill'){if(build.skills.length<100)build.skills.push({name:'',points:0,unlocked:false,active:false});}else if(b.dataset.removeSkill!==undefined)build.skills.splice(+b.dataset.removeSkill,1);else if(b.dataset.action==='snapshot'){p.previous={...p.observed};p.previousContext={classId:p.classId,weapon:p.weapon,level:p.level}}else if(b.dataset.action==='clear-snapshot'){p.previous={};p.previousContext=null;}else return;persist();render()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab="profile"]')){render();if(!stoneDb.length)fetch(new URL('socket-stones.json',document.baseURI)).then(r=>r.json()).then(j=>{stoneDb=Array.isArray(j.stones)?j.stones:[];const dl=document.getElementById('profileStoneNames');if(dl)dl.innerHTML=stoneDb.map(s=>`<option value="${esc(s.name)}"></option>`).join('');update()}).catch(()=>{});}});
 window.addEventListener('aac-profile-imported',()=>{if(!document.getElementById('profile').classList.contains('hidden'))render()});
