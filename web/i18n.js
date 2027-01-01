@@ -828,6 +828,87 @@ Overpower больше не требует накопленных стаков �
 Редкий узел; собирается без инструмента. В Руинах Гилдана находится крупнейшая известная группа.|Rare node, gathered without a tool. Gylden Ruins has the largest known cluster.|희귀 채집 지점, 도구 불필요. Gylden Ruins에 알려진 최대 밀집 지역이 있습니다.|Seltener Knoten ohne Werkzeug. Größte bekannte Gruppe in Gylden Ruins.
 Берега Китовой песни|Whalesong Harbor|Whalesong Harbor|Whalesong Harbor
 Сердцевинные земли|Heartlands|Heartlands|Heartlands
+Бартер|Barter|재료 교환|Tauschhandel
+Разделы торговли|Trade sections|무역 메뉴|Handelsbereiche
+Награды|Rewards|보상|Belohnungen
+Торговые посты|Trade posts|교역소|Handelsposten
+Бартер материалов|Material exchange|재료 교환|Materialtausch
+Обменивай обработанные материалы одинакового качества. Выбери, что у тебя есть, или начни с того, что хочешь получить.|Exchange processed materials of the same quality. Start with what you have or what you need.|같은 품질의 가공 재료를 교환하세요. 보유한 재료 또는 필요한 재료부터 선택할 수 있습니다.|Tausche verarbeitete Materialien gleicher Qualität. Beginne mit dem vorhandenen oder gewünschten Material.
+Режим бартера|Barter mode|교환 방식|Tauschmodus
+Что у меня есть|What I have|보유 재료|Was ich habe
+Что хочу получить|What I need|필요한 재료|Was ich brauche
+Отдаю материал|Give material|제공 재료|Material abgeben
+Получаю материал|Receive material|획득 재료|Material erhalten
+Качество материала|Material quality|재료 품질|Materialqualität
+Качественное (Fine)|Fine|고급 (Fine)|Hochwertig (Fine)
+Сколько материала есть|Available material quantity|보유 재료 수량|Vorhandene Materialmenge
+Сколько материала нужно получить|Desired material quantity|목표 재료 수량|Gewünschte Materialmenge
+Взять количество со склада|Use inventory quantity|창고 수량 사용|Lagerbestand verwenden
+Грузов на повозку|Cargoes per wagon|마차당 화물 수|Frachten pro Wagen
+Как выполнить обмен в игре|How to exchange in game|게임 내 교환 방법|Tausch im Spiel durchführen
+Подготовь указанный материал и чистые торговые сертификаты.|Prepare the listed material and blank trade certificates.|표시된 재료와 빈 무역 인증서를 준비하세요.|Bereite das genannte Material und leere Handelszertifikate vor.
+Изготовь сертификат нужного торгового товара; загрузи соответствующий груз на указанном посту отправления.|Craft the certificate for the relevant trade good; load the corresponding cargo at the stated departure post.|해당 교역품 인증서를 제작한 후 지정된 출발 교역소에서 화물을 적재하세요.|Stelle das Zertifikat für das passende Handelsgut her und lade die Fracht am angegebenen Startposten.
+Доставь груз в пункт назначения и проверь количество материала перед подтверждением продажи.|Deliver the cargo to its destination and check the material quantity before confirming the sale.|목적지에 화물을 배송하고 판매 확정 전에 재료 수량을 확인하세요.|Liefere die Fracht zum Ziel und prüfe die Materialmenge vor der Verkaufsbestätigung.
+Перед отправлением проверь открытие маршрута, оставшиеся разрешения и вместимость своей повозки. Базовые нормы могут измениться после патча.|Before departure, check route access, remaining permits and wagon capacity. Base rates may change after a patch.|출발 전에 경로 해금, 남은 허가증, 마차 용량을 확인하세요. 패치 후 기본 교환량이 변경될 수 있습니다.|Prüfe vor der Abfahrt Routenfreigabe, restliche Genehmigungen und Wagenkapazität. Grundmengen können sich nach Patches ändern.
+Все направления для выбранного материала|All routes for the selected material|선택한 재료의 모든 경로|Alle Routen für das gewählte Material
+Карточка груза и источники ↗|Cargo details and sources ↗|화물 정보 및 출처 ↗|Frachtdetails und Quellen ↗
+Сверено 02.01.2027|Checked 2 Jan 2027|확인 2027.01.02|Geprüft 02.01.2027
+Введи целое количество материала от 0 до 1 000 000.|Enter a whole material quantity from 0 to 1,000,000.|0~1,000,000 사이의 정수 재료 수량을 입력하세요.|Gib eine ganze Materialmenge von 0 bis 1.000.000 ein.
+На складе|In storage|창고 보유량|Im Lager
+Не хватает|Missing|부족 수량|Fehlmenge
+Для одного груза нужно материала:|Material needed for one cargo:|화물 1개에 필요한 재료:|Material für eine Fracht:
+Увеличь количество, чтобы выполнить обмен.|Increase the quantity to complete an exchange.|교환하려면 수량을 늘리세요.|Erhöhe die Menge, um zu tauschen.
+Останется исходного материала|Original material left over|남는 원재료|Übriges Ausgangsmaterial
+Получишь сверх цели|Extra above target|목표 초과 획득량|Mehr als Zielmenge
+Пост отправления|Departure post|출발 교역소|Startposten
+Пост назначения|Destination post|도착 교역소|Zielposten
+Нужно вложить|Required input|필요 재료|Benötigter Einsatz
+Получишь при базовом обмене|Base exchange reward|기본 교환 보상|Grundtauschertrag
+Название груза в справочнике|Cargo name in reference|도감 화물 이름|Frachtname im Nachschlagewerk
+За 1 груз|Per cargo|화물당|Pro Fracht
+Подготовить к поездке|Prepare for delivery|배송 준비|Lieferung vorbereiten
+Торговых грузов|Trade cargoes|교역 화물|Handelsfrachten
+Чистые торговые сертификаты|Blank trade certificates|빈 무역 인증서|Leere Handelszertifikate
+Стоимость сертификатов|Certificate cost|인증서 비용|Zertifikatkosten
+Поездок по вместимости|Trips at selected capacity|선택 용량 기준 운행 횟수|Fahrten bei gewählter Kapazität
+Расходы золотом|Gold costs|골드 비용|Goldkosten
+Расчёт включает покупку всех сертификатов, упаковку и аренду. Цена самих материалов не включена. Вместимость указана тобой; проверь фактическую загрузку в игре.|Includes buying all certificates, packing and rental. Material prices are excluded. Capacity is user-selected; verify actual loading in game.|인증서 전체 구매, 포장 및 임대 비용을 포함합니다. 재료 자체 비용은 제외합니다. 선택한 용량은 실제 게임 적재 시 확인하세요.|Enthält Kauf aller Zertifikate, Verpackung und Miete. Materialpreise sind nicht enthalten. Die Kapazität ist wählbar; tatsächliche Beladung im Spiel prüfen.
+Больше трёх поездок: проверь остаток разрешений и при необходимости раздели доставку по дням или каналам.|More than three trips: check remaining permits and split deliveries across days or channels if needed.|운행 3회 초과: 남은 허가증을 확인하고 필요하면 날짜나 채널을 나누어 배송하세요.|Mehr als drei Fahrten: Prüfe restliche Genehmigungen und verteile Lieferungen bei Bedarf auf Tage oder Kanäle.
+Склад показан для сравнения; расчёт ничего не списывает. Результат справочный: перед продажей сверяй предложение в игре.|Inventory is shown for comparison; calculation does not deduct items. The result is a reference; verify the sale offer in game.|창고는 비교용으로만 표시하며 아이템을 차감하지 않습니다. 참고 계산이며 판매 전 게임 내 제안을 확인하세요.|Lager dient zum Vergleich; die Berechnung bucht nichts ab. Referenzwert: Verkaufsangebot im Spiel prüfen.
+Пиломатериалы|Lumber|목재|Bauholz
+Ткань|Textile|직물|Textilien
+Слитки|Ingots|주괴|Barren
+Стандартный пиломатериал|Standard Lumber|표준 목재|Standard-Bauholz
+Качественный пиломатериал|Fine Lumber|고급 목재|Hochwertiges Bauholz
+Высший пиломатериал|Superior Lumber|우수 목재|Überlegenes Bauholz
+Стандартная добавка|Standard Additive|표준 첨가제|Standardzusatz
+Качественная добавка|Fine Additive|고급 첨가제|Hochwertiger Zusatz
+Высшая добавка|Superior Additive|우수 첨가제|Überlegener Zusatz
+Стандартный слиток|Standard Ingot|표준 주괴|Standardbarren
+Качественный слиток|Fine Ingot|고급 주괴|Hochwertiger Barren
+Высший слиток|Superior Ingot|우수 주괴|Überlegener Barren
+Стандартная кожа|Standard Leather|표준 가죽|Standardleder
+Качественная кожа|Fine Leather|고급 가죽|Hochwertiges Leder
+Высшая кожа|Superior Leather|우수 가죽|Überlegenes Leder
+Стандартная ткань|Standard Textile|표준 직물|Standardtextil
+Качественная ткань|Fine Textile|고급 직물|Hochwertiges Textil
+Высшая ткань|Superior Textile|우수 직물|Überlegenes Textil
+Стандартный археум|Standard Archeum|표준 Archeum|Standard-Archeum
+Качественный археум|Fine Archeum|고급 Archeum|Hochwertiges Archeum
+Высший археум|Superior Archeum|우수 Archeum|Überlegenes Archeum
+Стандартный камень|Standard Stone|표준 돌|Standardstein
+Качественный камень|Fine Stone|고급 돌|Hochwertiger Stein
+Высший камень|Superior Stone|우수 돌|Überlegener Stein
+Чистый торговый сертификат|Blank Trade Certificate|빈 무역 인증서|Leeres Handelszertifikat
+Гавань Стеклянного моря|Seaglass Harbor|Seaglass Harbor|Seaglass Harbor
+Торговый пост Наблюдателей|Watcher's Trading Post|Watcher's Trading Post|Watcher's Trading Post
+Водный Предел|Waterdrift|Waterdrift|Waterdrift
+Деревня Ликующая|Jubilant Village|Jubilant Village|Jubilant Village
+Поселение Звездочётов|Stargazer|Stargazer|Stargazer
+Храм Теневой Тропы|Shadowpath Temple|Shadowpath Temple|Shadowpath Temple
+Упаковка|Packing|포장|Verpackung
+Аренда повозок|Wagon rental|마차 임대|Wagenmiete
+зол.|gold|골드|Gold
 `;
 const dictionaries={en:new Map(),ko:new Map(),de:new Map()};
 for(const line of rows.trim().split('\n')){const [key,en,ko,de]=line.split('|');if(key&&en&&ko&&de){dictionaries.en.set(key,en);dictionaries.ko.set(key,ko);dictionaries.de.set(key,de)}}

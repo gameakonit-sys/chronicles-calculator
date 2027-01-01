@@ -245,6 +245,8 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 .profile-fields .stat-pair{grid-column:1/-1;display:grid;gap:5px}.stat-pair-name{color:var(--gold2);font-size:13px}.profile-pair-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.profile-pair-inputs label{margin:0;font-size:11px;color:var(--muted)}.profile-pair-inputs input{margin-top:3px}
 .profile-exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.profile-exp label{margin:0}.profile-exp input{font-size:16px}.profile-exp-meter{height:6px;border-radius:9px;margin:9px 0;background:#101921;overflow:hidden}.profile-exp-fill{height:100%;background:#c9a66b;border-radius:9px}
  .language-settings{margin:18px 4px 2px;padding:12px 4px 4px;border-top:1px solid #46515b}.language-settings label{margin:0 0 7px;color:var(--gold2);font-weight:600}.language-settings select{min-height:44px;font-size:15px}.language-settings select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+.trade-tabs,.barter-mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}.trade-tabs button,.barter-mode button{font-size:12px;padding:10px 5px;line-height:1.2;min-height:44px;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted)}.trade-tabs button.active,.barter-mode button.active,.barter-alternative.active{background:#332c20;border-color:var(--gold);color:var(--gold2)}.barter-mode{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.barter-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.barter-picker.reverse #barterWantWrap{order:-1}.barter-picker>div{min-width:0}.barter-picker label,.barter-options label{display:block;font-size:12px;line-height:1.3}.barter-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin:12px 0}.barter-options button{min-height:43px;white-space:normal;font-size:12px}.barter-results{margin-top:16px}.barter-route,.barter-exchange{display:grid;grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr);align-items:stretch;gap:6px;margin:9px 0}.barter-route>div,.barter-resource,.barter-cargo{border:1px solid #49545d;border-radius:9px;background:#121b22;padding:10px;display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}.barter-route small,.barter-cargo small,.barter-resource small{font-size:11px;color:var(--muted)}.barter-route strong{font-size:13px}.barter-arrow{align-self:center;text-align:center;color:var(--gold2);font-size:19px}.barter-resource-main{display:flex;align-items:center;gap:8px;min-width:0}.barter-resource-main .item-icon-frame{width:32px;height:32px;min-width:32px;flex-shrink:0}.barter-resource-main img{width:28px;height:28px;flex-shrink:0}.barter-resource-main>div{min-width:0}.barter-resource-main strong,.barter-resource-main small{display:block;overflow-wrap:anywhere}.barter-resource-main strong{font-size:13px}.barter-resource>span{font-size:11px}.barter-quality-standard .barter-resource{border-top-color:#6db283}.barter-quality-fine .barter-resource{border-top-color:#6599d8}.barter-quality-superior .barter-resource{border-top-color:#b78ae5}.barter-quantity{font-size:27px;color:var(--gold2);font-variant-numeric:tabular-nums}.barter-exchange>.barter-resource:last-child .barter-quantity{color:var(--green)}.barter-cargo{font-size:13px;margin:12px 0}.barter-note{font-size:12px;color:var(--muted)}.barter-total{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #8e744b;border-radius:8px;margin:12px 0;padding:12px;background:#29251d;font-size:13px}.barter-total strong{font-size:21px;color:var(--gold2);white-space:nowrap}.barter-results>p.muted,.barter-source{font-size:11px;line-height:1.5}.barter-guide{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5}.barter-guide summary{cursor:pointer;font-weight:600}.barter-guide ol{padding-left:20px}.barter-guide li{padding:3px 0}.barter-alternatives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.barter-alternative{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:10px;background:#121b22;border:1px solid var(--line);border-radius:8px;white-space:normal;overflow-wrap:anywhere}.barter-alternative small{font-size:11px;color:var(--muted)}.barter-alternative span{color:var(--gold2);font-size:12px}.barter-stats small b{font-size:11px}.barter-source a{color:var(--gold2)}@media(max-width:365px){.trade-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.barter-route,.barter-exchange{gap:4px;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)}.barter-resource-main{display:block}.barter-resource-main img{width:24px;height:24px}.barter-quantity{font-size:24px}}@media(min-width:650px){.barter-resource{padding:14px}.barter-alternatives{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -373,12 +375,43 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 </section>
 
 <section id="trade" class="view hidden">
-<div class="panel">
+<div class="trade-tabs" role="group" aria-label="Разделы торговли">
+ <button type="button" class="active" data-trade-tab="barter" aria-pressed="true">Бартер</button>
+ <button type="button" data-trade-tab="gold" aria-pressed="false">Золото</button>
+ <button type="button" data-trade-tab="rewards" aria-pressed="false">Награды</button>
+ <button type="button" data-trade-tab="posts" aria-pressed="false">Торговые посты</button>
+</div>
+<div class="panel" data-trade-pane="barter" id="barterPanel">
+ <h2>Бартер материалов</h2>
+ <p class="muted" style="font-size:13px">Обменивай обработанные материалы одинакового качества. Выбери, что у тебя есть, или начни с того, что хочешь получить.</p>
+ <div class="barter-mode" role="group" aria-label="Режим бартера">
+  <button type="button" class="active" data-barter-mode="give" aria-pressed="true">Что у меня есть</button>
+  <button type="button" data-barter-mode="want" aria-pressed="false">Что хочу получить</button>
+ </div>
+ <div class="barter-picker" id="barterPicker">
+  <div id="barterGiveWrap"><label for="barterGive">Отдаю материал</label><select id="barterGive"></select></div>
+  <div id="barterWantWrap"><label for="barterWant">Получаю материал</label><select id="barterWant"></select></div>
+ </div>
+ <div class="row barter-picker">
+  <div><label for="barterTier">Качество материала</label><select id="barterTier"><option value="standard">Стандартное</option><option value="fine">Качественное (Fine)</option><option value="superior">Превосходное (Superior)</option></select></div>
+  <div><label for="barterQuantity" id="barterQuantityLabel">Сколько материала есть</label><input id="barterQuantity" type="number" min="0" max="1000000" step="1" value="9" inputmode="numeric"></div>
+ </div>
+ <div class="barter-options"><button type="button" id="barterUseStock" class="btn">Взять количество со склада</button><div><label for="barterCapacity">Грузов на повозку</label><select id="barterCapacity"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option></select></div></div>
+ <div id="exchangeResult" class="barter-results" aria-live="polite"></div>
+ <details class="barter-guide"><summary>Как выполнить обмен в игре</summary>
+  <ol><li>Подготовь указанный материал и чистые торговые сертификаты.</li><li>Изготовь сертификат нужного торгового товара; загрузи соответствующий груз на указанном посту отправления.</li><li>Доставь груз в пункт назначения и проверь количество материала перед подтверждением продажи.</li></ol>
+  <p class="muted">Перед отправлением проверь открытие маршрута, оставшиеся разрешения и вместимость своей повозки. Базовые нормы могут измениться после патча.</p>
+ </details>
+ <details class="barter-guide"><summary>Все направления для выбранного материала</summary><div id="barterAlternatives"></div></details>
+ <p class="muted barter-source"><a id="barterSource" href="https://raiddex.com/en/archeage-chronicles/trade-routes" target="_blank" rel="noopener noreferrer">Карточка груза и источники ↗</a> · <span>Сверено 02.01.2027</span></p>
+</div>
+
+<div class="panel hidden" data-trade-pane="posts">
  <div class="row" style="align-items:center"><div><h2 style="margin:0">Торговля</h2><div class="muted" style="font-size:12px;margin-top:5px">Торговые посты, обмены и расчёт выгоды без карты</div></div><span class="pill">6 точек · 3 региона</span></div>
  <p class="muted" style="font-size:13px">Нажми на торговый пост: его описание откроется прямо под выбранной карточкой. Указанный материал — награда за специальные материальные торговые товары, а не универсальная награда за любой груз.</p>
  <div id="tradePosts" class="trade-post-grid"><div id="tradePostDetail" class="trade-detail empty">Выбери торговую точку.</div></div>
 </div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="gold">
  <h2>Лучшие маршруты, если нужна выплата золотом</h2>
  <p class="muted" style="font-size:13px">Таблица показывает самый выгодный известный груз за золото на каждом направлении. Это не означает, что любой груз на этом маршруте даст золото: некоторые товары вместо денег обмениваются на саженцы, материалы или предметы.</p>
  <div id="tradeBestRoutes" class="trade-best-routes"></div>
@@ -388,22 +421,14 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
  <div id="tradeRouteResult"></div>
  <div class="muted" style="font-size:11px;margin-top:9px">Выплата — опубликованная сумма для выбранного направления. Учитывай дневной лимит: 3 разрешения на мирный канал и 3 на конфликтный; товар хранится 1 440 минут. Торговая повозка стоит 100 золота, её грузоподъёмность — 7 единиц (слоты: 1 / 5 / 7). Цены и ограничения могут меняться после обновлений.</div>
 </div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="rewards">
  <h2>Награда за конкретный груз</h2>
  <p class="muted" style="font-size:13px">Проверь два частых варианта: купленный товар Братства Синей Соли (платит золотом) и региональные ящики трав (дают саженцы). Выбери груз и пункт назначения — приложение покажет именно его награду.</p>
  <div class="row"><div><label>Какой груз везём</label><select id="tradeRewardCargo"><option value="bluesalt">Товар Братства Синей Соли — из Гавани</option><option value="diamondHerb">Ящик трав Алмазных берегов — от Наблюдателей</option><option value="gyldenHerb">Ящик трав Руин Гилдана — из Водного Предела</option><option value="astronHerb">Ящик трав Равнин Астрон — из Храма Теневой Тропы</option></select></div><div><label>Куда доставляем</label><select id="tradeRewardTo"></select></div></div>
  <div class="row"><div><label>Количество грузов</label><input id="tradeRewardQty" type="number" min="1" step="1" value="1"></div><div><label>Количество повозок</label><input id="tradeRewardWagons" type="number" min="1" step="1" value="1"></div></div>
  <div id="tradeRewardResult" class="trade-result"></div>
 </div>
-<div class="panel">
- <h2>Обмен материалов между регионами</h2>
- <p class="muted" style="font-size:13px">Это отдельный тип груза: ты создаёшь торговый товар из своих материалов и сертификата, а на другом посту получаешь материал местной специализации — не золото. Выбери стартовый пост, материал и качество, чтобы увидеть количество на выходе.</p>
- <div class="row"><div><label>Откуда везём</label><select id="exchangeFrom"></select></div><div><label>Куда везём</label><select id="exchangeTo"></select></div></div>
- <div class="row"><div id="exchangeSourceTypeWrap" style="display:none"><label>Материал на стартовом посту</label><select id="exchangeSourceType"><option value="archeum">Археум</option><option value="stone">Камень</option></select></div><div><label>Качество</label><select id="exchangeTier"><option value="standard">Стандартное</option><option value="fine">Тонкое (Fine)</option><option value="superior">Превосходное (Superior)</option></select></div><div><label>Количество торговых товаров</label><input id="exchangeQty" type="number" min="1" step="1" value="1"></div></div>
- <div class="row"><div><label>Количество повозок</label><input id="exchangeWagons" type="number" min="1" step="1" value="1"></div></div>
- <div id="exchangeResult" class="trade-result"></div>
-</div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="posts">
  <h2>Как работает торговля</h2>
  <ul style="padding-left:20px;line-height:1.55">
   <li>Сначала выбери конкретный груз на стартовом посту. Его карточка показывает список пунктов назначения и тип награды: золото, материалы, саженцы или предметы.</li>
@@ -536,16 +561,15 @@ function tradePost(id){return TRADE_POSTS.find(p=>p.id===id)}
 function initTrade(){
  if(!tradeInitialized){
   const options=TRADE_POSTS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join("");
-  ["tradeFrom","tradeTo","exchangeFrom","exchangeTo","tradeRewardTo"].forEach(id=>$(id).innerHTML=options);
-  $("tradeFrom").value="seaglass";$("tradeTo").value="shadowpath";$("exchangeFrom").value="seaglass";$("exchangeTo").value="stargazer";$("tradeRewardCargo").value="bluesalt";$("tradeRewardTo").value="watcher";
+  ["tradeFrom","tradeTo","tradeRewardTo"].forEach(id=>$(id).innerHTML=options);
+  $("tradeFrom").value="seaglass";$("tradeTo").value="shadowpath";$("tradeRewardCargo").value="bluesalt";$("tradeRewardTo").value="watcher";
   $("tradePosts").innerHTML=TRADE_POSTS.map(p=>'<button type="button" class="trade-post" data-trade-post="'+p.id+'"><strong>'+esc(p.name)+'</strong><span>'+esc(p.region)+'</span><small>За материальные торговые товары выдаёт: '+esc(p.pays)+'</small><span class="trade-post-hint">Нажми, чтобы открыть описание ниже</span></button>').join("")+$("tradePostDetail").outerHTML;
   $("tradePosts").onclick=e=>{const b=e.target.closest("[data-trade-post]");if(b)renderTradePost(b.dataset.tradePost)};
   ["tradeFrom","tradeTo","tradeQty","tradeIngredientCost","tradeWagons"].forEach(id=>$(id).addEventListener("input",renderTradeRoute));
   ["tradeFrom","tradeTo"].forEach(id=>$(id).onchange=renderTradeRoute);
   ["tradeRewardCargo","tradeRewardTo","tradeRewardQty","tradeRewardWagons"].forEach(id=>$(id).addEventListener("input",renderTradeReward));
   ["tradeRewardCargo","tradeRewardTo"].forEach(id=>$(id).addEventListener("change",renderTradeReward));
-  ["exchangeFrom","exchangeTo","exchangeTier","exchangeQty","exchangeWagons","exchangeSourceType"].forEach(id=>$(id).addEventListener("input",renderExchange));
-  ["exchangeFrom","exchangeTo","exchangeTier","exchangeSourceType"].forEach(id=>$(id).addEventListener("change",renderExchange));
+  initBarter();
   tradeInitialized=true;renderTradePost("seaglass");renderTradeBestRoutes();
  }
  renderTradeRoute();renderExchange();renderTradeReward();
@@ -596,35 +620,112 @@ function renderTradeReward(){
   const payout=reward*qty,net=payout-purchase-wagon;
   $("tradeRewardResult").innerHTML='<span class="pill">Награда золотом</span><div class="trade-gold">'+payout.toLocaleString("ru-RU")+' золота</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена груза ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок ('+wagons+' шт.)</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><div class="trade-gold '+(net>=0?"good":"bad")+'">Остаток после покупки и аренды: '+net.toLocaleString("ru-RU")+' зол.</div><p class="trade-reward-note">'+esc(cargo.note)+' Остаток не учитывает дополнительные расходы и возможные изменения цен в игре.</p>';
  }else{
-  const outputs=String(reward).replace(/^(d+)/,m=>String(Number(m)*qty));
+  const outputs=String(reward).replace(/^(\d+)/,m=>String(Number(m)*qty));
   $("tradeRewardResult").innerHTML='<span class="pill">Награда предметами · без золотой выплаты</span><div class="trade-gold">'+esc(outputs)+'</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена грузов ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><p class="trade-reward-note">'+esc(cargo.note)+' Это награда саженцами, а не золотом. Проверь итоговое количество в окне продажи: игровые значения могут изменяться.</p>';
  }
 }
+// Reference material exchange rates. Route payout is determined by the specific cargo,
+// not just the destination. Data: RaidDex trade-good packing and payout records.
+const BARTER_MATERIALS={
+ lumber:{label:"Пиломатериалы",en:"Lumber",post:"seaglass",names:["Стандартный пиломатериал","Качественный пиломатериал","Высший пиломатериал"]},
+ additive:{label:"Добавки",en:"Additive",post:"watcher",names:["Стандартная добавка","Качественная добавка","Высшая добавка"]},
+ ingot:{label:"Слитки",en:"Ingot",post:"waterdrift",names:["Стандартный слиток","Качественный слиток","Высший слиток"]},
+ leather:{label:"Кожа",en:"Leather",post:"jubilant",names:["Стандартная кожа","Качественная кожа","Высшая кожа"]},
+ textile:{label:"Ткань",en:"Textile",post:"stargazer",names:["Стандартная ткань","Качественная ткань","Высшая ткань"]},
+ archeum:{label:"Археум",en:"Archeum",post:"shadowpath",names:["Стандартный археум","Качественный археум","Высший археум"]},
+ stone:{label:"Камень",en:"Stone",post:"shadowpath",names:["Стандартный камень","Качественный камень","Высший камень"]}
+};
+const BARTER_TARGETS={
+ lumber:["additive","ingot","leather","textile","archeum"],
+ additive:["lumber","ingot","leather","textile","stone"],
+ ingot:["lumber","additive","leather","textile","archeum"],
+ leather:["lumber","additive","ingot","textile","stone"],
+ textile:["lumber","additive","ingot","leather","stone"],
+ archeum:["lumber","additive","ingot","leather","textile"],
+ stone:["lumber","additive","ingot","leather","textile"]
+};
+const BARTER_TIERS={standard:{quality:1,original:"Standard",units:9,fee:80,weight:2},fine:{quality:2,original:"Fine",units:3,fee:200,weight:3},superior:{quality:3,original:"Superior",units:1,fee:1000,weight:4}};
+function barterItem(material,tier){
+ const m=BARTER_MATERIALS[material],t=BARTER_TIERS[tier];if(!m||!t)return null;
+ return {name:m.names[t.quality-1],originalName:t.original+" "+m.en,quality:t.quality,post:m.post};
+}
+function barterSources(want){return Object.keys(BARTER_TARGETS).filter(k=>BARTER_TARGETS[k].includes(want))}
+function calculateBarter(give,want,tier,mode,amount,capacity){
+ const t=BARTER_TIERS[tier],source=barterItem(give,tier),target=barterItem(want,tier);
+ if(!t||!source||!target||!BARTER_TARGETS[give]?.includes(want)||!["give","want"].includes(mode)||!Number.isSafeInteger(amount)||amount<0||amount>1000000||!Number.isInteger(capacity)||capacity<1||capacity>7)return null;
+ const packs=mode==="give"?Math.floor(amount/t.units):Math.ceil(amount/t.units);
+ const required=packs*t.units,received=packs*t.units,wagons=Math.ceil(packs/capacity);
+ const cargo=(give==="archeum"&&tier==="fine"?"Uncommon":t.original)+" "+BARTER_MATERIALS[give].en+" Trade Goods";
+ return {source,target,cargo,unit:t.units,weight:t.weight,packs,required,received,certificates:packs,packing:packs*t.fee,certificateCost:packs*20,wagons,wagonCost:wagons*100,total:packs*(t.fee+20)+wagons*100,remainder:mode==="give"?amount-required:received-amount,sourceUrl:"https://raiddex.com/en/archeage-chronicles/trade-goods/"+cargo.toLowerCase().replaceAll(" ","-")};
+}
+let barterMode="give";
+function renderBarterSelect(el,allowed,preferred){
+ const value=allowed.includes(preferred)?preferred:allowed[0];
+ el.innerHTML=allowed.map(id=>'<option value="'+id+'">'+esc(BARTER_MATERIALS[id].label)+'</option>').join("");
+ el.value=value;
+}
+function syncBarterSelectors(){
+ const g=$("barterGive"),w=$("barterWant"),all=Object.keys(BARTER_MATERIALS);
+ const oldGive=g.value||"lumber",oldWant=w.value||"ingot";
+ if(barterMode==="give"){
+  renderBarterSelect(g,all,oldGive);renderBarterSelect(w,BARTER_TARGETS[g.value],oldWant);
+ }else{
+  renderBarterSelect(w,all,oldWant);renderBarterSelect(g,barterSources(w.value),oldGive);
+ }
+ $("barterPicker").classList.toggle("reverse",barterMode==="want");
+ $("barterQuantityLabel").textContent=barterMode==="give"?"Сколько материала есть":"Сколько материала нужно получить";
+ $("barterUseStock").classList.toggle("hidden",barterMode!=="give");
+}
+function getBarterStock(item){
+ const match=stockEntries().get(stockIdentity({...item,unit:"шт."}));return Math.max(0,Number(match?.qty)||0);
+}
+function setBarterMode(mode){
+ if(!["give","want"].includes(mode))return;
+ barterMode=mode;document.querySelectorAll("[data-barter-mode]").forEach(b=>{const on=b.dataset.barterMode===mode;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
+ syncBarterSelectors();renderExchange();
+}
 function renderExchange(){
- const from=$("exchangeFrom").value,to=$("exchangeTo").value,tier=$("exchangeTier").value,qty=Math.max(1,Math.floor(Number($("exchangeQty").value)||1));
- const cfg={standard:{units:9,fee:80,label:"Стандартный"},fine:{units:3,fee:200,label:"Тонкий"},superior:{units:1,fee:1000,label:"Превосходный"}};
- const materialNames={lumber:"древесина",additive:"добавка",ingot:"слиток",leather:"кожа",textile:"текстиль",stone:"камень",archeum:"археум"};
- const routes={
-  seaglass:{watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
-  watcher:{seaglass:"lumber",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"stone"},
-  waterdrift:{seaglass:"lumber",watcher:"additive",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
-  jubilant:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",stargazer:"textile",shadowpath:"stone"},
-  stargazer:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",shadowpath:"stone"},
-  shadowpath:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}
- };
- const isShadowpath=from==="shadowpath";
- $("exchangeSourceTypeWrap").style.display=isShadowpath?"block":"none";
- const sourceType=isShadowpath?$("exchangeSourceType").value:"";
- const sourceMaterial=isShadowpath?sourceType:({seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}[from]||"");
- $("exchangeTier").querySelector('option[value="fine"]').textContent=isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":"Тонкий (Fine)";
- if(from===to){$("exchangeResult").innerHTML='<div class="empty">Для обмена выбери две разные точки.</div>';return}
- const target=routes[from]?.[to];
- if(!target){$("exchangeResult").innerHTML='<div class="empty">Для этой пары постов нет подтверждённого маршрута обмена.</div>';return}
- const c=cfg[tier],a=tradePost(from),b=tradePost(to),cert=qty*20,wagons=Math.max(1,Math.floor(Number($("exchangeWagons").value)||1)),wagon=100*wagons,total=c.fee*qty+cert+wagon;
- const sourceLabel=materialNames[sourceMaterial],targetLabel=materialNames[target],outputQty=qty*c.units;
- const sourceTierLabel=tier==="fine"&&isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":c.label;
- const outputTierLabel=c.label,qualityName=tier==="standard"?"Стандартное":tier==="fine"?"Тонкое":"Превосходное";
- $("exchangeResult").innerHTML='<div class="trade-result"><span class="pill">Подтверждённый обмен материалами</span><div class="trade-gold">'+outputQty.toLocaleString("ru-RU")+' ед.</div><strong>На выходе: '+outputQty.toLocaleString("ru-RU")+' ед. материала «'+esc(targetLabel)+'» · качество: '+esc(qualityName.toLowerCase())+'</strong><p>'+esc(a.name)+' → '+esc(b.name)+'</p><p>Торговый товар: '+esc(sourceTierLabel)+' материал «'+esc(sourceLabel)+'» · результат: '+esc(outputTierLabel)+' материал «'+esc(targetLabel)+'»</p><div class="trade-stats"><div><small>Торговых товаров</small><b>'+qty+'</b></div><div><small>Материал на выходе</small><b>'+outputQty.toLocaleString("ru-RU")+' ед.</b></div><div><small>Упаковка</small><b>'+(c.fee*qty).toLocaleString("ru-RU")+' зол.</b></div><div><small>Сертификаты</small><b>'+cert.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол. · '+wagons+' шт.</b></div><div><small>Фиксированные расходы</small><b>'+total.toLocaleString("ru-RU")+' зол.</b></div></div><p class="muted" style="font-size:11px">Норма на один торговый товар: 9 стандартных, 3 тонких/необычных или 1 превосходный материал. Суммы и типы материалов взяты из таблиц маршрутов RaidDex; стоимость исходных материалов и возможные дополнительные расходы не включены. Проверь актуальность рецепта в игре перед упаковкой.</p></div>';
+ const give=$("barterGive").value,want=$("barterWant").value,tier=$("barterTier").value,raw=$("barterQuantity").value;
+ const value=raw===""?NaN:Number(raw),capacity=Number($("barterCapacity").value),result=$("exchangeResult"),r=calculateBarter(give,want,tier,barterMode,value,capacity);
+ if(!r){result.innerHTML='<div class="empty">Введи целое количество материала от 0 до 1 000 000.</div>';$("barterAlternatives").innerHTML="";return}
+ const fmt=n=>n.toLocaleString(window.AAC_I18N?.locale||"ru-RU"),loc=s=>esc(s);
+ const from=tradePost(r.source.post),to=tradePost(r.target.post),owned=getBarterStock(r.source);
+ const certItem={name:"Чистый торговый сертификат",originalName:"Blank Trade Certificate",quality:null},certOwned=getBarterStock(certItem);
+ const stockMissing=Math.max(0,r.required-owned),certMissing=Math.max(0,r.certificates-certOwned);
+ const stockLine=(have,missing)=>'<small class="muted"><span>На складе</span>: <b>'+fmt(have)+'</b> · <span>Не хватает</span>: <b class="'+(missing?"bad":"good")+'">'+fmt(missing)+'</b></small>';
+ const resource=(item,qty,heading,stock="")=>'<div class="barter-resource"><span class="muted">'+heading+'</span><div class="barter-resource-main">'+itemIcon(item.name,item.originalName)+'<div><strong>'+loc(item.name)+'</strong><small class="muted">'+loc(item.originalName)+'</small></div></div><b class="barter-quantity">'+fmt(qty)+'</b>'+stock+'</div>';
+ const stat=(label,value,extra='')=>'<div><small>'+label+'</small><b>'+value+'</b>'+extra+'</div>';
+ const emptyNotice=r.packs===0?'<p class="notice"><span>Для одного груза нужно материала:</span> <b>'+r.unit+'</b>. <span>Увеличь количество, чтобы выполнить обмен.</span></p>':"";
+ const extra=r.remainder?'<p class="barter-note"><span>'+(barterMode==="give"?"Останется исходного материала":"Получишь сверх цели")+'</span>: <b>'+fmt(r.remainder)+'</b></p>':"";
+ result.innerHTML='<div class="barter-route"><div><small>Пост отправления</small><strong>'+loc(from.name)+'</strong><small>'+loc(from.en)+'</small></div><span class="barter-arrow" aria-hidden="true">→</span><div><small>Пост назначения</small><strong>'+loc(to.name)+'</strong><small>'+loc(to.en)+'</small></div></div>'
+ +'<div class="barter-exchange barter-quality-'+tier+'">'+resource(r.source,r.required,"Нужно вложить",stockLine(owned,stockMissing))+'<span class="barter-arrow" aria-hidden="true">→</span>'+resource(r.target,r.received,"Получишь при базовом обмене")+'</div>'
+ +emptyNotice+extra+'<div class="barter-cargo"><small>Название груза в справочнике</small><strong data-i18n-ignore>'+loc(r.cargo)+'</strong><div><span>За 1 груз</span>: <b>'+r.unit+' → '+r.unit+'</b></div></div>'
+ +'<h3>Подготовить к поездке</h3><div class="trade-stats barter-stats">'+stat("Торговых грузов",fmt(r.packs))+stat("Чистые торговые сертификаты",fmt(r.certificates),stockLine(certOwned,certMissing))+stat("Упаковка",fmt(r.packing))+stat("Стоимость сертификатов",fmt(r.certificateCost))+stat("Поездок по вместимости",fmt(r.wagons))+stat("Аренда повозок",fmt(r.wagonCost))+'</div>'
+ +'<div class="barter-total"><span>Расходы золотом</span><strong>'+fmt(r.total)+' <span>зол.</span></strong></div>'
+ +'<p class="muted">Расчёт включает покупку всех сертификатов, упаковку и аренду. Цена самих материалов не включена. Вместимость указана тобой; проверь фактическую загрузку в игре.</p>'
+ +(r.wagons>3?'<p class="notice">Больше трёх поездок: проверь остаток разрешений и при необходимости раздели доставку по дням или каналам.</p>':"")
+ +'<p class="muted">Склад показан для сравнения; расчёт ничего не списывает. Результат справочный: перед продажей сверяй предложение в игре.</p>';
+ $("barterSource").href=r.sourceUrl;
+ const alternatives=barterMode==="give"?BARTER_TARGETS[give].map(k=>[give,k]):barterSources(want).map(k=>[k,want]);
+ $("barterAlternatives").innerHTML='<div class="barter-alternatives">'+alternatives.map(([g,w])=>{
+  const a=barterItem(g,tier),b=barterItem(w,tier);
+  const x=barterMode==="give"?b:a;
+  return '<button type="button" class="barter-alternative'+(g===give&&w===want?' active':'')+'" data-barter-give="'+g+'" data-barter-want="'+w+'"><b>'+loc(x.name)+'</b><small>'+loc(tradePost(x.post).name)+'</small><span>'+r.unit+' → '+r.unit+'</span></button>';
+ }).join("")+'</div>';
+}
+function setTradePane(id){
+ document.querySelectorAll("[data-trade-pane]").forEach(p=>p.classList.toggle("hidden",p.dataset.tradePane!==id));
+ document.querySelectorAll("[data-trade-tab]").forEach(b=>{const active=b.dataset.tradeTab===id;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+ if(id==="barter")renderExchange();
+}
+function initBarter(){
+ document.querySelectorAll("[data-trade-tab]").forEach(b=>b.onclick=()=>setTradePane(b.dataset.tradeTab));
+ document.querySelectorAll("[data-barter-mode]").forEach(b=>b.onclick=()=>setBarterMode(b.dataset.barterMode));
+ for(const id of ["barterGive","barterWant"]){$(id).onchange=()=>{syncBarterSelectors();renderExchange()}}
+ for(const id of ["barterTier","barterCapacity","barterQuantity"]){$(id).addEventListener("input",renderExchange);$(id).addEventListener("change",renderExchange)}
+ $("barterUseStock").onclick=()=>{const item=barterItem($("barterGive").value,$("barterTier").value);$("barterQuantity").value=String(Math.min(1000000,Math.floor(getBarterStock(item))));renderExchange()};
+ $("barterAlternatives").onclick=e=>{const b=e.target.closest("[data-barter-give]");if(!b)return;$("barterGive").value=b.dataset.barterGive;$("barterWant").value=b.dataset.barterWant;syncBarterSelectors();renderExchange()};
+ syncBarterSelectors();
 }
 let newsItems=[];
 let newsLoaded=false,newsLoading=false,newsFetchedAt="";
@@ -1354,7 +1455,7 @@ function validBackup(d){
  return d.recipes.every(r=>r&&typeof r==="object"&&textValue(r.id,100)&&textValue(r.name,160)&&quantity(r.yieldQty,0.000001)&&textValue(r.unit,24)&&(r.category===undefined||textValue(r.category,100))&&(r.originalName===undefined||typeof r.originalName==="string"&&r.originalName.length<=200)&&(r.rarity===undefined||r.rarity===null||typeof r.rarity==="string"&&r.rarity.length<=40)&&(r.classes===undefined||Array.isArray(r.classes)&&r.classes.length<=10&&r.classes.every(x=>typeof x==="string"&&x.length<=40))&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&typeof i==="object"&&textValue(i.name,160)&&quantity(i.qty,0.000001)&&textValue(i.unit||"шт.",24)&&quality(i.quality)&&(i.originalName===undefined||typeof i.originalName==="string"&&i.originalName.length<=200)));
 }
 $("importFile").onchange=async e=>{try{const file=e.target.files?.[0];if(!file||file.size>5*1024*1024)throw new Error("Файл пустой или превышает 5 МБ");const d=JSON.parse(await file.text());if(!validBackup(d))throw new Error("Структура резервной копии не прошла проверку");d.items=Array.isArray(d.items)?d.items:[];data=d;save();window.dispatchEvent(new Event("aac-profile-imported"));alert("Данные импортированы")}catch(error){alert("Не удалось импортировать резервную копию: "+(error.message||"проверь файл"))}finally{e.target.value=""}};
-window.addEventListener("aac-language-changed",()=>{try{renderRaids();renderHomeNews();if(!$("news").classList.contains("hidden"))renderNews()}catch(error){console.warn("Language refresh",error)}});
+window.addEventListener("aac-language-changed",()=>{try{renderRaids();renderHomeNews();if(!$("news").classList.contains("hidden"))renderNews();if(tradeInitialized&&!$("trade").classList.contains("hidden"))renderExchange()}catch(error){console.warn("Language refresh",error)}});
 if("serviceWorker"in navigator&&!window.AndroidBridge?.isNativeApp?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.warn("SW update failed",err)));
 try{renderStock()}catch(error){console.error("Stock render failed",error)}
 try{renderRecipes()}catch(error){console.error("Recipe list render failed",error)}

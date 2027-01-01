@@ -31,4 +31,8 @@ assert.match(a.tr('Запас выносливости и эффективнос
 assert.equal(a.tr('Независимый фанатский помощник · версия для ознакомления. Не связан с XLGAMES и не одобрен издателем. Игровые данные и переводы носят справочный характер.','ko').includes('독립 팬'),true);
 assert.equal(a.setLocale('ru'),true);assert.equal(text.nodeValue,'Склад');assert.equal(a.tr('Железная руда'),'Железная руда');assert.equal(a.setLocale('xx'),false);
 assert.match(fs.readFileSync('web/sw.js','utf8'),/i18n\.js/);
+assert.equal(a.tr('Бартер','en'),'Barter');
+assert.equal(a.tr('Что хочу получить','de'),'Was ich brauche');
+assert.equal(a.tr('Качественный археум','ko'),'고급 Archeum');
+assert.equal(a.tr('Торговых грузов','en'),'Trade cargoes');
 console.log('PASS offline language selector, translations, persistent preference and canonical item identity');

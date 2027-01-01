@@ -34,3 +34,5 @@ vm.runInContext(news,ctx);
 vm.runInContext(`newsFetchedAt="2027-01-01";newsItems=[{id:"1",title:"New release",url:"https://example.com/",publishedAt:"2027-01-01"},{id:"aac-manual-1",title:"Старый перевод",url:"https://example.com",publishedAt:"2026-12-24"}];renderHomeNews();`,ctx);
 assert.match(node('homeNewsList').innerHTML,/New release/);assert.doesNotMatch(node('homeNewsList').innerHTML,/Старый перевод/);
 console.log('PASS home default view, raid timezone/countdown and chronological news feed');
+
+require("./barter.test.cjs");
