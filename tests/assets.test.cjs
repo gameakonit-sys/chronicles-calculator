@@ -20,8 +20,11 @@ for (const item of catalog.items) {
 }
 assert.equal(manifest.packageName, 'com.gameakonit.aaccalculator');
 const gradle = read('android/app/build.gradle');
-assert.equal(Number(gradle.match(/versionCode\s+(\d+)/)[1]), manifest.versionCode);
-assert.equal(gradle.match(/versionName\s+'([^']+)'/)[1], manifest.versionName);
+const builtVersionCode=Number(gradle.match(/versionCode\s+(\d+)/)[1]);
+const builtVersionName=gradle.match(/versionName\s+'([^']+)'/)[1];
+assert.ok(builtVersionCode>=manifest.versionCode,'Published version must not be newer than candidate');
+if(builtVersionCode===manifest.versionCode)assert.equal(builtVersionName,manifest.versionName);
+// A candidate may be newer than the last signed and published update. Never advertise it until verified.
 if (manifest.enabled) {
   assert.match(manifest.sha256, /^[0-9a-f]{64}$/i);
   assert.ok(manifest.sizeBytes > 0);

@@ -17,5 +17,11 @@ click({action:'add-skill'});change('skill','0.name','Пример');change('skil
 change('base','weapon','Топор');assert.equal(data.profile.builds['ranger:Топор'].skills.length,0);change('base','weapon','Длинный лук');assert.equal(data.profile.builds['ranger:Длинный лук'].skills[0].name,'Пример');
 change('observed','hp','500');click({action:'snapshot'});change('observed','hp','450');assert.match(node('profileComparison').innerHTML,/-50/);
 assert.equal(JSON.parse(store.aac_data).stock[0].qty,7);assert.equal(JSON.parse(store.aac_data).profile.nick,'Следопыт');
+change('observed','attackPower','380');change('observed','defensePower','220');change('observed','stamina','180');change('observed','hp','500');click({action:'snapshot'});
+change('observed','attackPower','410');change('observed','hp','450');change('base','concern','survival');
+assert.match(node('profileBody').innerHTML,/Сила атаки/);assert.match(node('profileBody').innerHTML,/Сила защиты/);assert.match(node('profileBody').innerHTML,/Выносливость/);
+assert.match(node('profileAnalysis').innerHTML,/Сила атаки: \+30/);assert.match(node('profileAnalysis').innerHTML,/Здоровье: −50/);assert.match(node('profileAnalysis').innerHTML,/Приоритет: здоровье и защита/);
+assert.match(node('profileAnalysis').innerHTML,/Ориентир распределения для уровня 37/);
+assert.equal(JSON.parse(store.aac_data).profile.observed.attackPower,410);assert.equal(JSON.parse(store.aac_data).profile.observed.stamina,180);
 change('base','classId','warrior');assert.equal(data.profile.weapon,'Длинный меч');assert.equal(data.profile.builds['ranger:Длинный лук'].skills.length,1);
 show();assert.match(node('profileBody').innerHTML,/Следопыт/);console.log('PASS profile model: storage, budget, talent states per weapon, class switching, stat comparison, existing stock');
