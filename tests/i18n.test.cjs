@@ -17,9 +17,12 @@ assert.equal(a.setLocale('de'),true);assert.equal(text.nodeValue,'Lager');assert
 const items=[{name:'Железная руда',originalName:'Iron Ore'}];a.setCatalog(items);assert.equal(a.tr('Железная руда'),'Eisenerz');assert.match(a.searchText('Железная руда'),/철광석/);assert.match(a.searchText('Железная руда'),/Iron Ore/);assert.equal(items[0].name,'Железная руда');
 assert.equal(a.tr('Всего рекомендовано: 108 / 108'),'Empfohlene Gesamtpunkte: 108 / 108');
 assert.equal(a.tr('Время', 'en'),'Time');
+assert.equal(a.tr('Выберите язык','en'),'Choose language');
+assert.equal(a.tr('Выберите игровой сервер','ko'),'게임 서버 선택');
+assert.equal(a.tr('Время устройства','de'),'Gerätezeit');
 assert.equal(a.tr('Количество: Железная руда'),'Menge: Eisenerz');
 assert.equal(a.tr('Распределено по расчёту: 108 из 108. Остаток по расчёту: 0. В игре осталось: 0.'),'Berechnete Verteilung: 108/108. Rest: 0. Rest im Spiel: 0.');
-assert.match(a.tr('Начало цикла: 22:00 сервер · 00:00 МСК. В строках — ближайшие даты каждого рейда.'),/22:00 Server · 00:00 Moskauer Zeit/);
+assert.match(a.tr('Начало цикла: 22:00 сервер · 00:00 Время устройства. В строках — ближайшие даты каждого рейда.'),/22:00 Server · 00:00 Gerätezeit/);
 assert.equal(a.tr('Железная руда','ko'),'철광석');
 assert.equal(a.tr('Не распределено 12 очков по указанному бюджету.','en'),'12 budget points remain unallocated.');
 assert.equal(a.tr('Общие показатели заполнены: 2 из 4.','ko'),'종합 능력치 입력: 2/4.');

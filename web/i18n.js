@@ -23,6 +23,17 @@ const rows=`Главная|Home|홈|Startseite
 Закрыть меню|Close menu|메뉴 닫기|Menü schließen
 Разделы приложения|App sections|앱 메뉴|App-Bereiche
 Язык приложения|App language|앱 언어|App-Sprache
+Выберите язык|Choose language|언어 선택|Sprache wählen
+Выберите игровой сервер|Choose your game server|게임 서버 선택|Spielserver auswählen
+Выберите сервер|Select a server|서버 선택|Server auswählen
+Мы покажем рейды по времени вашего сервера и устройства. Настройки можно изменить позже в боковом меню.|Raid times will match your server and device. You can change these settings later in the side menu.|서버와 기기의 시간에 맞춰 레이드 시간을 표시합니다. 나중에 사이드 메뉴에서 설정을 변경할 수 있습니다.|Schlachtzugzeiten werden für deinen Server und dein Gerät angezeigt. Du kannst diese Einstellungen später im Seitenmenü ändern.
+Назад|Back|뒤로|Zurück
+Открыть приложение|Open app|앱 열기|App öffnen
+Не удалось сохранить настройки. Проверьте доступность хранилища и попробуйте снова.|Settings could not be saved. Check storage access and try again.|설정을 저장하지 못했습니다. 저장소 접근을 확인하고 다시 시도하세요.|Einstellungen konnten nicht gespeichert werden. Prüfe den Speicherzugriff und versuche es erneut.
+Время устройства|Device time|기기 시간|Gerätezeit
+Часовой пояс устройства|Device time zone|기기 시간대|Gerätezeitzone
+На устройстве|On device|기기 시간|Auf dem Gerät
+Начнётся через|Starts in|시작까지|Beginnt in
 СЛЕДУЮЩИЙ РЕЙД|NEXT RAID|다음 레이드|NÄCHSTER SCHLACHTZUG
 Первое|First|첫 번째|Erstes
 Второе|Second|두 번째|Zweites
@@ -313,8 +324,8 @@ EXP до уровня|EXP for next level|다음 레벨 경험치|EP für nächst
 Сохрани склад и личные данные в файл для переноса или восстановления.|Save inventory and personal data to a file for transfer or restoration.|창고 및 개인 데이터를 파일로 저장해 이전하거나 복원하세요.|Lager und persönliche Daten in einer Datei sichern und übertragen oder wiederherstellen.
 Добавь рецепты во вкладке «Рецепты». Калькулятор разложит изготовление на составляющие, учтёт склад и покажет, чего не хватает.|Add recipes in the Recipes tab. The calculator breaks down crafting, includes inventory and shows missing materials.|제작법 탭에서 제작법을 추가하세요. 계산기가 재료와 창고 수량을 계산하고 부족한 재료를 표시합니다.|Rezepte im Bereich „Rezepte“ hinzufügen. Der Rechner ermittelt Materialien, berücksichtigt das Lager und zeigt Fehlmengen.
 Оружие улучшается до +15, броня — до +10. При неудаче уровень сохраняется, материалы и золото расходуются. Разрушение: 0% по опубликованным данным. Аксессуары, рюкзаки, планеры и инструменты не заточиваются.|Weapons can be enhanced to +15 and armor to +10. Failure consumes materials and gold but preserves the level. Destruction: 0% according to published data. Accessories, bags, gliders and tools cannot be enhanced.|무기는 +15, 방어구는 +10까지 강화할 수 있습니다. 실패 시 강화 단계는 유지되지만 재료와 골드는 소모됩니다. 공개 자료상 파괴 확률은 0%입니다. 장신구, 가방, 활공기, 도구는 강화할 수 없습니다.|Waffen bis +15, Rüstung bis +10. Bei Fehlschlag bleibt die Stufe erhalten; Material und Gold werden verbraucht. Zerstörung: laut veröffentlichten Daten 0 %. Accessoires, Taschen, Gleiter und Werkzeuge sind nicht aufwertbar.
-Время рейдов привязано к часовому поясу выбранного игрового сервера. Время телефона определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Два ежедневных окна. Расписание сверено с изменениями 17.12.2026; часы МСК автоматически пересчитываются при смене сезона.|Raid times use the selected game server's time zone. Device time is detected automatically. Dates and daylight saving time are included. Two daily windows. Schedule checked against changes dated 17 Dec 2026; Moscow times adjust automatically by season.|레이드 시간은 선택한 게임 서버 시간대를 기준으로 합니다. 기기 시간은 자동으로 감지되며 날짜와 일광 절약 시간제가 반영됩니다. 하루 두 번 진행됩니다. 2026년 12월 17일 변경 사항 기준이며 모스크바 시간은 계절에 따라 자동 변환됩니다.|Schlachtzugzeiten richten sich nach der gewählten Serverzeitzone. Die Gerätezeit wird automatisch erkannt; Datum und Sommerzeit werden berücksichtigt. Zwei tägliche Zeitfenster. Abgleich mit Änderungen vom 17.12.2026; Moskauer Zeiten werden saisonal umgerechnet.
-На EU второе окно начинается в 00:00 МСК зимой и в 23:00 МСК летом.|On EU servers the second window begins at 00:00 Moscow time in winter and 23:00 in summer.|EU 서버의 두 번째 시간대는 모스크바 기준 겨울 00:00, 여름 23:00에 시작합니다.|Auf EU-Servern beginnt das zweite Zeitfenster im Winter um 00:00 Moskauer Zeit und im Sommer um 23:00.
+Время рейдов привязано к часовому поясу выбранного игрового сервера. Часовой пояс устройства определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Два ежедневных окна. Расписание сверено с изменениями 17.12.2026.|Raid times use the selected game server time zone. Your device time zone is detected automatically. Dates and daylight saving changes are taken into account. Two daily windows. Schedule checked against the 17 Dec 2026 update.|레이드 시간은 선택한 게임 서버의 시간대를 기준으로 합니다. 기기 시간대는 자동으로 감지되며 날짜와 서머타임을 반영합니다. 매일 두 번 진행됩니다. 2026년 12월 17일 업데이트 기준 일정입니다.|Schlachtzugzeiten richten sich nach der Zeitzone des gewählten Spielservers. Die Zeitzone deines Geräts wird automatisch erkannt. Datum und Sommerzeit werden berücksichtigt. Zwei tägliche Zeitfenster. Stand: 17.12.2026.
+
 Официальные новости ↗|Official news ↗|공식 소식 ↗|Offizielle Neuigkeiten ↗
 Обновления Android проверяются при запуске. Скачать новую версию можно на странице релиза в браузере. Калькулятор не устанавливает APK самостоятельно.|Android checks for updates at launch. Download new versions from the release page in a browser. The calculator does not install APK files itself.|Android 앱은 시작 시 업데이트를 확인합니다. 브라우저의 릴리스 페이지에서 새 버전을 다운로드할 수 있습니다. 앱이 APK를 직접 설치하지는 않습니다.|Android prüft beim Start auf Updates. Neue Versionen stehen im Browser auf der Release-Seite bereit. Der Rechner installiert keine APK-Dateien selbst.
 Сводка игровых изменений и новых возможностей|Summary of game changes and new features|게임 변경 및 신규 기능 요약|Übersicht der Spieländerungen und neuen Funktionen
@@ -995,7 +1006,7 @@ function tr(raw,lang=locale){
   [/^(\d+[:\d–]*) сервер$/,(m)=>m[1]+' '+tr('сервер',lang)],
   [/^(.+) МСК$/,(m)=>m[1]+' '+tr('МСК',lang)],
   [/^МСК (.+)$/,(m)=>tr('МСК',lang)+' '+m[1]],
-  [/^Начало цикла: (\d\d:\d\d) сервер · (\d\d:\d\d) МСК\. В строках — ближайшие даты каждого рейда\.$/,(m)=>tr('Начало цикла',lang)+': '+m[1]+' '+tr('сервер',lang)+' · '+m[2]+' '+tr('МСК',lang)+'. '+tr('В строках — ближайшие даты каждого рейда.',lang)],
+  [/^Начало цикла: (\d\d:\d\d) сервер · (\d\d:\d\d) Время устройства\. В строках — ближайшие даты каждого рейда\.$/,(m)=>tr('Начало цикла',lang)+': '+m[1]+' '+tr('сервер',lang)+' · '+m[2]+' '+tr('Время устройства',lang)+'. '+tr('В строках — ближайшие даты каждого рейда.',lang)],
   [/^Показано (\d+) из (\d+) · источник или рецепт: (\d+) · требуют проверки: (\d+)\.$/,(m)=>({en:'Showing '+m[1]+'/'+m[2]+' · source or recipe: '+m[3]+' · needs verification: '+m[4]+'.',ko:'표시 '+m[1]+'/'+m[2]+' · 획득처/제작법 '+m[3]+' · 확인 필요 '+m[4]+'.',de:'Angezeigt '+m[1]+'/'+m[2]+' · Quelle oder Rezept: '+m[3]+' · Prüfung erforderlich: '+m[4]+'.'})[lang]],
   [/^(\d+) публикаций в архиве · последнее обновление: (.+)\. Архив хранит только сведения и ссылки на официальные публикации\.$/,(m)=>({en:m[1]+' announcements · last refreshed: '+m[2]+'. Only metadata and original links are stored.',ko:'공지 '+m[1]+'건 · 마지막 갱신: '+m[2]+'. 정보와 원문 링크만 저장합니다.',de:m[1]+' Mitteilungen · zuletzt aktualisiert: '+m[2]+'. Nur Metadaten und Originallinks werden gespeichert.'})[lang]],
   [/^выход (.+)$/,(m)=>({en:'yield ',ko:'생산량 ',de:'Ertrag '})[lang]+m[1].replace('шт.',tr('шт.',lang))],

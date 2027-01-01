@@ -11,9 +11,29 @@ vm.runInContext(raid,ctx);
 const now=new Date('2027-01-01T10:00:00Z');
 const next=ctx.raidNextAt('18:00','Europe/Berlin',now);
 assert.equal(ctx.raidTimeLabel(next,'Europe/Moscow'),'20:00');
+const expectedZones={
+ 'Europe/Berlin':'2027-01-01T17:00:00.000Z',
+ 'America/New_York':'2027-01-01T23:00:00.000Z',
+ 'America/Los_Angeles':'2027-01-02T02:00:00.000Z',
+ 'America/Sao_Paulo':'2027-01-01T21:00:00.000Z',
+ 'Asia/Seoul':'2027-01-02T09:00:00.000Z',
+ 'Asia/Hong_Kong':'2027-01-01T10:00:00.000Z',
+ 'Asia/Singapore':'2027-01-01T10:00:00.000Z'
+};
+assert.equal(vm.runInContext('Object.keys(RAID_ZONES).length',ctx),7);
+for(const [zone,expected] of Object.entries(expectedZones)){
+ assert.equal(ctx.raidNextAt('18:00',zone,now).toISOString(),expected,zone);
+}
+assert.equal(ctx.raidNextAt('18:00','America/New_York',new Date('2027-07-01T10:00:00Z')).toISOString(),'2027-07-01T22:00:00.000Z');
+assert.equal(ctx.raidNextAt('18:00','America/Los_Angeles',new Date('2027-07-01T10:00:00Z')).toISOString(),'2027-07-02T01:00:00.000Z');
+assert.equal(ctx.raidTimeLabel(next,'Asia/Seoul'),'02:00');
+
 assert.equal(ctx.compactCountdown(5025000),'01:23:45');
 ctx.renderRaids();
-assert.match(node('homeRaidNext').innerHTML,/МСК/);
+assert.match(node('homeRaidNext').innerHTML,/сервер/);
+assert.match(node('homeServer').textContent,/Время устройства/);
+assert.doesNotMatch(node('homeRaidNext').innerHTML,/МСК/);
+assert.doesNotMatch(node('raidSchedule').innerHTML,/МСК/);
 assert.match(node('homeRaidNext').innerHTML,/home-countdown/);
 assert.equal((node('homeRaidList').innerHTML.match(/home-raid-row/g)||[]).length,2);
 assert.match(node('homeServer').textContent,/Europe|Европа/);
