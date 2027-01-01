@@ -54,3 +54,29 @@ jobs:
           name: AAC-Calculator-1.0.5-release-unsigned
           path: android/app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned browser test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test mobile navigation and desktop layout
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory web > "$RUNNER_TEMP/aac-http.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/mobile-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AAC-Calculator-1.0.5-ui-review
+          path: /tmp/aac_*_mobile.png
+          if-no-files-found: warn
