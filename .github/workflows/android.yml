@@ -55,7 +55,7 @@ jobs:
           path: android/app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
   browser-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
