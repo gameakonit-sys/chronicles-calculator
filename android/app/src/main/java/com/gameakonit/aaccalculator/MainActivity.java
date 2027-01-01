@@ -51,7 +51,7 @@ public final class MainActivity extends Activity {
                 Uri uri=request.getUrl();
                 if ("https".equals(uri.getScheme()) && "appassets.androidplatform.net".equals(uri.getHost()) && uri.getPath()!=null && uri.getPath().startsWith("/assets/")) return false;
                 if (request.isForMainFrame() && "https".equals(uri.getScheme())) {
-                    try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (Exception ex) { toast("Не удалось открыть ссылку"); }
+                    try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (Exception ex) { toast(t("Не удалось открыть ссылку","Could not open link","링크를 열지 못했습니다","Link konnte nicht geöffnet werden")); }
                 }
                 return true;
             }
@@ -72,14 +72,22 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy(){if(updater!=null)updater.close();if(web!=null){web.removeJavascriptInterface("AndroidBridge");web.destroy();}super.onDestroy();}
     @Override protected void onActivityResult(int request,int result,Intent intent) {
         super.onActivityResult(request,result,intent);
-        if(request==EXPORT){String value=pendingBackup;pendingBackup=null;if(result==RESULT_OK&&intent!=null&&value!=null){try(OutputStream out=getContentResolver().openOutputStream(intent.getData())){if(out==null)throw new IllegalStateException();out.write(value.getBytes(StandardCharsets.UTF_8));toast("Резервная копия сохранена");}catch(Exception e){toast("Не удалось сохранить копию");}}}
+        if(request==EXPORT){String value=pendingBackup;pendingBackup=null;if(result==RESULT_OK&&intent!=null&&value!=null){try(OutputStream out=getContentResolver().openOutputStream(intent.getData())){if(out==null)throw new IllegalStateException();out.write(value.getBytes(StandardCharsets.UTF_8));toast(t("Резервная копия сохранена","Backup saved","백업 저장 완료","Sicherung gespeichert"));}catch(Exception e){toast(t("Не удалось сохранить копию","Could not save backup","백업을 저장하지 못했습니다","Sicherung konnte nicht gespeichert werden"));}}}
         else if(request==IMPORT&&pendingImport!=null){Uri uri=result==RESULT_OK&&intent!=null?intent.getData():null;pendingImport.onReceiveValue(uri==null?null:new Uri[]{uri});pendingImport=null;}
+    }
+    String language(){return getPreferences(MODE_PRIVATE).getString("app_language","ru");}
+    String t(String ru,String en,String ko,String de){
+        switch(language()){case "en":return en;case "ko":return ko;case "de":return de;default:return ru;}
     }
     void toast(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
     public final class Bridge {
         @JavascriptInterface public boolean isNativeApp(){return true;}
+        @JavascriptInterface public void setLanguage(String value){
+            if("ru".equals(value)||"en".equals(value)||"ko".equals(value)||"de".equals(value))
+                getPreferences(MODE_PRIVATE).edit().putString("app_language",value).apply();
+        }
         @JavascriptInterface public boolean isAdminBuild(){return false;}
-        @JavascriptInterface public void saveBackup(String value){if(value==null||value.length()>5*1024*1024)return;runOnUiThread(()->{pendingBackup=value;try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"archeage-calculator-backup.json"),EXPORT);}catch(Exception e){pendingBackup=null;toast("Не удалось открыть сохранение файла");}});}
+        @JavascriptInterface public void saveBackup(String value){if(value==null||value.length()>5*1024*1024)return;runOnUiThread(()->{pendingBackup=value;try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"archeage-calculator-backup.json"),EXPORT);}catch(Exception e){pendingBackup=null;toast(t("Не удалось открыть сохранение файла","Could not open the save dialog","저장 창을 열지 못했습니다","Speicherdialog konnte nicht geöffnet werden"));}});}
         @JavascriptInterface public void checkForUpdate(){runOnUiThread(()->updater.check(true));}
     }
 }

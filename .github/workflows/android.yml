@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -16,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node tests/profile.test.cjs && node tests/assets.test.cjs
+      - run: node tests/profile.test.cjs && node tests/stock.test.cjs && node tests/home.test.cjs && node tests/assets.test.cjs && node tests/i18n.test.cjs
       - run: python3 tests/test_release_tools.py
       - uses: actions/setup-java@v4
         with:
@@ -44,11 +46,11 @@ jobs:
           if grep -F 'android.permission.REQUEST_INSTALL_PACKAGES' "$RUNNER_TEMP/aac-permissions.txt"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: AAC-Calculator-1.0.4-debug
+          name: AAC-Calculator-1.0.5-debug
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: AAC-Calculator-1.0.4-release-unsigned
+          name: AAC-Calculator-1.0.5-release-unsigned
           path: android/app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
