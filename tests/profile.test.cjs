@@ -12,12 +12,23 @@ const show=()=>documentEvents.click({target:{closest:()=>true}});
 const change=(scope,key,value,type='text')=>handlers.change({target:{dataset:{scope,key},value,checked:!!value,type}});
 const click=(dataset)=>handlers.click({target:{closest:()=>({dataset})}});
 show();assert.match(node('profileBody').innerHTML,/Мой персонаж/);
+assert.equal(data.profile.observed.hp,'');assert.equal(data.profile.statTotals.agility,'');
+assert.match(node('profileBody').innerHTML,/data-key="hp" value=""[^>]+placeholder="0"/);
+assert.match(node('profileAnalysis').innerHTML,/серые нули — пустые поля/);
+assert.doesNotMatch(node('profileAnalysis').innerHTML,/Слабые стороны и резервы/);
+
 change('base','nick','Следопыт');change('base','level',37);change('base','budget',108);for(const [k,v] of Object.entries({strength:15,agility:39,constitution:8,intelligence:12,talent:17,endurance:11}))change('statTotals',k,v);
 assert.match(node('profileBudget').textContent,/96/);
 change('statTotals','agility',115);change('statTotals','talent',37);change('base','remainingPoints',0);
 assert.equal(data.profile.points.agility,88);assert.equal(data.profile.points.talent,20);assert.match(node('profileBudget').textContent,/108 из 108/);assert.match(node('profileBudget').textContent,/В игре осталось: 0/);
 change('observed','physicalCritRating',461);change('observed','physicalCrit','14.6');change('observed','physicalCritDamageRating',424);change('observed','physicalCritDamage','132.5');
 change('observed','wind',30);change('observed','fogDefense',18);change('observed','potionEffect',275);change('observed','moveSpeed',110);change('observed','maxCarry','34.5');
+change('observed','physicalAttack',138);change('observed','physicalDefense',531);change('observed','magicDefense',235);change('observed','namedMonsterDamage',0);
+assert.match(node('profileAnalysis').innerHTML,/Разбор боевых характеристик/);
+assert.match(node('profileAnalysis').innerHTML,/4,75%/);
+assert.match(node('profileAnalysis').innerHTML,/296/);
+assert.match(node('profileAnalysis').innerHTML,/введён бонус 0%/);
+assert.equal(data.profile.observed.namedMonsterDamage,0);
 assert.equal(data.profile.observed.physicalCritRating,461);assert.equal(data.profile.observed.physicalCrit,14.6);assert.equal(data.profile.observed.fogDefense,18);assert.equal(data.profile.observed.potionEffect,275);
 assert.match(node('profileBody').innerHTML,/Урон именным монстрам/);assert.match(node('profileBody').innerHTML,/Сопротивление физ. усилению/);assert.match(node('profileBody').innerHTML,/Сила атаки/);assert.match(node('profileBody').innerHTML,/Умение/);
 

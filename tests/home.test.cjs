@@ -17,6 +17,18 @@ assert.match(node('homeRaidNext').innerHTML,/МСК/);
 assert.match(node('homeRaidNext').innerHTML,/home-countdown/);
 assert.equal((node('homeRaidList').innerHTML.match(/home-raid-row/g)||[]).length,2);
 assert.match(node('homeServer').textContent,/Europe|Европа/);
+assert.equal((node('raidSchedule').innerHTML.match(/<article /g)||[]).length,5);
+assert.equal((node('raidScheduleSecond').innerHTML.match(/<article /g)||[]).length,5);
+assert.match(node('raidScheduleSecond').innerHTML,/00:00/);
+const midnight=ctx.raidNextAt('22:00','Europe/Berlin',now);
+assert.equal(ctx.raidTimeLabel(midnight,'Europe/Moscow'),'00:00');
+const summer=ctx.raidNextAt('22:00','Europe/Berlin',new Date('2027-07-01T10:00:00Z'));
+assert.equal(ctx.raidTimeLabel(summer,'Europe/Moscow'),'23:00');
+const night=ctx.raidCurrentOrNext({time:'00:00',endTime:'01:00'},'Europe/Berlin',new Date('2027-01-01T23:30:00Z'));
+assert.equal(night.active,true);assert.equal(night.end.toISOString(),'2027-01-02T00:00:00.000Z');
+const cross=ctx.raidCurrentOrNext({time:'23:50',endTime:'00:10'},'Europe/Berlin',new Date('2027-01-01T23:05:00Z'));
+assert.equal(cross.active,true);assert.equal(cross.end.toISOString(),'2027-01-01T23:10:00.000Z');
+
 const news=html.slice(html.indexOf('let newsItems=[];'),html.indexOf('function renderNews(){'));
 vm.runInContext(news,ctx);
 vm.runInContext(`newsFetchedAt="2027-01-01";newsItems=[{id:"1",title:"New release",url:"https://example.com/",publishedAt:"2027-01-01"},{id:"aac-manual-1",title:"Старый перевод",url:"https://example.com",publishedAt:"2026-12-24"}];renderHomeNews();`,ctx);

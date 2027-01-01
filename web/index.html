@@ -315,11 +315,11 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 
 <section id="raids" class="view hidden">
 <div class="panel"><h2>Расписание рейдов</h2>
-<div class="notice">Время рейдов привязано к часовому поясу выбранного игрового сервера. Время телефона определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Вторые окна Багрового разлома и Кошмара приведены к фактическому расписанию после техработ 17.12.2026.</div>
+<div class="notice">Время рейдов привязано к часовому поясу выбранного игрового сервера. Время телефона определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Два ежедневных окна. Расписание сверено с изменениями 17.12.2026; часы МСК автоматически пересчитываются при смене сезона.</div>
 <div class="row"><div><label>Регион игрового сервера</label><select id="raidServer"><option value="Europe/Berlin" selected>Европа — Германия</option><option value="America/New_York">Америка — US East</option><option value="America/Los_Angeles">Америка — US West</option><option value="America/Sao_Paulo">Америка — São Paulo</option><option value="Asia/Seoul">Азия — Seoul</option><option value="Asia/Hong_Kong">Азия — Hong Kong</option><option value="Asia/Singapore">Азия — Singapore</option></select></div><div><label>Версия расписания</label><select id="raidMode"><option value="current">Подтверждённое · 17.12.2026</option></select></div></div>
 <div id="raidZoneInfo" class="muted" style="margin:10px 0"></div><div id="raidNext" class="raid-next"></div>
-<h3 style="margin-top:16px">Ближайшие открытия</h3><div id="raidSchedule" class="raid-table-wrap"></div>
-<div class="notice" style="margin-top:12px">Подтверждённые вторые окна по времени сервера: Багровый разлом — обычный 22:00–22:25, сложный 22:30–23:00; Кошмар — Цельтак — обычный 23:00–23:55, сложный 00:00–01:00.</div>
+<h3 style="margin-top:16px">Первое окно</h3><div id="raidWindowFirst" class="muted" style="margin:5px 0 8px"></div><div id="raidSchedule" class="raid-table-wrap"></div><h3 style="margin-top:18px">Второе окно (ночное)</h3><div id="raidWindowSecond" class="muted" style="margin:5px 0 8px"></div><div id="raidScheduleSecond" class="raid-table-wrap"></div>
+<div class="notice" style="margin-top:12px">На EU второе окно начинается в 00:00 МСК зимой и в 23:00 МСК летом. <a href="https://steamcommunity.com/app/3218230/allnews/" target="_blank" rel="noopener noreferrer">Официальные новости ↗</a></div>
 </div></section>
 <section id="patch" class="view hidden"><div id="appUpdatePanel" class="panel hidden"><h2>Версия калькулятора</h2><p>Обновления Android проверяются при запуске. Скачать новую версию можно на странице релиза в браузере. Калькулятор не устанавливает APK самостоятельно.</p><button id="appCheckUpdate">Проверить обновления приложения</button></div>
 <div class="panel"><div class="row" style="align-items:center"><div><h2 style="margin:0">Последнее обновление · 23 декабря 2026</h2><div class="muted" style="font-size:12px;margin-top:5px">Сводка игровых изменений и новых возможностей</div></div><span class="pill">АКТУАЛЬНО</span></div><p class="muted">Вкладка объединяет то, что добавили в игру, и изменения, которые влияют на фарм, крафт, экипировку и расписание.</p></div>
@@ -809,13 +809,13 @@ async function loadStarterCatalog(){
   let added=0,updated=0;
   data.items=Array.isArray(catalog.items)?catalog.items:[];
   classCatalog=Array.isArray(catalog.classes)?catalog.classes:[];
-  data.stock.forEach(s=>{const m=itemMeta(s.name);if(m&&Object.prototype.hasOwnProperty.call(m,"quality")){s.quality=m.quality;s.rarity=m.rarity||s.rarity||null}});
+  data.stock.forEach(s=>{const m=itemMeta(s.name,s.originalName);if(m&&Object.prototype.hasOwnProperty.call(m,"quality")){s.quality=m.quality;s.rarity=m.rarity||s.rarity||null}});
   catalog.recipes.forEach(r=>{
    const index=data.recipes.findIndex(x=>recipeCatalogKey(x)===recipeCatalogKey(r));
    if(index<0){data.recipes.push({...r,id:crypto.randomUUID()});added++}
    else if(r.originalName){data.recipes[index]={...data.recipes[index],...r,id:data.recipes[index].id};updated++}
   });
-  save();localStorage.setItem("aac_catalog_loaded","2026-12-18-v15");
+  save();localStorage.setItem("aac_catalog_loaded","2027-01-01-v16");
   $("catalogStatus").textContent="Каталог загружен: "+data.recipes.length+" рецептов. Добавлено: "+added+". Обновлено: "+updated+". Русские названия — рабочие переводы; оригиналы показаны ниже.";
   renderRecipes();fillRecipeSelect();renderStock();showCraftRecipe();renderClasses();renderChronicleCategories();renderChronicles();
  }catch(e){$("catalogStatus").textContent="Ошибка загрузки каталога: "+e.message}
@@ -1073,7 +1073,7 @@ function renderChronicles(){
 }
 function rarityLabel(r){return ({Common:"Обычная",Uncommon:"Необычная",Rare:"Редкая",Epic:"Эпическая",Legendary:"Легендарная"}[r]||r||"—")}
 function qualityLabel(q){return q!==null&&q!==undefined&&Number.isInteger(Number(q))&&Q[Number(q)]?Q[Number(q)]:"—"}
-function itemMeta(name,originalName){return (data.items||[]).find(x=>(originalName&&x.originalName===originalName)||x.name===name||x.originalName===name)||null}
+function itemMeta(name,originalName){const items=data.items||[];return (originalName&&items.find(x=>x.originalName===originalName))||items.find(x=>x.originalName===name)||items.find(x=>x.name===name)||null}
 function safeIconUrl(value){if(typeof value!=="string"||!/^\.\/assets\/icons\/[A-Za-z0-9_./-]+\.svg$/.test(value)||value.split("/").includes("..")||value.includes("\\"))return "";return value}
 function itemIcon(name,originalName){const m=itemMeta(name,originalName),iconUrl=safeIconUrl(m&&m.iconUrl);if(!m||!iconUrl)return '<span class="item-icon-frame item-rarity-none"><span class="item-icon-fallback">'+esc((name||"?").trim().slice(0,1).toUpperCase())+'</span></span>';const slug=(iconUrl.match(/([^/]+)\.svg$/)||[])[1]||"generic",custom=m.iconLicense==="Original artwork",rarity=({Common:"common",Uncommon:"uncommon",Rare:"rare",Epic:"epic",Legendary:"legendary"})[m.rarity]||"none",author=m.iconAuthor||"Источник не указан";return '<span class="item-icon-frame item-rarity-'+rarity+'" title="'+esc((m.iconLicense||"")+" · "+author)+'"><img class="item-icon '+(custom?"item-icon-custom":"item-icon-game item-icon-"+slug)+'" src="'+esc(iconUrl)+'" alt="'+esc(name)+'" loading="lazy"></span>'}
 function materialInfo(q,rarity){const a=[];if(q!==null&&q!==undefined)a.push("Уровень материала: "+qualityLabel(q));a.push("Редкость: "+(rarity?rarityLabel(rarity):"не проверена"));return a.join(" · ")}
@@ -1287,7 +1287,22 @@ function raidParts(date,zone){const p=new Intl.DateTimeFormat("en-GB",{timeZone:
 function raidZonedDate(y,m,d,hh,mm,zone){let guess=Date.UTC(y,m-1,d,hh,mm);for(let i=0;i<4;i++){const p=raidParts(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);const target=Date.UTC(y,m-1,d,hh,mm);const delta=target-represented;if(!delta)break;guess+=delta}return new Date(guess)}
 function raidDateLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
 function raidTimeLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
-function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>now)return candidate}return new Date(now.getTime()+86400000)}
+function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>=now)return candidate}return new Date(now.getTime()+86400000)}
+function raidEndAt(at,start,end,zone){
+ const p=raidParts(at,zone),[sh,sm]=start.split(":").map(Number),[eh,em]=end.split(":").map(Number);
+ const dayOffset=eh*60+em<=sh*60+sm?1:0,d=new Date(Date.UTC(p.year,p.month-1,p.day+dayOffset));
+ return raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),eh,em,zone)
+}
+function raidCurrentOrNext(e,zone,now){
+ const p=raidParts(now,zone),[h,m]=e.time.split(":").map(Number);
+ for(const offset of [0,-1]){
+  const d=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
+  const at=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),h,m,zone),end=raidEndAt(at,e.time,e.endTime,zone);
+  if(at<=now&&now<end)return {at,end,active:true};
+ }
+ const at=raidNextAt(e.time,zone,now),end=raidEndAt(at,e.time,e.endTime,zone);
+ return {at,end,active:false};
+}
 function raidDuration(ms){if(ms<=0)return"сейчас";const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+" д ":"")+(hours?hours+" ч ":"")+(mins?mins+" мин ":"")+secs+" сек"}
 function compactCountdown(ms){const sec=Math.max(0,Math.floor(ms/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":")}
 function renderHomeRaids(rows,server){
@@ -1299,11 +1314,17 @@ function renderHomeRaids(rows,server){
 function renderRaids(){
  const server=$("raidServer").value,phone=raidPhoneZone(),mode=$("raidMode").value,now=new Date();
  const events=RAID_EVENTS.flatMap(e=>[{...e,window:"Первое",time:e.start,endTime:e.end},{...e,window:"Второе",time:mode==="current"?e.secondCurrent:e.secondAnnounced,endTime:mode==="current"?e.secondEndCurrent:e.secondEndAnnounced}]);
- const rows=events.map(e=>{const at=raidNextAt(e.time,server,now),end=raidNextAt(e.endTime,server,now);return {...e,at,end,local:raidTimeLabel(at,phone),msk:raidTimeLabel(at,AAC_MSK),mskDate:raidDateLabel(at,AAC_MSK),localDate:raidDateLabel(at,phone),serverDate:raidDateLabel(at,server),count:at-now}});
- rows.sort((a,b)=>a.at-b.at);
+ const buildRow=(e,occ)=>({...e,...occ,local:raidTimeLabel(occ.at,phone),msk:raidTimeLabel(occ.at,AAC_MSK),mskDate:raidDateLabel(occ.at,AAC_MSK),localDate:raidDateLabel(occ.at,phone),serverDate:raidDateLabel(occ.at,server),count:Math.max(0,occ.at-now)});
+ const schedule=events.map(e=>buildRow(e,raidCurrentOrNext(e,server,now)));
+ const rows=events.map(e=>{const at=raidNextAt(e.time,server,now);return buildRow(e,{at,end:raidEndAt(at,e.time,e.endTime,server),active:false})}).sort((a,b)=>a.at-b.at);
  $("raidZoneInfo").textContent="Сервер: "+server+" · Телефон: "+phone+" · Сейчас у сервера: "+raidTimeLabel(now,server)+" · На телефоне: "+raidTimeLabel(now,phone);
  const next=rows[0];renderHomeRaids(rows,server);$("raidNext").innerHTML='<div class="raid-tag">СЛЕДУЮЩИЙ РЕЙД · '+esc(next.window)+'</div><h3 style="margin:5px 0">'+esc(next.name)+' — '+esc(next.mode)+'</h3><div class="raid-clock">'+next.local+' <span style="font-size:13px;font-weight:500">('+next.time+' сервер)</span></div><div>'+esc(next.localDate)+' · МСК '+esc(next.mskDate)+' '+esc(next.msk)+' · начнётся через <b>'+raidDuration(next.count)+'</b></div>';
- $("raidSchedule").innerHTML=rows.map(r=>'<article class="raid-row"><div class="raid-row-main"><b>'+esc(r.name)+'</b><span class="raid-tag">'+esc(r.mode)+' · '+esc(r.window)+'</span></div><div style="text-align:right"><div class="raid-row-time">'+r.local+' · сервер '+r.time+'</div><span class="raid-tag">МСК '+esc(r.mskDate)+' '+esc(r.msk)+'</span><span class="raid-tag">'+esc(r.localDate)+' · до '+r.endTime+'</span></div><div class="raid-row-count"><span class="raid-tag">До начала</span><strong>'+raidDuration(r.count)+'</strong></div></article>').join("");
+ const card=r=>'<article class="raid-row"><div class="raid-row-main"><b>'+esc(r.name)+'</b><span class="raid-tag">'+esc(r.mode)+'</span></div><div style="text-align:right"><div class="raid-row-time">'+r.msk+'–'+raidTimeLabel(r.end,AAC_MSK)+' МСК</div><div class="raid-tag">'+esc(r.mskDate)+'</div><div class="raid-tag">'+r.time+'–'+r.endTime+' сервер · '+esc(r.serverDate)+'</div><div class="raid-tag">Телефон: '+r.local+' · '+esc(r.localDate)+'</div></div><div class="raid-row-count"><span class="raid-tag">'+(r.active?'Окно открыто · до закрытия':'До ближайшего открытия')+'</span><strong>'+raidDuration(r.active?r.end-now:r.count)+'</strong></div></article>';
+ for(const [window,id,label] of [["Первое","raidSchedule","raidWindowFirst"],["Второе","raidScheduleSecond","raidWindowSecond"]]){
+  const group=schedule.filter(r=>r.window===window),start=group[0];
+  $(label).textContent="Начало цикла: "+start.time+" сервер · "+start.msk+" МСК. В строках — ближайшие даты каждого рейда.";
+  $(id).innerHTML=group.map(card).join("");
+ }
 
 }
 try{const savedRaidZone=localStorage.getItem("aac_raid_zone");if(savedRaidZone&&Object.hasOwn(RAID_ZONES,savedRaidZone))$("raidServer").value=savedRaidZone}catch(_){}
