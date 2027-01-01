@@ -47,6 +47,12 @@ const assert=require('node:assert/strict');
  await page.locator('#barterQuantity').fill('63');
  assert.match(await page.locator('#exchangeResult').innerText(),/Стандартный слиток/);
  assert.match(await page.locator('.barter-total').innerText(),/800/);
+ await page.locator('[data-barter-packs="7"]').click();
+ assert.equal(await page.locator('#barterQuantity').inputValue(),'63');
+ await page.locator('#barterTier').selectOption('fine');assert.equal(await page.locator('#barterQuantity').inputValue(),'21');
+ await page.locator('#barterTier').selectOption('superior');assert.equal(await page.locator('#barterQuantity').inputValue(),'7');
+ await page.locator('#barterTier').selectOption('standard');
+
  await page.locator('[data-barter-mode="want"]').click();
  await page.locator('#barterWant').selectOption('archeum');
  assert.deepEqual(await page.locator('#barterGive option').evaluateAll(options=>options.map(o=>o.value)),['lumber','ingot']);

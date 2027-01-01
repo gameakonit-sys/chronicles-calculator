@@ -35,4 +35,5 @@ assert.equal(a.tr('Бартер','en'),'Barter');
 assert.equal(a.tr('Что хочу получить','de'),'Was ich brauche');
 assert.equal(a.tr('Качественный археум','ko'),'고급 Archeum');
 assert.equal(a.tr('Торговых грузов','en'),'Trade cargoes');
+assert.equal(a.tr('Грузов в одной повозке','en'),'Cargoes in one wagon');
 console.log('PASS offline language selector, translations, persistent preference and canonical item identity');

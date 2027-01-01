@@ -34,4 +34,17 @@ node('barterGive').value='lumber';node('barterWant').value='ingot';node('barterT
 inventory.set('Standard Lumber|1',{qty:60});inventory.set('Blank Trade Certificate|null',{qty:1});
 ctx.renderExchange();assert.match(node('exchangeResult').innerHTML,/Стандартный слиток/);assert.match(node('exchangeResult').innerHTML,/Не хватает<\/span>: <b class="bad">3/);assert.match(node('exchangeResult').innerHTML,/Не хватает<\/span>: <b class="bad">6/);assert.match(node('exchangeResult').innerHTML,/800/);assert.match(node('barterSource').href,/standard-lumber-trade-goods/);
 assert.equal(inventory.get('Standard Lumber|1').qty,60);
+// Quick one-wagon buttons give exactly the selected number of packs for each quality.
+assert.equal((html.match(/data-barter-packs="[1-7]"/g)||[]).length,7);
+for(const tier of ['standard','fine','superior']){
+ for(let packs=1;packs<=7;packs++){
+  const amount=ctx.barterUnitsForPacks(tier,packs);
+  const x=calc('lumber','ingot',tier,'give',amount,7);
+  assert.equal(x.packs,packs);assert.equal(x.wagons,1);assert.equal(x.received,packs*x.unit);assert.equal(x.certificates,packs);
+ }
+}
+assert.equal(ctx.barterUnitsForPacks('standard',8),null);
+assert.equal(ctx.barterUnitsForPacks('standard',7),63);
+assert.equal(ctx.barterUnitsForPacks('fine',7),21);
+assert.equal(ctx.barterUnitsForPacks('superior',7),7);
 console.log('PASS barter: 105 quality-specific routes, reverse lookup, pack rounding, costs, transport capacity, safe stock comparison');

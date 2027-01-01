@@ -909,6 +909,9 @@ Overpower больше не требует накопленных стаков �
 Упаковка|Packing|포장|Verpackung
 Аренда повозок|Wagon rental|마차 임대|Wagenmiete
 зол.|gold|골드|Gold
+Грузов в одной повозке|Cargoes in one wagon|마차 한 대의 화물 수|Frachten in einem Wagen
+Выбери от 1 до 7 грузов — количество материалов и награда пересчитаются автоматически.|Select 1–7 cargoes; material quantity and reward update automatically.|화물 1~7개를 선택하면 재료 수량과 보상이 자동으로 계산됩니다.|Wähle 1–7 Frachten; Materialmenge und Belohnung werden automatisch berechnet.
+Максимум грузов за поездку|Maximum cargoes per trip|운행당 최대 화물 수|Maximale Frachten pro Fahrt
 `;
 const dictionaries={en:new Map(),ko:new Map(),de:new Map()};
 for(const line of rows.trim().split('\n')){const [key,en,ko,de]=line.split('|');if(key&&en&&ko&&de){dictionaries.en.set(key,en);dictionaries.ko.set(key,ko);dictionaries.de.set(key,de)}}
