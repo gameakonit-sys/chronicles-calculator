@@ -142,7 +142,7 @@ function combatDetail(p){
  if(present('physicalDefense')||present('magicDefense')||present('hp')){
   const ph=o.physicalDefense,mg=o.magicDefense,high=Math.max(Number(ph)||0,Number(mg)||0),lo=Math.min(Number(ph)||0,Number(mg)||0),both=present('physicalDefense')&&present('magicDefense')&&high>0;
   let gap=both?'Разница между защитами: '+(high-lo)+' ('+((high-lo)/high*100).toFixed(1)+'% от большей). Это не процент снижения входящего урона.':'Для оценки баланса заполни обе защиты.';
-  const side=both&&high!==lo?(ph<mg?'магической':'физической'):'';
+  const side=both&&high!==lo?(ph<mg?'физической':'магической'):'';
   add('Выживаемость',pair(['hp','defensePower','physicalDefense','magicDefense','physicalEnhancementResist','magicEnhancementResist']),gap,side?'Если чаще погибаешь от '+side+' атак, сравни броню/аксессуары с '+side+' защитой и HP. Сравни число выдерживаемых одинаковых ударов, а не только общий рейтинг.':'Проверь, от чего погибаешь: обычный удар, стихия, контроль или механика босса. Сравни HP и защиту после изменения одного предмета.');
  }
  if(present('stamina')||present('moveSpeed')||present('potionEffect'))add('Устойчивость в бою',pair(['stamina','moveSpeed','potionEffect']),p.concern==='stamina'?'Отмечена нехватка выносливости в бою.':'Запас выносливости и эффективность зелий сами по себе не доказывают, что ресурс не заканчивается.','Проверь цикл навыков и уклонений. Если ресурс исчерпывается, оцени выносливость и восстановление SP; если погибаешь при полном SP — ищи проблему в защите или механике.');
@@ -153,7 +153,7 @@ function combatDetail(p){
  const elements=['wind','fog','fire','wave','lightning','steel'],known=elements.filter(present);
  if(known.length){const max=Math.max(...known.map(k=>o[k]));const main=known.filter(k=>o[k]===max&&max>0).map(k=>observed[k][0]+': '+fmt(k));const gaps=elements.map(k=>k+'Defense').filter(k=>present(k)&&o[k]===0);add('Стихии',pair(known),main.length?'Наибольший введённый показатель: '+main.join(', ')+'. Он не обязательно совпадает со стихией навыка.': 'Введённые стихийные атаки равны нулю.',(gaps.length?'Нулевые защиты: '+gaps.map(k=>observed[k][0]).join(', ')+'. Проверяй их только при соответствующих атаках врага. ':'')+'Смотри описания навыков активного оружия и стихию опасного противника; не покупай камень лишь из-за высокого числа стихии.');}
  if(!items.length)return '';
- return '<div class="analysis-group"><h3>Разбор боевых характеристик</h3>'+items.map(x=>'<div class="notice" style="margin:8px 0"><b>'+esc(x.title)+'</b><p>'+esc(x.actual)+'</p><p>'+esc(x.meaning)+'</p><p><b>Действие:</b> '+esc(x.action)+'</p></div>').join('')+'</div>';
+ return '<div class="analysis-group"><h3>Разбор боевых характеристик</h3>'+items.map(x=>'<div class="notice" style="margin:8px 0"><b>'+esc(x.title)+'</b><p>'+esc(x.actual)+'</p><p>'+esc(x.meaning)+'</p><p><b>Действие:</b> '+esc(x.action).replace(/(Проверяй их только при соответствующих атаках врага\.) /,'$1</p><p>')+'</p></div>').join('')+'</div>';
 }
 function verifiedStoneCandidates(p,survival,lowStamina,lowDamage){
  const needs=[];
@@ -260,7 +260,7 @@ function analyze(p,b){
  ${verifiedStoneCandidates(p,survival,lowStamina,lowDamage)}
  <p class="muted">Введено боевых показателей: ${countKnown} из ${Object.keys(observed).length}. Незаданные поля не участвуют.</p>
  <p class="muted">Ориентир распределения для уровня ${p.level} — в отдельном блоке выше.</p>
- ${missing.length?'<div class="notice">'+missing.map(esc).join(' ')+'</div>':''}
+ ${missing.length?'<div class="notice">'+missing.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':''}
  <p class="muted" style="font-size:11px">Точных норм общего показателя атаки, защиты, HP и выносливости по уровню нет в проверенной базе. Анализ использует введённые данные, сравнение снимков, относительные резервы экипировки и справочную пропорцию очков; не вычисляет скрытые игровые формулы.</p>`;
 }
 function update(){const p=profile(),b=p.builds[buildKey(p)];const expected=p.budget===''?(p.level-1)*3:p.budget;

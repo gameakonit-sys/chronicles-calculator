@@ -28,7 +28,7 @@ final class Updater {
     private boolean alive(){return !destroyed&&!activity.isFinishing()&&!activity.isDestroyed();}
     private void ui(Runnable r){activity.runOnUiThread(()->{if(alive())r.run();});}
     void check(boolean manual){
-        if(BuildConfig.DEBUG){if(manual)activity.toast("Проверка обновлений доступна в подписанной сборке");return;}
+        if(BuildConfig.DEBUG){if(manual)activity.toast(activity.t("Проверка обновлений доступна в подписанной сборке","Update checks are available in the signed build","업데이트 확인은 서명된 빌드에서 가능합니다","Update-Prüfung ist in der signierten Version verfügbar"));return;}
         long now=System.currentTimeMillis();
         if(busy||(!manual&&((now>=checkedAt&&now-checkedAt<CHECK_DELAY)||(now>=attemptedAt&&now-attemptedAt<RETRY_DELAY))))return;
         busy=true;attemptedAt=now;
@@ -48,15 +48,15 @@ final class Updater {
                         || size<=0 || size>100L*1024*1024 || r.code<=0)
                     throw new SecurityException("Invalid update metadata");
                 r.page=RELEASE_ROOT+"tag/v"+r.name;
-                StringBuilder notes=new StringBuilder();JSONArray a=j.optJSONArray("changes");
+                StringBuilder notes=new StringBuilder();JSONObject localized=j.optJSONObject("changesByLanguage");JSONArray a=localized==null?null:localized.optJSONArray(activity.language());if(a==null)a=j.optJSONArray("changes");
                 if(a!=null){for(int i=0;i<Math.min(a.length(),12);i++)notes.append("• ").append(a.getString(i)).append('\n');}
                 else notes.append(j.optString("releaseNotes",""));
                 r.notes=notes.length()>4000?notes.substring(0,4000):notes.toString();
                 if(r.code>BuildConfig.VERSION_CODE)release=r;
             }
             final Release result=release;
-            ui(()->{busy=false;checkedAt=System.currentTimeMillis();if(result!=null)offer(result);else if(manual)activity.toast("Установлена актуальная версия");});
-        }catch(Exception e){ui(()->{busy=false;if(manual)activity.toast("Не удалось проверить обновления. Попробуй позже.");});}});
+            ui(()->{busy=false;checkedAt=System.currentTimeMillis();if(result!=null)offer(result);else if(manual)activity.toast(activity.t("Установлена актуальная версия","You have the latest version","최신 버전입니다","Die neueste Version ist installiert"));});
+        }catch(Exception e){ui(()->{busy=false;if(manual)activity.toast(activity.t("Не удалось проверить обновления. Попробуй позже.","Could not check for updates. Try again later.","업데이트를 확인하지 못했습니다. 나중에 다시 시도하세요.","Update-Prüfung fehlgeschlagen. Später erneut versuchen."));});}});
     }
     private String readManifest()throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(MANIFEST).openConnection();
@@ -73,16 +73,16 @@ final class Updater {
     }
     private void offer(Release r){
         if(!alive()||busy)return;busy=true;
-        String note=r.notes.isEmpty()?"Новая версия калькулятора готова.":r.notes;
-        String message=note+"\n\nСкачивание откроется на странице официального репозитория в браузере. Калькулятор не устанавливает другие приложения. Установку новой версии можно подтвердить в Android после проверки файла.";
-        new AlertDialog.Builder(activity).setTitle("Доступно обновление "+r.name)
+        String note=r.notes.isEmpty()?activity.t("Новая версия калькулятора готова.","A new version is ready.","새 버전이 준비되었습니다.","Eine neue Version ist verfügbar."):r.notes;
+        String message=note+"\n\n"+activity.t("Скачивание откроется на странице официального репозитория в браузере. Калькулятор не устанавливает другие приложения. Установку новой версии можно подтвердить в Android после проверки файла.","Download opens the official repository release page in your browser. The calculator does not install other apps. Verify the file before confirming the update in Android.","브라우저에서 공식 저장소 릴리스 페이지가 열립니다. 계산기는 다른 앱을 설치하지 않습니다. 파일을 확인한 후 Android에서 업데이트를 승인하세요.","Der Download öffnet die Release-Seite des offiziellen Repositorys im Browser. Der Rechner installiert keine anderen Apps. Datei prüfen und anschließend das Update in Android bestätigen.");
+        new AlertDialog.Builder(activity).setTitle(activity.t("Доступно обновление ","Update available ","업데이트 가능 ","Update verfügbar ")+r.name)
             .setMessage(message)
-            .setPositiveButton("Скачать",(d,w)->{
+            .setPositiveButton(activity.t("Скачать","Download","다운로드","Herunterladen"),(d,w)->{
                 busy=false;
                 try{activity.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(r.page)).addCategory(Intent.CATEGORY_BROWSABLE));}
-                catch(Exception ex){activity.toast("Не удалось открыть страницу релиза");}
+                catch(Exception ex){activity.toast(activity.t("Не удалось открыть страницу релиза","Could not open release page","릴리스 페이지를 열지 못했습니다","Release-Seite konnte nicht geöffnet werden"));}
             })
-            .setNegativeButton("Позже",(d,w)->busy=false)
+            .setNegativeButton(activity.t("Позже","Later","나중에","Später"),(d,w)->busy=false)
             .setOnCancelListener(d->busy=false).show();
     }
 }
