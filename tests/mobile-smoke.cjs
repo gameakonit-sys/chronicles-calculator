@@ -67,6 +67,7 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('#calcResult').innerText(),/Железная руда/);
  assert.equal(await page.evaluate(()=>stockEntries().get(stockIdentity({name:'Iron Ore',quality:null,unit:'шт.'})).qty),125);
  await navigate('profile');
+ assert.deepEqual((await page.locator('#profileBody > .panel > h2').allTextContents()).slice(0,6),['Мой персонаж','Общие показатели','Базовые физ. характеристики','Подробные характеристики','Распределение очков усиления','Анализ и советы']);
  const fillScope=async(scope,key,val)=>{const a=page.locator('[data-scope="'+scope+'"][data-key="'+key+'"]');await a.fill(String(val));await a.blur()};
  await page.locator('[data-scope=base][data-key=classId]').selectOption('ranger');await fillScope('base','level',37);await page.getByText('Уточнить общий бюджет очков',{exact:true}).click();await fillScope('base','budget',108);for(const [k,v] of Object.entries({strength:15,agility:102,constitution:13,intelligence:12,endurance:21,talent:35}))await fillScope('statTotals',k,v);
  await fillScope('observed','attackPower',380);await fillScope('observed','defensePower',220);await fillScope('observed','hp',500);await fillScope('observed','stamina',180);
