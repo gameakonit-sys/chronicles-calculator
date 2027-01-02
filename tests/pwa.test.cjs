@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
  const base=process.env.AAC_PWA_TEST_URL||'http://127.0.0.1:8792/chronicles-calculator/';
- const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
+ const browser=await chromium.launch({headless:true,channel:'chromium',...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
  try{
   const context=await browser.newContext({viewport:{width:1920,height:1080}});
   const page=await context.newPage(), errors=[];
