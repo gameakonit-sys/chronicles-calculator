@@ -131,27 +131,46 @@ const assert=require('node:assert/strict');
  await desktop.goto(process.env.AAC_TEST_URL||'http://127.0.0.1:8765/');
  assert.equal(await desktop.locator('#appNav').isVisible(),true);
  assert.equal(await desktop.locator('#navToggle').isVisible(),false);
- await desktop.locator('#appNav [data-tab="home"]').click();
- const wide=await desktop.locator('main').boundingBox();
- assert.ok(wide.width>1600&&wide.x>=235&&wide.x+wide.width>=1915,JSON.stringify(wide));
- const home=await desktop.locator('.home-grid > .panel').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width}}));
- assert.ok(home[0].right<home[1].x&&home[1].right>1860&&home[0].width>700&&Math.abs(home[0].y-home[1].y)<2,JSON.stringify(home));
- await desktop.screenshot({path:'/tmp/aac_home_desktop.png'});
- await desktop.locator('#appNav [data-tab="profile"]').click();
- await desktop.locator('#profileAnalysis').waitFor();
- assert.equal(await desktop.locator('[data-scope=observed][data-key=attackPower]').inputValue(),'410');
- assert.match(await desktop.locator('#profileAnalysis').innerText(),/Сила атаки: \+30/);
- const verifyColumns=async()=>{
-  const left=await desktop.locator('.profile-inputs').boundingBox(),right=await desktop.locator('.profile-insights').boundingBox();
-  assert.ok(right.x>=left.x+left.width&&Math.abs(left.y-right.y)<2&&right.width>340,JSON.stringify({left,right}));
-  assert.ok(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'desktop horizontal overflow');
-  assert.ok(await desktop.locator('#profileAllocation .stat-table').evaluate(t=>t.scrollWidth<=t.parentElement.clientWidth+2),'Russian allocation table must fit its column');
- };
- await verifyColumns();
- assert.equal(await desktop.locator('.profile-overview').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),4);
- await desktop.screenshot({path:'/tmp/aac_profile_desktop.png'});
- await desktop.setViewportSize({width:1280,height:800});await verifyColumns();
- await desktop.screenshot({path:'/tmp/aac_profile_compact_desktop.png'});
+ const nav=async tab=>{await desktop.locator('#appNav [data-tab="'+tab+'"]').click();await desktop.locator('#'+tab).waitFor({state:'visible'});await desktop.evaluate(()=>window.scrollTo(0,0));};
+ const box=sel=>desktop.locator(sel).boundingBox();
+ const noOverflow=async(label)=>assert.ok(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' horizontal overflow');
+ const sizes=[[1024,768,'compact'],[1280,800,'scaled'],[1366,768,'hd'],[1920,1080,'fhd'],[2560,1080,'uwfhd'],[2560,1440,'qhd'],[3440,1440,'uwqhd'],[3840,2160,'4k']];
+ for(const [w,h,label] of sizes){
+  await desktop.setViewportSize({width:w,height:h});
+  await nav('home');
+  const main=await box('main'),rail=await box('#appNav'),view=await box('#home');
+  assert.ok(Math.abs(main.x-rail.width)<2&&main.x+main.width>=w-8,JSON.stringify({label,main,rail}));
+  assert.ok(Math.abs((view.x-main.x)-(main.x+main.width-view.x-view.width))<3&&view.width<=2001,JSON.stringify({label,view,main}));
+  const home=await desktop.locator('.home-grid > .panel').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height}}));
+  if(w>=1120)assert.ok(home[0].right<home[1].x&&Math.abs(home[0].y-home[1].y)<2&&Math.abs(home[0].width-home[1].width)<2&&Math.abs(home[0].height-home[1].height)<2,JSON.stringify({label,home}));
+  else assert.ok(home[1].y>home[0].y&&Math.abs(home[0].x-home[1].x)<2,JSON.stringify({label,home}));
+  await noOverflow('home '+label);
+  if(['fhd','uwfhd','qhd','uwqhd','4k'].includes(label))await desktop.screenshot({path:'/tmp/aac_home_'+label+'_desktop.png'});
+  await nav('profile');
+  assert.equal(await desktop.locator('[data-scope=observed][data-key=attackPower]').inputValue(),'410');
+  assert.match(await desktop.locator('#profileAnalysis').innerText(),/Сила атаки: \+30/);
+  if(w>=1280){
+   const left=await box('.profile-inputs'),right=await box('.profile-insights');
+   assert.ok(right.x>=left.x+left.width&&Math.abs(left.y-right.y)<2&&right.width>340,JSON.stringify({label,left,right}));
+   assert.ok(await desktop.locator('#profileAllocation .stat-table').evaluate(t=>t.scrollWidth<=t.parentElement.clientWidth+2),'Russian allocation table must fit its column '+label);
+   if(w>=2800){const middle=await box('.profile-extras');assert.ok(middle.x>=left.x+left.width&&right.x>=middle.x+middle.width&&Math.abs(middle.y-left.y)<2,JSON.stringify({label,left,middle,right}));}
+   assert.equal(await desktop.locator('.profile-overview').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),w>=1600?4:2);
+  }else assert.equal(await desktop.locator('.profile-inputs').evaluate(e=>getComputedStyle(e).display),'contents');
+  await noOverflow('profile '+label);
+  if(['scaled','fhd','uwfhd','qhd','uwqhd','4k'].includes(label))await desktop.screenshot({path:'/tmp/aac_profile_'+label+'_desktop.png'});
+  // Exercise all sections at representative compact, standard and ultrawide widths.
+  if(['compact','fhd','uwqhd','4k'].includes(label)){
+   for(const tab of ['stock','calc','recipes','temper','stones','classes','raids','chronicles','trade','news','patch']){
+    await nav(tab);await noOverflow(tab+' '+label);
+    if(w>=1200&&tab==='stock'){
+     const count=await desktop.locator('#stockList').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+     assert.ok(count>=2,'stock grid '+label);
+     if(['fhd','uwqhd'].includes(label))await desktop.screenshot({path:'/tmp/aac_stock_'+label+'_desktop.png'});
+    }
+   }
+  }
+ }
+ await nav('profile');
  await desktop.setViewportSize({width:393,height:873});
  assert.equal(await desktop.locator('.profile-inputs').evaluate(e=>getComputedStyle(e).display),'contents');
  const details=await desktop.locator('#profileBody .panel > h2').allTextContents();
