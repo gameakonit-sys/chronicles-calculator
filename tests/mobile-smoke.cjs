@@ -140,7 +140,7 @@ const assert=require('node:assert/strict');
   await nav('home');
   const main=await box('main'),rail=await box('#appNav'),view=await box('#home');
   assert.ok(Math.abs(main.x-rail.width)<2&&main.x+main.width>=w-8,JSON.stringify({label,main,rail}));
-  assert.ok(Math.abs((view.x-main.x)-(main.x+main.width-view.x-view.width))<3&&view.width<=2001,JSON.stringify({label,view,main}));
+  assert.ok(Math.abs((view.x-main.x)-(main.x+main.width-view.x-view.width))<3&&view.width<=(w>=2800?2401:2001),JSON.stringify({label,view,main}));
   const home=await desktop.locator('.home-grid > .panel').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height}}));
   if(w>=1120)assert.ok(home[0].right<home[1].x&&Math.abs(home[0].y-home[1].y)<2&&Math.abs(home[0].width-home[1].width)<2&&Math.abs(home[0].height-home[1].height)<2,JSON.stringify({label,home}));
   else assert.ok(home[1].y>home[0].y&&Math.abs(home[0].x-home[1].x)<2,JSON.stringify({label,home}));
@@ -163,8 +163,10 @@ const assert=require('node:assert/strict');
    for(const tab of ['stock','calc','recipes','temper','stones','classes','raids','chronicles','trade','news','patch']){
     await nav(tab);await noOverflow(tab+' '+label);
     if(w>=1200&&tab==='stock'){
+     await desktop.locator('#stockAll').click();await desktop.waitForFunction(()=>document.querySelectorAll('#stockList .stock-row').length>=6);
      const count=await desktop.locator('#stockList').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
      assert.ok(count>=2,'stock grid '+label);
+     await noOverflow('stock populated '+label);
      if(['fhd','uwqhd'].includes(label))await desktop.screenshot({path:'/tmp/aac_stock_'+label+'_desktop.png'});
     }
    }

@@ -260,6 +260,7 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 .profile-inputs,.profile-insights,.profile-extras{display:contents}
 @media(min-width:900px){
   :root{--desktop-rail:clamp(210px,14vw,260px);--desktop-header:64px;--desktop-gutter:clamp(16px,2vw,38px);--desktop-gap:clamp(12px,1vw,22px);color-scheme:dark;scrollbar-color:#53606a #141e27;scrollbar-width:thin}
+  body{min-height:100vh;background-repeat:no-repeat;background-attachment:fixed}
   header.app-header{height:var(--desktop-header);padding:0 24px}
   .header-title{display:flex;align-items:center;gap:22px}
   .header-title .brand{font-size:23px}
@@ -312,6 +313,7 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
   #profileAnalysis,#profileAllocation{min-width:0}
   #profileAllocation .stat-table th,#profileAllocation .stat-table td{white-space:nowrap;overflow-wrap:normal;word-break:normal}
   #profileBody a{color:var(--gold2)}
+  #profileAllocation a{white-space:nowrap}
 }
 @media(min-width:1280px) and (max-width:1450px){
   #profileBody{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
@@ -323,6 +325,17 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
 }
 /* On ultrawide displays use a third useful column instead of stretching inputs to several feet. */
 @media(min-width:2800px){
+  body{font-size:clamp(16px,.53vw,19px)}
+  .app-nav .tabs button{font-size:15px}
+  #appMain h2{font-size:clamp(21px,.65vw,25px)}
+  #appMain label{font-size:13px}
+  #appMain>#home{max-width:2400px}
+  .home-grid>.panel{padding:28px}
+  .home-raid-feature{min-height:190px;padding:24px}
+  .home-meta{font-size:14px}
+  .home-raid-row strong,.home-news-row strong{font-size:17px}
+  .home-raid-row,.home-news-row{padding:18px}
+  #profileAllocation .stat-table{font-size:13px}
   #appMain>#profile{max-width:2760px}
   #profileBody{grid-template-columns:minmax(0,1.05fr) minmax(0,.72fr) minmax(0,.93fr);grid-template-areas:"inputs extras insights";grid-template-rows:auto}
 }
