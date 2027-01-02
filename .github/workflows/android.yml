@@ -78,5 +78,7 @@ jobs:
         if: always()
         with:
           name: AAC-Calculator-1.0.6-ui-review
-          path: /tmp/aac_*_mobile.png
+          path: |
+            /tmp/aac_*_mobile.png
+            /tmp/aac_*_desktop.png
           if-no-files-found: warn
