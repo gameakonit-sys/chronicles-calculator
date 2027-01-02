@@ -8,6 +8,8 @@ const assert=require('node:assert/strict');
  await page.clock.setFixedTime(new Date('2027-01-02T10:15:00Z'));
  await page.goto(process.env.AAC_TEST_URL||'http://127.0.0.1:8765/');
  const setup=page.locator('#firstRunSetup');
+ assert.equal(await page.title(),'Chronicles Companion');
+ assert.match(await setup.innerText(),/Your Adventure\. Your Advantage\./);
  assert.equal(await setup.isVisible(),true);assert.equal(await page.locator('[data-setup-lang]').count(),4);
  await page.screenshot({path:'/tmp/aac_setup_language_mobile.png'});
  // Exercise the language step without knowing Russian, and ensure the region step is translated immediately.

@@ -1,6 +1,6 @@
 {
-  "name": "ArcheAge Chronicles Calculator",
-  "short_name": "AAC Calc",
+  "name": "Chronicles Companion",
+  "short_name": "Companion",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#11161b",

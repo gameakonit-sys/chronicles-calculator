@@ -36,6 +36,10 @@ for (const match of read('web/index.html').matchAll(/<script(?:\s[^>]*)?>([\s\S]
 new vm.Script(read('web/profile.js'));
 new vm.Script(read('web/sw.js'));
 const androidManifest=read('android/app/src/main/AndroidManifest.xml');
+assert.match(androidManifest,/android:label="Chronicles Companion"/);
+assert.equal(parse('web/manifest.webmanifest').name,'Chronicles Companion');
+assert.match(read('web/index.html'),/<title>Chronicles Companion<\/title>/);
+assert.match(gradle,/applicationId 'com\.gameakonit\.aaccalculator'/);
 const updater=read('android/app/src/main/java/com/gameakonit/aaccalculator/Updater.java');
 const activity=read('android/app/src/main/java/com/gameakonit/aaccalculator/MainActivity.java');
 assert.doesNotMatch(androidManifest,/REQUEST_INSTALL_PACKAGES|FileProvider/);
