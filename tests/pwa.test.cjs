@@ -1,11 +1,12 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 (async()=>{
  const base=process.env.AAC_PWA_TEST_URL||'http://127.0.0.1:8792/chronicles-calculator/';
- const browser=await chromium.launch({headless:true,channel:'chromium',...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
+ const directory=await fs.mkdtemp(path.join(os.tmpdir(),'chronicles-pwa-'));
+ const context=await chromium.launchPersistentContext(directory,{headless:true,channel:'chromium',viewport:{width:1920,height:1080},...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}: {})});
  try{
-  const context=await browser.newContext({viewport:{width:1920,height:1080}});
-  const page=await context.newPage(), errors=[];
+  const page=context.pages()[0]||await context.newPage(), errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);
   await page.evaluate(()=>{
@@ -55,5 +56,5 @@ const assert=require('node:assert/strict');
   }
   assert.deepEqual(errors,[]);
   console.log('PASS offline reload, character persistence, stock, trade, Android update panel hidden, and FHD/QHD/ultrawide/4K');
- }finally{await browser.close()}
+ }finally{await context.close();await fs.rm(directory,{recursive:true,force:true})}
 })().catch(err=>{console.error(err);process.exit(1)});
