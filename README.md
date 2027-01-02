@@ -1,6 +1,10 @@
-# ArcheAge Chronicles Calculator — восстановление 1.0.4 (черновик)
+# Chronicles Companion — предварительная версия 1.0.6
 
-Неофициальный русскоязычный фанатский калькулятор. Не связан с XLGAMES. Игровые названия применены для справочной совместимости; не включает официальные игровые иллюстрации и записи музыки.
+*Your Adventure. Your Advantage.*
+
+Ранее — ArcheAge Chronicles Calculator. Версия 1.0.6 готовится в отдельной ветке; действующий релиз и манифест обновлений остаются на 1.0.4 до проверки подписанной сборки. Идентификатор приложения, ключи локальных данных и формат имени APK не меняются. Тестовая 1.0.5 устанавливалась владельцем на смартфон; 1.0.6 исправляет порядок ввода характеристик и перекрытие меню системной строкой Android.
+
+Неофициальный фанатский помощник для игроков ArcheAge Chronicles. Не связан с XLGAMES. Игровые названия применены для справочной совместимости; не включает официальные игровые иллюстрации и записи музыки.
 
 ## Состояние
 
@@ -17,20 +21,20 @@
 
 Для безопасной публикации владелец подписывает неподписанный APK **локально**. GitHub Actions не получает ключ или пароль. Потребуются Python 3, Java и Android SDK Build Tools 35.0.0 (apksigner, aapt, zipalign).
 
-1. Скачайте из Actions артефакт `AAC-Calculator-1.0.4-release-unsigned` и распакуйте ZIP.
+1. Скачайте из Actions артефакт `AAC-Calculator-1.0.6-release-unsigned` именно из успешной сборки текущего коммита ветки `v1.0.5-mobile-stock-profile` и распакуйте ZIP.
 2. Укажите файл оригинального ключа на своём ПК и папку Build Tools. Выполните в PowerShell из корня проекта (пути в примере замените на свои):
 
 ```powershell
-python scripts/sign_release.py --apk "C:\AAC\app-release-unsigned.apk" --keystore "C:\Private\original-key.jks" --build-tools "$env:LOCALAPPDATA\Android\Sdk\build-tools\35.0.0" --version-code 1000004 --version-name 1.0.4 --output "C:\AAC\AAC-Calculator-v1.0.4.apk"
+python scripts/sign_release.py --apk "C:\AAC\app-release-unsigned.apk" --keystore "C:\Private\original-key.jks" --build-tools "$env:LOCALAPPDATA\Android\Sdk\build-tools\35.0.0" --version-code 1000006 --version-name 1.0.6 --output "C:\AAC\AAC-Calculator-v1.0.6.apk"
 ```
 
 Если ключ содержит несколько записей, укажите дополнительный параметр `--alias`. Пароли вводятся только в локальный запрос apksigner, не в команду. Скрипт проверяет точный пакет, версии и отпечаток оригинального сертификата, не перезаписывает существующий файл результата и не отправляет данные в сеть.
 
-3. Проверьте обновление поверх APK 1.0.2 на устройстве с сохранённой резервной копией. При предупреждении Google Play Protect не обходите защиту: остановите установку, проверьте причину и при необходимости подайте апелляцию. Затем опубликуйте подписанный APK в GitHub Releases. Проверьте, что точный URL файла можно скачать.
+3. Проверьте обновление поверх APK 1.0.4 или тестового APK 1.0.5 на устройстве с сохранённой резервной копией. При предупреждении Google Play Protect не обходите защиту: остановите установку, проверьте причину и при необходимости подайте апелляцию. Затем опубликуйте подписанный APK в GitHub Releases. Проверьте, что точный URL файла можно скачать.
 4. Создайте новый манифест локально через `scripts/prepare_update.py`:
 
 ```powershell
-python scripts/prepare_update.py "C:\AAC\AAC-Calculator-v1.0.4.apk" --url "https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v1.0.4/AAC-Calculator-v1.0.4.apk" --build-tools "$env:LOCALAPPDATA\Android\Sdk\build-tools\35.0.0" --version-code 1000004 --version-name 1.0.4 --change "Раздел Мой персонаж" --change "Проверка обновлений приложения" --output update.next.json
+python scripts/prepare_update.py "C:\AAC\AAC-Calculator-v1.0.6.apk" --url "https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v1.0.6/AAC-Calculator-v1.0.6.apk" --build-tools "$env:LOCALAPPDATA\Android\Sdk\build-tools\35.0.0" --version-code 1000006 --version-name 1.0.6 --change "Раздел Мой персонаж" --change "Проверка обновлений приложения" --output update.next.json
 ```
 
 URL — пример; он должен точно совпадать с опубликованным релизом и именем файла. Проверьте манифест и замените `update.json` в репозитории только после успешных тестов. При отсутствии оригинального ключа сначала экспортируйте данные и согласуйте одноразовый переход на новый ключ; не удаляйте старый APK до проверки резервной копии и новой сборки.

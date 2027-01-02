@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "language": "ru",
   "status": "expanded_after_2026_12_17_patch",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2027-01-01",
   "notes": [
     "Визуальная шкала ArcheAge Chronicles для распознавания по фону ячейки: серый — обычный; зелёный — стандартный для материалов / необычный для предметов; синий — качественный / редкий; фиолетовый — превосходный / эпический; золотой — легендарный. Материальное качество (quality) и редкость предмета (rarity) остаются разными полями. Настоящие игровые иконки ещё предстоит собрать по скриншотам; текущие iconUrl не являются игровыми эталонами.",
     "Русские названия — предварительные рабочие переводы, не подтверждённая официальная локализация.",
@@ -58,7 +58,8 @@
     "18.12.2026: добавлена отдельная база socket-stones.json: 47 Lunastones и все 15 Lunagems. У 27 камней связи verified, у 20 — pending_crosscheck; полный внешний список RaidDex содержит 183 Lunastones, поэтому локальный справочник пока частичный.",
     "18.12.2026: для Lunagem отделена совместимость по форме (circular/square/triangular) от типа Lunastone-сокета (Weapon/Armor/Accessory). Нельзя фильтровать Lunagem по категории экипировки.",
     "18.12.2026: связи встроенных камней нормализованы через initialLunastone у предмета и preSocketedIn у камня. Это две стороны одной связи, не два источника характеристик; при расчёте эффект добавляется один раз.",
-    "18.12.2026: исправлена проверка оружия Каршида: рабочий набор — Wrathful Tyrant's Horn, Claw, Fang, Scale. Удалены ошибочные записи Tail, Wing, Roar, Breath и соответствующие рецепты/камни, не подтверждаемые актуальными карточками."
+    "18.12.2026: исправлена проверка оружия Каршида: рабочий набор — Wrathful Tyrant's Horn, Claw, Fang, Scale. Удалены ошибочные записи Tail, Wing, Roar, Breath и соответствующие рецепты/камни, не подтверждаемые актуальными карточками.",
+    "01.01.2027: сверены 233 различимых пары название/редкость материалов ремесла и 17 материалов усиления. Одинаковые название/редкость без gameId не разделены. Новые названия на русском — рабочие переводы; места добычи не выдуманы."
   ],
   "sources": [
     {
@@ -156,6 +157,12 @@
       "url": "https://raiddex.com/en/archeage-chronicles/patch-changes",
       "checked": "2026-12-18",
       "note": "Новые веса археума и экипировки Каршида."
+    },
+    {
+      "name": "RaidDex — материалы ремесла и усиления",
+      "url": "https://raiddex.com/en/archeage-chronicles/items/category/crafting-material",
+      "checked": "2027-01-01",
+      "note": "Сверка названий и редкости; отдельный раздел reinforcement-material. Данные получения требуют отдельной проверки."
     }
   ],
   "items": [
@@ -169,10 +176,16 @@
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Iron Ore"
+      }
     },
     {
       "originalName": "Standard Ingot",
@@ -184,10 +197,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Ingot"
+      }
     },
     {
       "originalName": "Fine Ingot",
@@ -199,10 +218,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Ingot"
+      }
     },
     {
       "originalName": "Superior Ingot",
@@ -214,10 +239,16 @@
       "quality": 3,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Ingot"
+      }
     },
     {
       "originalName": "Marble",
@@ -228,12 +259,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Marble"
+      }
     },
     {
       "originalName": "Standard Stone",
@@ -245,10 +281,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Stone"
+      }
     },
     {
       "originalName": "Fine Stone",
@@ -260,10 +302,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Stone"
+      }
     },
     {
       "originalName": "Superior Stone",
@@ -274,12 +322,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": 3,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Epic",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Stone"
+      }
     },
     {
       "originalName": "Archeum Shard",
@@ -291,10 +344,16 @@
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Archeum Shard"
+      }
     },
     {
       "originalName": "Standard Archeum",
@@ -306,11 +365,17 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
       "iconSource": "https://game-icons.net",
-      "weight": 0.05
+      "weight": 0.05,
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Archeum"
+      }
     },
     {
       "originalName": "Fine Archeum",
@@ -322,11 +387,17 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
       "iconSource": "https://game-icons.net",
-      "weight": 0.04
+      "weight": 0.04,
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Archeum"
+      }
     },
     {
       "originalName": "Superior Archeum",
@@ -338,11 +409,17 @@
       "quality": 3,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
       "iconSource": "https://game-icons.net",
-      "weight": 0.02
+      "weight": 0.02,
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Archeum"
+      }
     },
     {
       "originalName": "Bone Chip (Common)",
@@ -354,10 +431,16 @@
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Bone Chip"
+      }
     },
     {
       "originalName": "Standard Bonecraft",
@@ -369,10 +452,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Bonecraft"
+      }
     },
     {
       "originalName": "Fine Bonecraft",
@@ -384,10 +473,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Bonecraft"
+      }
     },
     {
       "originalName": "Superior Bonecraft",
@@ -397,11 +492,18 @@
       "iconUrl": "./assets/icons/game-icons/claw.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": 3,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Epic",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Bonecraft"
+      }
     },
     {
       "originalName": "Wild Petal",
@@ -412,13 +514,18 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
       "iconSource": "https://game-icons.net",
-      "source": "RaidDex gathering / patch notes 17.12.2026: базовый сбор Wildflowers увеличен до 4–6 Wild Petals."
+      "source": "RaidDex gathering / patch notes 17.12.2026: базовый сбор Wildflowers увеличен до 4–6 Wild Petals.",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wild Petal"
+      }
     },
     {
       "originalName": "Standard Additive",
@@ -430,10 +537,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Additive"
+      }
     },
     {
       "originalName": "Fine Additive",
@@ -445,10 +558,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Additive"
+      }
     },
     {
       "originalName": "Superior Additive",
@@ -460,10 +579,16 @@
       "quality": 3,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Additive"
+      }
     },
     {
       "originalName": "Log",
@@ -474,12 +599,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Log"
+      }
     },
     {
       "originalName": "Standard Lumber",
@@ -491,10 +621,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Lumber"
+      }
     },
     {
       "originalName": "Fine Lumber",
@@ -506,10 +642,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Lumber"
+      }
     },
     {
       "originalName": "Superior Lumber",
@@ -521,10 +663,16 @@
       "quality": 3,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Lumber"
+      }
     },
     {
       "originalName": "Raw Pelt",
@@ -535,12 +683,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Raw Pelt"
+      }
     },
     {
       "originalName": "Standard Leather",
@@ -552,10 +705,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Leather"
+      }
     },
     {
       "originalName": "Fine Leather",
@@ -567,10 +726,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Leather"
+      }
     },
     {
       "originalName": "Superior Leather",
@@ -581,12 +746,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": 3,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Epic",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Leather"
+      }
     },
     {
       "originalName": "Wild Fiber",
@@ -597,12 +767,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wild Fiber"
+      }
     },
     {
       "originalName": "Standard Textile",
@@ -614,10 +789,16 @@
       "quality": 1,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Standard Textile"
+      }
     },
     {
       "originalName": "Fine Textile",
@@ -629,10 +810,16 @@
       "quality": 2,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Textile"
+      }
     },
     {
       "originalName": "Superior Textile",
@@ -643,12 +830,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": 3,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Epic",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Superior Textile"
+      }
     },
     {
       "originalName": "Wolf Molar",
@@ -660,10 +852,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wolf Molar"
+      }
     },
     {
       "originalName": "Crystalline Ore",
@@ -675,10 +873,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crystalline Ore"
+      }
     },
     {
       "originalName": "Turtle Shell Fragment",
@@ -689,12 +893,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
-      "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "rarityStatus": "Сверено по категории",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Turtle Shell Fragment"
+      }
     },
     {
       "originalName": "Star Fragment",
@@ -706,10 +915,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Star Fragment"
+      }
     },
     {
       "originalName": "Bear Gallbladder",
@@ -721,25 +936,37 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Bear Gallbladder"
+      }
     },
     {
       "originalName": "Evening Dewdrop",
       "name": "Вечерняя капля росы",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Evening Dewdrop"
+      }
     },
     {
       "originalName": "Buffalo Horn",
@@ -751,10 +978,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Buffalo Horn"
+      }
     },
     {
       "originalName": "Blushpetal Branch",
@@ -766,10 +999,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Blushpetal Branch"
+      }
     },
     {
       "originalName": "Crocodile Hide",
@@ -781,10 +1020,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crocodile Hide"
+      }
     },
     {
       "originalName": "Mountain Goat Wool",
@@ -795,238 +1040,332 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mountain Goat Wool"
+      }
     },
     {
       "originalName": "Corrupted Heart",
       "name": "Осквернённое сердце",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Corrupted Heart"
+      }
     },
     {
       "originalName": "Fox Battalion Mark",
       "name": "Знак батальона лисы",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fox Battalion Mark"
+      }
     },
     {
       "originalName": "Void Heart",
       "name": "Сердце пустоты",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Void Heart"
+      }
     },
     {
       "originalName": "Old Gladiator's Legacy",
       "name": "Наследие старого гладиатора",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Old Gladiator's Legacy"
+      }
     },
     {
       "originalName": "Shattered Blade",
       "name": "Осколок клинка",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/sword.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Shattered Blade"
+      }
     },
     {
       "originalName": "Pirate Compass",
       "name": "Пиратский компас",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Pirate Compass"
+      }
     },
     {
       "originalName": "Constellation Horn",
       "name": "Рог созвездия",
-      "category": "Прочее",
+      "category": "Ресурсы животных и боссов",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/claw.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Constellation Horn"
+      }
     },
     {
       "originalName": "Lingering Soul Fragment",
       "name": "Остаток фрагмента души",
-      "category": "Прочее",
+      "category": "Ткани",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/gem.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Lingering Soul Fragment"
+      }
     },
     {
       "originalName": "Rag Scrap",
       "name": "Лоскут ткани",
-      "category": "Прочее",
+      "category": "Ткани",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Common",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Rag Scrap"
+      }
     },
     {
       "originalName": "Ancient Soldier's Keepsake",
       "name": "Памятная вещь древнего солдата",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Ancient Soldier's Keepsake"
+      }
     },
     {
       "originalName": "Cultist Ritual Mask",
       "name": "Ритуальная маска культиста",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Cultist Ritual Mask"
+      }
     },
     {
       "originalName": "Tainted Flesh",
       "name": "Осквернённая плоть",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Tainted Flesh"
+      }
     },
     {
       "originalName": "Leopard Battalion Mark",
       "name": "Знак батальона леопарда",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Leopard Battalion Mark"
+      }
     },
     {
       "originalName": "Immortal Heart",
       "name": "Бессмертное сердце",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Legendary",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Immortal Heart"
+      }
     },
     {
       "originalName": "Prismatic Ore",
       "name": "Призматическая руда",
-      "category": "Прочее",
+      "category": "Металлы и руды",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/ore.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Legendary",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Prismatic Ore"
+      }
     },
     {
       "originalName": "Karshid's Horn",
@@ -1037,11 +1376,17 @@
       "imageStatus": "оригинальная иллюстрация",
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "quality": null,
       "iconAuthor": "Оригинальная иллюстрация проекта",
       "iconLicense": "Original artwork",
-      "iconSource": "создано специально для калькулятора"
+      "iconSource": "создано специально для калькулятора",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Karshid's Horn"
+      }
     },
     {
       "originalName": "Karshid's Claws",
@@ -1052,12 +1397,18 @@
       "imageStatus": "оригинальная иллюстрация",
       "rarity": "Legendary",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "quality": null,
       "gameQuality": 5,
       "iconAuthor": "Оригинальная иллюстрация проекта",
       "iconLicense": "Original artwork",
-      "iconSource": "создано специально для калькулятора"
+      "iconSource": "создано специально для калькулятора",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Karshid's Claws"
+      }
     },
     {
       "originalName": "Karshid's Fang",
@@ -1068,12 +1419,18 @@
       "imageStatus": "оригинальная иллюстрация",
       "rarity": "Legendary",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "quality": null,
       "gameQuality": 5,
       "iconAuthor": "Оригинальная иллюстрация проекта",
       "iconLicense": "Original artwork",
-      "iconSource": "создано специально для калькулятора"
+      "iconSource": "создано специально для калькулятора",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Karshid's Fang"
+      }
     },
     {
       "originalName": "Karshid's Scale",
@@ -1084,11 +1441,17 @@
       "imageStatus": "оригинальная иллюстрация",
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "quality": null,
       "iconAuthor": "Оригинальная иллюстрация проекта",
       "iconLicense": "Original artwork",
-      "iconSource": "создано специально для калькулятора"
+      "iconSource": "создано специально для калькулятора",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Karshid's Scale"
+      }
     },
     {
       "originalName": "Undying Flame",
@@ -1099,12 +1462,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Undying Flame"
+      }
     },
     {
       "originalName": "Crackling War Club",
@@ -1116,10 +1484,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crackling War Club"
+      }
     },
     {
       "originalName": "Shattered Armor Plate",
@@ -1131,10 +1505,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Shattered Armor Plate"
+      }
     },
     {
       "originalName": "Frostbound Serpent Scale",
@@ -1146,10 +1526,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Frostbound Serpent Scale"
+      }
     },
     {
       "originalName": "Wind Blade Claws",
@@ -1160,12 +1546,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wind Blade Claws"
+      }
     },
     {
       "originalName": "Levitation Stone",
@@ -1176,12 +1567,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Levitation Stone"
+      }
     },
     {
       "originalName": "Bluesalt Rucksack",
@@ -1253,10 +1649,16 @@
       "quality": null,
       "rarity": "Uncommon",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Gnoll Fur"
+      }
     },
     {
       "originalName": "Orc Fang",
@@ -1267,12 +1669,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
-      "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "rarityStatus": "Сверено по категории",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Orc Fang"
+      }
     },
     {
       "originalName": "Wavewyrm Flame Necklace",
@@ -2160,10 +2567,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Howling Sandstorm"
+      }
     },
     {
       "originalName": "Goldroot Branch",
@@ -2175,25 +2588,37 @@
       "quality": null,
       "rarity": "Legendary",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Goldroot Branch"
+      }
     },
     {
       "originalName": "Vanguard Armor",
       "name": "Доспех авангарда",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Vanguard Armor"
+      }
     },
     {
       "originalName": "Brutal Nightmare",
@@ -2205,10 +2630,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Brutal Nightmare"
+      }
     },
     {
       "originalName": "Gardenbloom (Legendary)",
@@ -2219,12 +2650,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Legendary",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gardenbloom"
+      }
     },
     {
       "originalName": "Centurion's Axe",
@@ -2874,19 +3310,25 @@
     },
     {
       "originalName": "Mysterious Lunar Dust",
-      "name": "Mysterious Lunar Dust",
-      "category": "Прочее",
+      "name": "Таинственная лунная пыль",
+      "category": "Камни и кристаллы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mysterious Lunar Dust"
+      }
     },
     {
       "originalName": "Lifeflow Potion",
@@ -2904,19 +3346,25 @@
     },
     {
       "originalName": "Roseberry (Common)",
-      "name": "Roseberry (Common)",
-      "category": "Прочее",
+      "name": "Розовая ягода",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Roseberry"
+      }
     },
     {
       "originalName": "Vigorflow Potion",
@@ -2935,18 +3383,23 @@
     {
       "originalName": "Sea Mushroom",
       "name": "Sea Mushroom",
-      "category": "Прочее",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Sea Mushroom"
+      }
     },
     {
       "originalName": "Reinforced Fire Orb",
@@ -3160,19 +3613,25 @@
     },
     {
       "originalName": "Mysterious Lunar Fragment",
-      "name": "Mysterious Lunar Fragment",
-      "category": "Прочее",
+      "name": "Таинственный лунный фрагмент",
+      "category": "Камни и кристаллы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mysterious Lunar Fragment"
+      }
     },
     {
       "originalName": "Moonshadow Weapon Lunastone",
@@ -3204,17 +3663,25 @@
     },
     {
       "originalName": "Raw Meat (Common)",
-      "name": "Raw Meat (Common)",
+      "name": "Сырое мясо",
       "category": "Расходники",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/potion.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarity": "Common",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Raw Meat"
+      }
     },
     {
       "originalName": "Stinky Meat Spice",
@@ -3240,10 +3707,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Aged Meat"
+      }
     },
     {
       "originalName": "Trimmed Meat",
@@ -3254,12 +3727,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Trimmed Meat"
+      }
     },
     {
       "originalName": "Golden Pickled Vegetables",
@@ -3269,56 +3747,83 @@
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Golden Pickled Vegetables"
+      }
     },
     {
       "originalName": "Pumpkin",
-      "name": "Pumpkin",
-      "category": "Прочее",
+      "name": "Тыква",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarity": "Common",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Pumpkin"
+      }
     },
     {
       "originalName": "Cabbage",
       "name": "Cabbage",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Cabbage"
+      }
     },
     {
       "originalName": "Carrot (Uncommon)",
-      "name": "Carrot (Uncommon)",
-      "category": "Прочее",
+      "name": "Морковь",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Carrot"
+      }
     },
     {
       "originalName": "Grain Liquor",
@@ -3328,26 +3833,39 @@
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Grain Liquor"
+      }
     },
     {
       "originalName": "Corn",
       "name": "Corn",
-      "category": "Прочее",
+      "category": "Материалы",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Corn"
+      }
     },
     {
       "originalName": "Barley",
@@ -3359,24 +3877,38 @@
       "quality": null,
       "rarity": "Common",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Barley"
+      }
     },
     {
       "originalName": "Wheat (Uncommon)",
-      "name": "Wheat (Uncommon)",
-      "category": "Прочее",
+      "name": "Пшеница (необычная)",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wheat"
+      }
     },
     {
       "originalName": "Michelan's Seasoning Essence",
@@ -3386,57 +3918,84 @@
       "iconUrl": "./assets/icons/game-icons/potion.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Epic",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Michelan's Seasoning Essence"
+      }
     },
     {
       "originalName": "Crab (Common)",
-      "name": "Crab (Common)",
-      "category": "Прочее",
+      "name": "Краб (обычная)",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crab"
+      }
     },
     {
       "originalName": "Clam (Common)",
-      "name": "Clam (Common)",
-      "category": "Прочее",
+      "name": "Моллюск (обычная)",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Clam"
+      }
     },
     {
       "originalName": "Watermelon",
-      "name": "Watermelon",
-      "category": "Прочее",
+      "name": "Арбуз",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Watermelon"
+      }
     },
     {
       "originalName": "Rainbow Fruit Jam",
@@ -3446,27 +4005,39 @@
       "iconUrl": "./assets/icons/game-icons/bow.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Rainbow Fruit Jam"
+      }
     },
     {
       "originalName": "Melon",
       "name": "Melon",
-      "category": "Прочее",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/scroll.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Melon"
+      }
     },
     {
       "originalName": "Refined Barley",
@@ -3476,11 +4047,18 @@
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Refined Barley"
+      }
     },
     {
       "originalName": "Rough Meat",
@@ -3491,12 +4069,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Uncommon",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Rough Meat"
+      }
     },
     {
       "originalName": "Starch",
@@ -3506,41 +4089,61 @@
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Uncommon",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Starch"
+      }
     },
     {
       "originalName": "Sweet Potato",
       "name": "Sweet Potato",
-      "category": "Прочее",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Common",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Sweet Potato"
+      }
     },
     {
       "originalName": "Potato",
-      "name": "Potato",
-      "category": "Прочее",
+      "name": "Картофель",
+      "category": "Еда",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/herbs.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarity": "Common",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Potato"
+      }
     },
     {
       "originalName": "Bestower of Grace",
@@ -3559,7 +4162,7 @@
     },
     {
       "originalName": "Foundations of Elven Meditation",
-      "name": "Foundations of Elven Meditation",
+      "name": "Основы эльфийской медитации",
       "category": "Ресурсы животных и боссов",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/claw.svg",
@@ -3567,10 +4170,17 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Foundations of Elven Meditation"
+      }
     },
     {
       "originalName": "Bloodfed Beast",
@@ -3617,7 +4227,7 @@
     },
     {
       "originalName": "Gyldenlord's Curse",
-      "name": "Gyldenlord's Curse",
+      "name": "Проклятие Золотого лорда",
       "category": "Ресурсы животных и боссов",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/claw.svg",
@@ -3625,10 +4235,17 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gyldenlord's Curse"
+      }
     },
     {
       "originalName": "Gyldenlord's Cleaver",
@@ -3688,7 +4305,7 @@
     },
     {
       "originalName": "Shatigon's Hammer",
-      "name": "Shatigon's Hammer",
+      "name": "Молот Шатигона",
       "category": "Ресурсы животных и боссов",
       "gameId": null,
       "iconUrl": "./assets/icons/game-icons/hammer.svg",
@@ -3696,10 +4313,17 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Shatigon's Hammer"
+      }
     },
     {
       "originalName": "Nemi Conqueror",
@@ -3753,10 +4377,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Caro Asercion",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dark Sorcery Catalyst"
+      }
     },
     {
       "originalName": "Rampaging Bloodthirster",
@@ -4005,12 +4635,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Epic",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Thunderstruck Shell"
+      }
     },
     {
       "originalName": "[Blueprint] Medium Romanesque House (1F)",
@@ -4076,11 +4711,18 @@
       "iconUrl": "./assets/icons/game-icons/crystal.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "White Marble"
+      }
     },
     {
       "originalName": "[Blueprint] Gothic Annex B",
@@ -4175,12 +4817,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Tough Wild Fiber"
+      }
     },
     {
       "originalName": "[Blueprint] Kitchen",
@@ -4206,10 +4853,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Delapouite",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fragrant Wild Petal"
+      }
     },
     {
       "originalName": "[Blueprint] Refinery",
@@ -4234,12 +4887,17 @@
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
       "rarityVerified": true,
-      "rarityStatus": "ожидает сверки",
+      "rarityStatus": "Сверено по категории",
       "rarity": "Rare",
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages/category results checked 16.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Magic Archeum Shard"
+      }
     },
     {
       "originalName": "[Blueprint] Smelting Furnace",
@@ -4265,10 +4923,16 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex ArcheAge Chronicles item database, current item pages and crafting-material category (checked 16.12.2026)",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Faithtoken",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "High-Quality Iron Ore"
+      }
     },
     {
       "originalName": "[Blueprint] Spagyric Table",
@@ -4292,11 +4956,18 @@
       "iconUrl": "./assets/icons/game-icons/wood.svg",
       "imageStatus": "лицензированная иллюстрация",
       "quality": null,
-      "rarityVerified": false,
-      "rarityStatus": "ожидает сверки",
+      "rarityVerified": true,
+      "rarityStatus": "Сверено по категории",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarity": "Rare",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Hardened Logs"
+      }
     },
     {
       "originalName": "Small Gothic House (1F)",
@@ -4563,10 +5234,16 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "AAC Tools/RaidDex recipe and item records checked 17.12.2026",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "iconAuthor": "Lorc",
       "iconLicense": "CC BY 3.0",
-      "iconSource": "https://game-icons.net"
+      "iconSource": "https://game-icons.net",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Arcane Sealed Chest"
+      }
     },
     {
       "originalName": "Black Hat Snowman Doll",
@@ -4726,9 +5403,15 @@
       "quality": null,
       "rarity": "Epic",
       "rarityVerified": true,
-      "raritySource": "RaidDex / Beskor item 70408005; добывается с существ, заряженных красной молнией, у деревьев, поражённых молнией.",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "source": "RaidDex / Beskor item 70408005; добывается с существ, заряженных красной молнией, у деревьев, поражённых молнией.",
-      "description": "Эпическая шкура с существ, заряженных красной молнией; монстры появляются рядом с деревьями, поражёнными молнией."
+      "description": "Эпическая шкура с существ, заряженных красной молнией; монстры появляются рядом с деревьями, поражёнными молнией.",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Red Lightning-Infused Hide"
+      }
     },
     {
       "originalName": "Thunderstruck Branch",
@@ -4738,9 +5421,15 @@
       "quality": null,
       "rarity": "Rare",
       "rarityVerified": true,
-      "raritySource": "RaidDex / Beskor item 70307002; добывается с деревьев, поражённых молнией. Не путать с отдельным обычным предметом Thunderstruck Branch из категории Other.",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
       "source": "RaidDex / Beskor item 70307002; добывается с деревьев, поражённых молнией. Не путать с отдельным обычным предметом Thunderstruck Branch из категории Other.",
-      "description": "Редкая ветвь с дерева, поражённого молнией. Событие проходит на конфликтных каналах с 22:00 до 24:00 по времени сервера."
+      "description": "Редкая ветвь с дерева, поражённого молнией. Событие проходит на конфликтных каналах с 22:00 до 24:00 по времени сервера.",
+      "rarityStatus": "Сверено по категории",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Thunderstruck Branch"
+      }
     },
     {
       "originalName": "Snowball",
@@ -5105,7 +5794,14 @@
       "quality": null,
       "rarity": "Legendary",
       "rarityVerified": true,
-      "source": "Материал заточки 5-го уровня; цена 192 Hersander Tokens; добавлен в обновлении 10.12.2026."
+      "source": "Материал заточки 5-го уровня; цена 192 Hersander Tokens; добавлен в обновлении 10.12.2026.",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Dazzling Weapon Tempering Stone"
+      }
     },
     {
       "originalName": "Dazzling Armor Tempering Stone",
@@ -5114,7 +5810,14 @@
       "quality": null,
       "rarity": "Legendary",
       "rarityVerified": true,
-      "source": "Материал заточки 5-го уровня; цена 96 Hersander Tokens; добавлен в обновлении 10.12.2026."
+      "source": "Материал заточки 5-го уровня; цена 96 Hersander Tokens; добавлен в обновлении 10.12.2026.",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Dazzling Armor Tempering Stone"
+      }
     },
     {
       "originalName": "Thunderstruck Branch (Hersander's Tower)",
@@ -5642,6 +6345,2418 @@
       "source": "https://raiddex.com/en/archeage-chronicles/items/worshiper-shoes",
       "description": "Минимальная запись для отображения подтверждённой связи с встроенным лунным камнем. Остальные характеристики пока не заполнены.",
       "socketCapacity": 2
+    },
+    {
+      "originalName": "Anima Vessel",
+      "name": "Сосуд анимы",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Anima Vessel"
+      }
+    },
+    {
+      "originalName": "Arcane Catalyst",
+      "name": "Тайный катализатор",
+      "category": "Добавки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Arcane Catalyst"
+      }
+    },
+    {
+      "originalName": "Aurora Ore Shard",
+      "name": "Осколок руды авроры",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Aurora Ore Shard"
+      }
+    },
+    {
+      "originalName": "Baek Ah's Firwood Pencil",
+      "name": "Еловый карандаш Бэк А",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Baek Ah's Firwood Pencil"
+      }
+    },
+    {
+      "originalName": "Barbeque Tool Set",
+      "name": "Набор для гриля",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Barbeque Tool Set"
+      }
+    },
+    {
+      "originalName": "Basket Collection",
+      "name": "Набор корзин",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Basket Collection"
+      }
+    },
+    {
+      "originalName": "Beef",
+      "name": "Говядина",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Beef"
+      }
+    },
+    {
+      "originalName": "Berry",
+      "name": "Ягода",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Berry"
+      }
+    },
+    {
+      "originalName": "Berry Extract",
+      "name": "Ягодный экстракт",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Berry Extract"
+      }
+    },
+    {
+      "originalName": "Black Iron Shard",
+      "name": "Осколок чёрного железа",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Black Iron Shard"
+      }
+    },
+    {
+      "originalName": "Blank Trade Certificate",
+      "name": "Чистый торговый сертификат",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Blank Trade Certificate"
+      }
+    },
+    {
+      "originalName": "Blue Flower Fruit",
+      "name": "Плод синего цветка",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Blue Flower Fruit"
+      }
+    },
+    {
+      "originalName": "Blunt Bone Club",
+      "name": "Тупая костяная дубина",
+      "category": "Костные материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Blunt Bone Club"
+      }
+    },
+    {
+      "originalName": "Bookworm's Bundle",
+      "name": "Набор книголюба",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Bookworm's Bundle"
+      }
+    },
+    {
+      "originalName": "Butter",
+      "name": "Сливочное масло",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Butter"
+      }
+    },
+    {
+      "originalName": "Calm of Nemi",
+      "name": "Покой Неми",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Calm of Nemi"
+      }
+    },
+    {
+      "originalName": "Cheese",
+      "name": "Сыр",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Cheese"
+      }
+    },
+    {
+      "originalName": "Clam (Uncommon)",
+      "name": "Моллюск (необычная)",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Clam"
+      }
+    },
+    {
+      "originalName": "Cookie",
+      "name": "Печенье",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Cookie"
+      }
+    },
+    {
+      "originalName": "Crab (Uncommon)",
+      "name": "Краб (необычная)",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crab"
+      }
+    },
+    {
+      "originalName": "Crude Archeum Crystal",
+      "name": "Грубый кристалл археума",
+      "category": "Археум",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Archeum Crystal"
+      }
+    },
+    {
+      "originalName": "Crude Cloth",
+      "name": "Грубая ткань",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Cloth"
+      }
+    },
+    {
+      "originalName": "Crude Lumber",
+      "name": "Грубые пиломатериалы",
+      "category": "Древесина",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Lumber"
+      }
+    },
+    {
+      "originalName": "Crude Lunarite",
+      "name": "Грубый лунарит",
+      "category": "Камни и кристаллы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Lunarite"
+      }
+    },
+    {
+      "originalName": "Crude Metal Ingot",
+      "name": "Грубый металлический слиток",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Metal Ingot"
+      }
+    },
+    {
+      "originalName": "Crude Pelt",
+      "name": "Грубая шкура",
+      "category": "Кожа",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Pelt"
+      }
+    },
+    {
+      "originalName": "Curtain Collection",
+      "name": "Набор штор",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Curtain Collection"
+      }
+    },
+    {
+      "originalName": "Damaged Relic",
+      "name": "Повреждённая реликвия",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Damaged Relic"
+      }
+    },
+    {
+      "originalName": "Delphinad Relic Fragment #1",
+      "name": "Фрагмент реликвии Дельфинада №1",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Delphinad Relic Fragment #1"
+      }
+    },
+    {
+      "originalName": "Delphinad Relic Fragment #2",
+      "name": "Фрагмент реликвии Дельфинада №2",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Delphinad Relic Fragment #2"
+      }
+    },
+    {
+      "originalName": "Delphinad Relic Fragment #3",
+      "name": "Фрагмент реликвии Дельфинада №3",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Delphinad Relic Fragment #3"
+      }
+    },
+    {
+      "originalName": "Delphinad Relic Fragment #4",
+      "name": "Фрагмент реликвии Дельфинада №4",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Delphinad Relic Fragment #4"
+      }
+    },
+    {
+      "originalName": "Dismantled Baek Ah's Firwood Pencil",
+      "name": "Разобранный предмет: Еловый карандаш Бэк А",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Baek Ah's Firwood Pencil"
+      }
+    },
+    {
+      "originalName": "Dismantled Bellflower Dewdrop",
+      "name": "Разобранный предмет: Росинка колокольчика",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Bellflower Dewdrop"
+      }
+    },
+    {
+      "originalName": "Dismantled Blushpetal Branch",
+      "name": "Разобранный предмет: Ветка румяного лепестка",
+      "category": "Древесина",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Blushpetal Branch"
+      }
+    },
+    {
+      "originalName": "Dismantled Brutal Nightmare",
+      "name": "Разобранный предмет: Жестокий кошмар",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Brutal Nightmare"
+      }
+    },
+    {
+      "originalName": "Dismantled Calm of Nemi",
+      "name": "Разобранный предмет: Покой Неми",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Calm of Nemi"
+      }
+    },
+    {
+      "originalName": "Dismantled Crystalline Ore",
+      "name": "Разобранный предмет: Кристаллическая руда",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Crystalline Ore"
+      }
+    },
+    {
+      "originalName": "Dismantled Foundations of Elven Meditation",
+      "name": "Разобранный предмет: Основы эльфийской медитации",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Foundations of Elven Meditation"
+      }
+    },
+    {
+      "originalName": "Dismantled Gyldenlord's Curse",
+      "name": "Разобранный предмет: Проклятие Золотого лорда",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Gyldenlord's Curse"
+      }
+    },
+    {
+      "originalName": "Dismantled Howling Sandstorm",
+      "name": "Разобранный предмет: Воющая песчаная буря",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Howling Sandstorm"
+      }
+    },
+    {
+      "originalName": "Dismantled Old Gladiator's Legacy",
+      "name": "Разобранный предмет: Наследие старого гладиатора",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Old Gladiator's Legacy"
+      }
+    },
+    {
+      "originalName": "Dismantled Shadowhawk Mask",
+      "name": "Разобранный предмет: Маска теневого ястреба",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Shadowhawk Mask"
+      }
+    },
+    {
+      "originalName": "Dismantled Shatigon's Hammer",
+      "name": "Разобранный предмет: Молот Шатигона",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Shatigon's Hammer"
+      }
+    },
+    {
+      "originalName": "Dismantled Slumber of Time",
+      "name": "Разобранный предмет: Сон времени",
+      "category": "Древесина",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Slumber of Time"
+      }
+    },
+    {
+      "originalName": "Dismantled Star Fragment",
+      "name": "Разобранный предмет: Звёздный фрагмент",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Star Fragment"
+      }
+    },
+    {
+      "originalName": "Dismantled Vanguard Armor",
+      "name": "Разобранный предмет: Доспех авангарда",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Dismantled Vanguard Armor"
+      }
+    },
+    {
+      "originalName": "Displayed Plate Collection",
+      "name": "Набор декоративных тарелок",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Displayed Plate Collection"
+      }
+    },
+    {
+      "originalName": "Drifting Meteor",
+      "name": "Странствующий метеор",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Drifting Meteor"
+      }
+    },
+    {
+      "originalName": "Egg",
+      "name": "Яйцо",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Egg"
+      }
+    },
+    {
+      "originalName": "Epherium Relic Fragment #1",
+      "name": "Фрагмент реликвии Эфериума №1",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Epherium Relic Fragment #1"
+      }
+    },
+    {
+      "originalName": "Epherium Relic Fragment #2",
+      "name": "Фрагмент реликвии Эфериума №2",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Epherium Relic Fragment #2"
+      }
+    },
+    {
+      "originalName": "Epherium Relic Fragment #3",
+      "name": "Фрагмент реликвии Эфериума №3",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Epherium Relic Fragment #3"
+      }
+    },
+    {
+      "originalName": "Evening Dew Fiber",
+      "name": "Волокно вечерней росы",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Evening Dew Fiber"
+      }
+    },
+    {
+      "originalName": "Fibrous Flower Husk",
+      "name": "Волокнистая оболочка цветка",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fibrous Flower Husk"
+      }
+    },
+    {
+      "originalName": "Fine Meat",
+      "name": "Качественное мясо",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Meat"
+      }
+    },
+    {
+      "originalName": "Fine Metal Decor Set",
+      "name": "Набор изящного металлического декора",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fine Metal Decor Set"
+      }
+    },
+    {
+      "originalName": "Fish",
+      "name": "Рыба",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Fish"
+      }
+    },
+    {
+      "originalName": "Flexible Fiber",
+      "name": "Гибкое волокно",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Flexible Fiber"
+      }
+    },
+    {
+      "originalName": "Floral Plate Collection",
+      "name": "Набор тарелок с цветами",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Floral Plate Collection"
+      }
+    },
+    {
+      "originalName": "Flour",
+      "name": "Мука",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Flour"
+      }
+    },
+    {
+      "originalName": "Freshwater Fish",
+      "name": "Пресноводная рыба",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Freshwater Fish"
+      }
+    },
+    {
+      "originalName": "Gargoyle Battalion Mark",
+      "name": "Знак батальона горгулий",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gargoyle Battalion Mark"
+      }
+    },
+    {
+      "originalName": "Ginseng",
+      "name": "Женьшень",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Ginseng"
+      }
+    },
+    {
+      "originalName": "Gnoll Claw",
+      "name": "Коготь гнолла",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gnoll Claw"
+      }
+    },
+    {
+      "originalName": "Gold",
+      "name": "Золото",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gold"
+      }
+    },
+    {
+      "originalName": "Grilled Fish",
+      "name": "Жареная рыба",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Grilled Fish"
+      }
+    },
+    {
+      "originalName": "Gurquip's Basic Furniture set",
+      "name": "Базовый набор мебели Гурквипа",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gurquip's Basic Furniture set"
+      }
+    },
+    {
+      "originalName": "Gurquip's Grand Furniture set",
+      "name": "Большой набор мебели Гурквипа",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Gurquip's Grand Furniture set"
+      }
+    },
+    {
+      "originalName": "Hardwood Furniture Set",
+      "name": "Набор мебели из твёрдой древесины",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Hardwood Furniture Set"
+      }
+    },
+    {
+      "originalName": "Harvest Basket Collection",
+      "name": "Набор корзин для урожая",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Harvest Basket Collection"
+      }
+    },
+    {
+      "originalName": "Herb",
+      "name": "Трава",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Herb"
+      }
+    },
+    {
+      "originalName": "Ishvaran Fine Ceramics",
+      "name": "Ишварская изящная керамика",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Ishvaran Fine Ceramics"
+      }
+    },
+    {
+      "originalName": "Kitchen Furniture Set",
+      "name": "Набор кухонной мебели",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Kitchen Furniture Set"
+      }
+    },
+    {
+      "originalName": "Lamb",
+      "name": "Мясо ягнёнка",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Lamb"
+      }
+    },
+    {
+      "originalName": "Large Abandoned Relic",
+      "name": "Большая заброшенная реликвия",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Large Abandoned Relic"
+      }
+    },
+    {
+      "originalName": "Lunarite Crystal",
+      "name": "Кристалл лунарита",
+      "category": "Камни и кристаллы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Lunarite Crystal"
+      }
+    },
+    {
+      "originalName": "Lush Garden Bundle",
+      "name": "Набор пышного сада",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Lush Garden Bundle"
+      }
+    },
+    {
+      "originalName": "Luxury Ornament",
+      "name": "Роскошное украшение",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Luxury Ornament"
+      }
+    },
+    {
+      "originalName": "Lycaon Battalion Mark",
+      "name": "Знак батальона Ликаона",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Lycaon Battalion Mark"
+      }
+    },
+    {
+      "originalName": "Meteor's Memory",
+      "name": "Память метеора",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Meteor's Memory"
+      }
+    },
+    {
+      "originalName": "Milk",
+      "name": "Молоко",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Milk"
+      }
+    },
+    {
+      "originalName": "Mushroom",
+      "name": "Гриб",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mushroom"
+      }
+    },
+    {
+      "originalName": "Mutton",
+      "name": "Баранина",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mutton"
+      }
+    },
+    {
+      "originalName": "Mysterious Lunar Crystal",
+      "name": "Таинственный лунный кристалл",
+      "category": "Камни и кристаллы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Mysterious Lunar Crystal"
+      }
+    },
+    {
+      "originalName": "Nytro's Armor Display",
+      "name": "Стойка для брони Нитро",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Nytro's Armor Display"
+      }
+    },
+    {
+      "originalName": "Olive Fruit",
+      "name": "Оливка",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Olive Fruit"
+      }
+    },
+    {
+      "originalName": "Pork",
+      "name": "Свинина",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Pork"
+      }
+    },
+    {
+      "originalName": "Prime Meat",
+      "name": "Отборное мясо",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Prime Meat"
+      }
+    },
+    {
+      "originalName": "Radiant Archeum Essence",
+      "name": "Сияющая эссенция археума",
+      "category": "Археум",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Radiant Archeum Essence"
+      }
+    },
+    {
+      "originalName": "Radiant Ore Shard",
+      "name": "Сияющий осколок руды",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Radiant Ore Shard"
+      }
+    },
+    {
+      "originalName": "Red Flower Fruit",
+      "name": "Плод красного цветка",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Red Flower Fruit"
+      }
+    },
+    {
+      "originalName": "Refined Catalyst",
+      "name": "Очищенный катализатор",
+      "category": "Добавки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Refined Catalyst"
+      }
+    },
+    {
+      "originalName": "Refined Tea Set Collection",
+      "name": "Набор изящной чайной посуды",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Refined Tea Set Collection"
+      }
+    },
+    {
+      "originalName": "Reinforced Catalyst",
+      "name": "Усиленный катализатор",
+      "category": "Добавки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Reinforced Catalyst"
+      }
+    },
+    {
+      "originalName": "Rice",
+      "name": "Рис",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Rice"
+      }
+    },
+    {
+      "originalName": "Rock Salt",
+      "name": "Каменная соль",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Rock Salt"
+      }
+    },
+    {
+      "originalName": "Saltwater Fish",
+      "name": "Морская рыба",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Saltwater Fish"
+      }
+    },
+    {
+      "originalName": "Settlers' Council Tribute Steel",
+      "name": "Сталь дани совета поселенцев",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Settlers' Council Tribute Steel"
+      }
+    },
+    {
+      "originalName": "Shadowhawk Mask",
+      "name": "Маска теневого ястреба",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Shadowhawk Mask"
+      }
+    },
+    {
+      "originalName": "Sharpshooter's Decor Set",
+      "name": "Набор декора стрелка",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Sharpshooter's Decor Set"
+      }
+    },
+    {
+      "originalName": "Slumber of Time",
+      "name": "Сон времени",
+      "category": "Древесина",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Slumber of Time"
+      }
+    },
+    {
+      "originalName": "Smooth Bone Club",
+      "name": "Гладкая костяная дубина",
+      "category": "Костные материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Smooth Bone Club"
+      }
+    },
+    {
+      "originalName": "Soft Fiber",
+      "name": "Мягкое волокно",
+      "category": "Ткани",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Soft Fiber"
+      }
+    },
+    {
+      "originalName": "Sweetgrass Powder",
+      "name": "Порошок душистой травы",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Sweetgrass Powder"
+      }
+    },
+    {
+      "originalName": "Tough Archeum Essence",
+      "name": "Прочная эссенция археума",
+      "category": "Археум",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Tough Archeum Essence"
+      }
+    },
+    {
+      "originalName": "Tough Ore Shard",
+      "name": "Прочный осколок руды",
+      "category": "Металлы и руды",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Tough Ore Shard"
+      }
+    },
+    {
+      "originalName": "Tree Branch",
+      "name": "Ветка дерева",
+      "category": "Древесина",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Tree Branch"
+      }
+    },
+    {
+      "originalName": "Turnip",
+      "name": "Репа",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Turnip"
+      }
+    },
+    {
+      "originalName": "Twisted Scale",
+      "name": "Искривлённая чешуя",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Twisted Scale"
+      }
+    },
+    {
+      "originalName": "Vase Set",
+      "name": "Набор ваз",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Vase Set"
+      }
+    },
+    {
+      "originalName": "Warm Lighting Set",
+      "name": "Набор тёплого освещения",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Warm Lighting Set"
+      }
+    },
+    {
+      "originalName": "Weapon Wall Decor Set",
+      "name": "Настенный набор оружия",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Weapon Wall Decor Set"
+      }
+    },
+    {
+      "originalName": "Wheat (Rare)",
+      "name": "Пшеница (редкая)",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wheat"
+      }
+    },
+    {
+      "originalName": "Wild Essence",
+      "name": "Дикая эссенция",
+      "category": "Материалы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wild Essence"
+      }
+    },
+    {
+      "originalName": "Wild Horn",
+      "name": "Дикий рог",
+      "category": "Ресурсы животных и боссов",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Wild Horn"
+      }
+    },
+    {
+      "originalName": "Stone",
+      "name": "Камень",
+      "category": "Камни и кристаллы",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Stone"
+      }
+    },
+    {
+      "originalName": "Storage Furniture Set",
+      "name": "Набор мебели для хранения",
+      "category": "Материалы для построек",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Storage Furniture Set"
+      }
+    },
+    {
+      "originalName": "Sugar",
+      "name": "Сахар",
+      "category": "Еда",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Crafting material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Crafting material",
+        "checked": "2027-01-01",
+        "referenceName": "Sugar"
+      }
+    },
+    {
+      "originalName": "Arcane Tempering Additive",
+      "name": "Тайная добавка для заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Arcane Tempering Additive"
+      }
+    },
+    {
+      "originalName": "Arcane Tempering Stone",
+      "name": "Тайный камень заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Arcane Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Brilliant Armor Tempering Stone",
+      "name": "Сверкающий камень заточки брони",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Brilliant Armor Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Brilliant Weapon Tempering Stone",
+      "name": "Сверкающий камень заточки оружия",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Epic",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Brilliant Weapon Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Crude Tempering Stone",
+      "name": "Грубый камень заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Common",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Crude Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Faint Armor Tempering Stone",
+      "name": "Тусклый камень заточки брони",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Faint Armor Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Faint Weapon Tempering Stone",
+      "name": "Тусклый камень заточки оружия",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Faint Weapon Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Mystical Tempering Additive",
+      "name": "Мистическая добавка для заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Mystical Tempering Additive"
+      }
+    },
+    {
+      "originalName": "Mystical Tempering Stone",
+      "name": "Мистический камень заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Mystical Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Refined Tempering Stone",
+      "name": "Очищенный камень заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Uncommon",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Refined Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Reinforced Tempering Additive",
+      "name": "Усиленная добавка для заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Reinforced Tempering Additive"
+      }
+    },
+    {
+      "originalName": "Reinforced Tempering Stone",
+      "name": "Усиленный камень заточки",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Reinforced Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Safeguard Additive",
+      "name": "Защитная добавка",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Legendary",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Safeguard Additive"
+      }
+    },
+    {
+      "originalName": "Vivid Armor Tempering Stone",
+      "name": "Яркий камень заточки брони",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Vivid Armor Tempering Stone"
+      }
+    },
+    {
+      "originalName": "Vivid Weapon Tempering Stone",
+      "name": "Яркий камень заточки оружия",
+      "category": "Камни заточки",
+      "quality": null,
+      "gameId": null,
+      "rarity": "Rare",
+      "rarityVerified": true,
+      "translationStatus": "Рабочий перевод; точное русское название требует сверки",
+      "source": "Список материалов RaidDex; источник добычи не подтверждён",
+      "rarityStatus": "Сверено по категории",
+      "raritySource": "RaidDex ArcheAge Chronicles, Reinforcement material, проверено 01.01.2027",
+      "materialAudit": {
+        "category": "Reinforcement material",
+        "checked": "2027-01-01",
+        "referenceName": "Vivid Weapon Tempering Stone"
+      }
     }
   ],
   "recipes": [

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b20">
 <link rel="manifest" href="manifest.webmanifest">
-<title>ArcheAge Chronicles Calculator</title>
+<title>Chronicles Companion</title>
 <style>
 :root{--bg:#11161b;--panel:#1b232b;--panel2:#222d37;--line:#46515b;--gold:#c9a66b;--gold2:#e1c58f;--txt:#eee8dc;--muted:#a9b0b5;--green:#80b78b;--red:#d17b70}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#27323a 0,#11161b 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
@@ -177,25 +177,146 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
 .stone-list{display:grid;gap:7px;margin-top:10px}.stone-entry{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}.stone-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;padding:10px;color:var(--txt);cursor:pointer}.stone-item-main{min-width:0;flex:1}.stone-item-main b{display:block;font-size:13px}.stone-item-main small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.stone-meta{font-size:11px;color:var(--muted);text-align:right}.stone-detail{padding:10px 12px;border-top:1px solid var(--line);font-size:12px;line-height:1.5}.stone-detail p{margin:5px 0}.stone-detail a{color:var(--gold2)}.stone-status{display:inline-block;border-radius:20px;padding:2px 7px;font-size:10px;background:var(--panel2);color:var(--muted);margin-left:5px}.stone-status.verified{color:#7acb9b}.stone-status.pending{color:#e4b75e}.stone-status.metadata{color:var(--muted)}
 @media(max-width:640px){.class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.class-columns{grid-template-columns:1fr}.stat-glossary{grid-template-columns:1fr 1fr}}
 .profile-gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:7px}.profile-gear details{margin:0;min-width:0}.profile-gear summary{cursor:pointer;min-height:44px}.profile-checks input{width:auto;margin-right:5px}.profile-checks label{font-size:14px}.profile-gear .recipe-heading small{overflow-wrap:anywhere}#profileAnalysis li{margin:10px 0}
+
+/* Responsive navigation and streamlined inventory */
+:root{--surface:#17202a;--edge:#374550;--accent:#dbb77a}
+header.app-header{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));background:#18212a;border-bottom:1px solid #53606a;box-shadow:0 6px 20px #0004}
+.brand{font-size:clamp(16px,4.4vw,21px);line-height:1.15;letter-spacing:0}.sub{letter-spacing:.7px;font-size:10px}
+.header-title{flex:1;min-width:0}.header-section{color:var(--gold2);font-weight:650;font-size:12px;margin-top:3px}
+#navToggle,#navClose{width:44px;min-width:44px;height:44px;display:grid;place-items:center;font-size:22px;padding:0}
+#navBackdrop{position:fixed;inset:0;background:#0009;z-index:30;border:0;border-radius:0;width:100%;height:100%}
+.app-nav{display:flex;flex-direction:column;position:fixed;z-index:31;top:0;bottom:0;left:0;width:min(84vw,310px);padding:16px 12px max(24px,env(safe-area-inset-bottom));background:#141e27;box-shadow:8px 0 30px #0006;border-right:1px solid var(--edge);overflow-y:auto;visibility:hidden;transform:translateX(-104%);transition:transform .18s ease,visibility .18s}
+.app-nav.open{visibility:visible;transform:none}.nav-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px;color:var(--gold2);font-weight:700}
+.app-nav .tabs{display:flex;flex-direction:column;gap:4px;margin:0}.app-nav .tabs button{display:flex;align-items:center;text-align:left;gap:10px;width:100%;min-height:44px;border:1px solid transparent;background:transparent;border-radius:9px;padding:10px 12px;font-weight:600}
+.app-nav .tabs button.active{border-color:#a6895d;background:#c9a66b19;box-shadow:none}.app-nav .tabs button:not(.active):hover{background:#ffffff08}
+.app-nav .tabs button:focus-visible,#navToggle:focus-visible,#navClose:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex:none;color:var(--gold2)}.nav-group{margin:12px 8px 3px;color:var(--muted);font-size:11px;font-weight:600}
+main{width:100%;max-width:1000px;padding:10px 12px 30px;min-width:0}.view{min-width:0}.panel{border-color:var(--edge);background:linear-gradient(145deg,#222e38,#17212a);box-shadow:0 4px 18px #0003}
+footer{position:static;background:transparent;border:0;padding:12px}.asset-credits{margin:0 auto 12px}
+@media(min-width:900px){#navToggle,#navClose,#navBackdrop{display:none!important}.app-nav{visibility:visible;transform:none;width:235px;top:69px;box-shadow:none;z-index:10}.nav-top{display:none}.app-nav .tabs{gap:4px}.app-nav .tabs button{font-size:14px}main{width:calc(100% - 235px);margin-left:235px;padding:18px 24px 32px}.asset-credits,footer{margin-left:235px;max-width:none}}
+@media(max-width:899px){body.nav-open{overflow:hidden}.app-nav{overscroll-behavior:contain}.panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){.app-nav{transition:none}}
+.stock-toolbar{display:grid;gap:9px}.stock-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stock-mode button{min-height:44px}.stock-filter{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;align-items:end}
+.stock-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin:9px 0 5px}
+.stock-list{display:grid;gap:6px}.stock-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #394651;background:#111b23;border-radius:9px}
+.stock-row .ingredient-heading{flex:1;min-width:0;gap:8px}.stock-copy{min-width:0;overflow-wrap:anywhere;line-height:1.35}.stock-copy b{font-size:13px;display:block}.stock-copy small{color:var(--muted);display:block;font-size:11px;margin-top:3px}
+.stock-qty{display:grid;grid-template-columns:40px 70px 40px;gap:4px;align-items:center;flex:0 0 auto}.stock-qty button{height:44px;padding:0;font-size:20px;line-height:1}.stock-qty button:disabled{opacity:.42;cursor:default}
+.stock-qty input{height:44px;padding:8px 2px;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}.stock-qty input::-webkit-inner-spin-button,.stock-qty input::-webkit-outer-spin-button{appearance:none;margin:0}
+.stock-manual summary{color:var(--gold2);cursor:pointer;padding:7px 0}.stock-manual label{font-size:12px}.stock-manual button{min-height:44px}
+.stock-summary .good{white-space:nowrap}.stock-more{width:100%;margin-top:8px;min-height:44px}
+@media(max-width:480px){.stock-filter{grid-template-columns:1fr}.stock-row{flex-wrap:wrap;gap:8px;padding:9px}.stock-row .ingredient-heading{flex:1 1 100%}.stock-qty{margin-left:auto;grid-template-columns:44px minmax(75px,1fr) 44px;width:100%}.stock-copy b{font-size:14px}.stock-summary{flex-wrap:wrap}}
+@media(min-width:481px) and (max-width:600px){.stock-row .item-icon-frame{width:34px;height:34px;flex-basis:34px}}
+.profile-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.profile-stat{display:flex;flex-direction:column;gap:4px;background:#111b24;border:1px solid #46535d;border-radius:10px;padding:12px;min-width:0}
+.profile-stat label{margin:0;font-weight:650;color:var(--gold2);font-size:12px}.profile-stat input{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;padding:7px;border-color:#53606b}
+.profile-stat input::placeholder{font-size:20px;color:#82909b}.profile-stat .overview-icon{font-size:18px;color:var(--gold2)}.profile-details summary{cursor:pointer;color:var(--gold2);font-weight:700;padding:8px 0}
+.chronicle-source a{display:inline-block;padding:8px 0;overflow-wrap:anywhere}.source-state{font-size:10px;color:var(--muted);display:block;margin-top:4px}.source-state.known{color:var(--green)}
+
+
+/* Default launch screen: raid countdown + official news */
+.home-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.home-grid>.panel{margin:0;min-width:0;padding:16px}
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.home-section-heading h2{margin:0;font-size:19px;color:var(--gold2);min-width:0}
+.home-link{border:0!important;background:transparent!important;color:var(--gold2)!important;box-shadow:none!important;font-size:12px;padding:8px 0;min-height:44px;white-space:nowrap;flex:none}
+.home-meta{font-size:12px;margin:0 0 11px;line-height:1.45}
+.home-raid-feature{position:relative;overflow:hidden;padding:15px 14px;border:1px solid #92764d;border-radius:12px;background:linear-gradient(125deg,#382f27,#222b32 62%,#111b24);min-height:135px}
+.home-raid-feature:after{content:"";position:absolute;right:-30px;top:-35px;width:150px;height:150px;border:1px solid #c9a66b25;transform:rotate(45deg);pointer-events:none}
+.home-raid-feature>*{position:relative;z-index:1}
+.home-raid-kicker{font-size:11px;color:#dfc89f;letter-spacing:.04em}
+.home-raid-name{font-family:Georgia,serif;font-size:21px;color:#f7e7c7;margin:5px 0 2px;font-weight:600;line-height:1.25}
+.home-raid-mode{color:#dacaaf;font-size:12px}
+.home-raid-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.home-raid-time{font-size:14px;color:var(--gold2);font-weight:650}
+.home-countdown{font-size:25px;font-weight:650;color:#fff4db;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.home-countdown-label{font-size:10px;color:#d9c9ad;margin-bottom:4px}
+.home-raid-list,.home-news-list{display:grid;gap:8px;margin-top:10px}
+.home-raid-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:#111b23;border:1px solid #36434e;border-radius:8px}
+.home-raid-row strong{font-size:13px;font-weight:650;line-height:1.3}
+.home-raid-row span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.home-raid-row time{flex:none;color:var(--gold2);font-size:14px;font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.home-news-row{display:block;color:var(--txt);text-decoration:none;padding:11px 12px;border:1px solid #36434e;border-radius:9px;background:#111b23}
+.home-news-row:hover,.home-news-row:focus-visible{border-color:var(--gold)}
+.home-news-row .home-news-date{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+.home-news-row strong{display:block;font-size:14px;color:#e5e9ec;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.home-news-row .home-news-open{display:block;margin-top:5px;font-size:11px;color:var(--gold2)}
+@media(min-width:1050px){.home-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(max-width:480px){.home-grid>.panel{padding:13px}.home-raid-feature{padding:12px}.home-raid-name{font-size:20px}}
+.profile-stat-section{margin:10px 0}.profile-stat-section summary{font-size:15px}.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profile-fields>label{margin:0;min-width:0;display:block;font-size:12px;color:var(--muted)}.profile-fields>label input{margin-top:5px;font-size:16px;padding:9px 8px;min-height:42px}
+.profile-fields .stat-pair{grid-column:1/-1;display:grid;gap:5px}.stat-pair-name{color:var(--gold2);font-size:13px}.profile-pair-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.profile-pair-inputs label{margin:0;font-size:11px;color:var(--muted)}.profile-pair-inputs input{margin-top:3px}
+.profile-exp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.profile-exp label{margin:0}.profile-exp input{font-size:16px}.profile-exp-meter{height:6px;border-radius:9px;margin:9px 0;background:#101921;overflow:hidden}.profile-exp-fill{height:100%;background:#c9a66b;border-radius:9px}
+ .language-settings{margin:18px 4px 2px;padding:12px 4px 4px;border-top:1px solid #46515b}.language-settings label{margin:0 0 7px;color:var(--gold2);font-weight:600}.language-settings select{min-height:44px;font-size:15px}.language-settings select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+.trade-tabs,.barter-mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px}.trade-tabs button,.barter-mode button{font-size:12px;padding:10px 5px;line-height:1.2;min-height:44px;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted)}.trade-tabs button.active,.barter-mode button.active,.barter-alternative.active{background:#332c20;border-color:var(--gold);color:var(--gold2)}.barter-mode{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}.barter-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.barter-picker.reverse #barterWantWrap{order:-1}.barter-picker>div{min-width:0}.barter-picker label,.barter-options label{display:block;font-size:12px;line-height:1.3}.barter-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;margin:12px 0}.barter-options button{min-height:43px;white-space:normal;font-size:12px}.barter-results{margin-top:16px}.barter-route,.barter-exchange{display:grid;grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr);align-items:stretch;gap:6px;margin:9px 0}.barter-route>div,.barter-resource,.barter-cargo{border:1px solid #49545d;border-radius:9px;background:#121b22;padding:10px;display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere}.barter-route small,.barter-cargo small,.barter-resource small{font-size:11px;color:var(--muted)}.barter-route strong{font-size:13px}.barter-arrow{align-self:center;text-align:center;color:var(--gold2);font-size:19px}.barter-resource-main{display:flex;align-items:center;gap:8px;min-width:0}.barter-resource-main .item-icon-frame{width:32px;height:32px;min-width:32px;flex-shrink:0}.barter-resource-main img{width:28px;height:28px;flex-shrink:0}.barter-resource-main>div{min-width:0}.barter-resource-main strong,.barter-resource-main small{display:block;overflow-wrap:anywhere}.barter-resource-main strong{font-size:13px}.barter-resource>span{font-size:11px}.barter-quality-standard .barter-resource{border-top-color:#6db283}.barter-quality-fine .barter-resource{border-top-color:#6599d8}.barter-quality-superior .barter-resource{border-top-color:#b78ae5}.barter-quantity{font-size:27px;color:var(--gold2);font-variant-numeric:tabular-nums}.barter-exchange>.barter-resource:last-child .barter-quantity{color:var(--green)}.barter-cargo{font-size:13px;margin:12px 0}.barter-note{font-size:12px;color:var(--muted)}.barter-total{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #8e744b;border-radius:8px;margin:12px 0;padding:12px;background:#29251d;font-size:13px}.barter-total strong{font-size:21px;color:var(--gold2);white-space:nowrap}.barter-results>p.muted,.barter-source{font-size:11px;line-height:1.5}.barter-guide{border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5}.barter-guide summary{cursor:pointer;font-weight:600}.barter-guide ol{padding-left:20px}.barter-guide li{padding:3px 0}.barter-alternatives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}.barter-alternative{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:10px;background:#121b22;border:1px solid var(--line);border-radius:8px;white-space:normal;overflow-wrap:anywhere}.barter-alternative small{font-size:11px;color:var(--muted)}.barter-alternative span{color:var(--gold2);font-size:12px}.barter-stats small b{font-size:11px}.barter-source a{color:var(--gold2)}@media(max-width:365px){.trade-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.barter-route,.barter-exchange{gap:4px;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr)}.barter-resource-main{display:block}.barter-resource-main img{width:24px;height:24px}.barter-quantity{font-size:24px}}@media(min-width:650px){.barter-resource{padding:14px}.barter-alternatives{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.barter-quick{margin:12px 0 0}.barter-quick>label{display:block;font-size:12px;margin-bottom:6px}.barter-quick-buttons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.barter-quick-buttons button{padding:10px 0;min-height:44px;font-size:15px;font-weight:600;min-width:0;background:#17232b;border:1px solid var(--line);border-radius:8px;color:var(--txt)}.barter-quick-buttons button.active{background:#332c20;border-color:var(--gold);color:var(--gold2)}.barter-quick>small{display:block;font-size:11px;line-height:1.4;margin-top:5px}
+/* One-time language and raid server setup; shares the actual raid preference. */
+.setup-dialog{border:1px solid #8e744b;border-radius:18px;background:linear-gradient(150deg,#27333b,#151e26 72%);color:var(--txt);width:min(440px,calc(100% - 24px));max-width:440px;max-height:90vh;max-height:calc(100dvh - 28px);padding:24px;box-shadow:0 20px 70px #0009;overflow:auto;position:fixed;inset:0;margin:auto;z-index:10000}
+.setup-dialog::backdrop{background:#080d13dd;backdrop-filter:blur(5px)}
+.setup-open{overflow:hidden}.setup-dialog h1{font-family:Georgia,serif;font-size:26px;line-height:1.15;margin:0 0 9px;color:var(--gold2)}.setup-dialog p{font-size:13px;line-height:1.5;margin:8px 0 16px}
+.setup-progress{display:flex;gap:6px;margin:0 0 22px}.setup-progress span{height:4px;flex:1;background:#43515c;border-radius:3px}.setup-progress span.active{background:var(--gold)}
+.setup-language-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.setup-language-grid button{min-height:64px;background:#111b23;border:1px solid #65717a;color:var(--txt);font-size:17px;font-weight:650;padding:12px 8px;white-space:normal;overflow-wrap:anywhere;border-radius:10px}.setup-language-grid button:focus-visible,.setup-dialog button:focus-visible,.setup-dialog select:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.setup-language-grid button:hover,.setup-language-grid button[aria-pressed=true]{border-color:var(--gold);background:#352f25;color:var(--gold2)}.setup-dialog select{min-height:54px;font-size:16px;margin:7px 0 14px}.setup-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px;margin-top:16px}.setup-actions button{min-height:48px;white-space:normal}.setup-actions button:disabled{opacity:.5;cursor:not-allowed}.setup-back{background:#1b2731;border:1px solid #61707a;color:var(--txt)}.setup-error{color:#f3ad9f;min-height:0;margin:6px 0!important}.setup-error:empty{display:none}.language-settings .server-setting{margin-top:17px}
+@media(max-width:365px){.setup-dialog{padding:19px}.setup-dialog h1{font-size:23px}.setup-language-grid button{font-size:15px}}
 </style>
 </head>
 <body>
-<header><div class="brand">⚔ ArcheAge Chronicles</div><div class="sub">RESOURCE & CRAFTING CALCULATOR</div></header>
-<main>
-<div class="tabs">
-<button class="active" data-tab="stock">▣ Склад</button><button data-tab="calc">⚒ Крафт</button><button data-tab="temper">✦ Заточка</button><button data-tab="raids">◷ Рейды</button><button data-tab="patch">✨ Обновление</button><button data-tab="recipes">▤ Рецепты</button><button data-tab="classes">⚔ Классы</button><button data-tab="profile">Мой персонаж</button><button data-tab="chronicles">📖 Хроники</button><button data-tab="stones">◇ Камни</button><button data-tab="news">▣ Новости</button><button data-tab="trade">⇄ Торговля</button>
-</div>
-
-<section id="stock" class="view">
+<header class="app-header"><button id="navToggle" type="button" aria-label="Открыть меню" aria-controls="appNav" aria-expanded="false">☰</button><div class="header-title"><div class="brand" data-i18n-ignore>Chronicles Companion</div><div class="header-section" id="currentSection">Главная</div></div></header>
+<button id="navBackdrop" class="hidden" type="button" aria-label="Закрыть меню" tabindex="-1"></button>
+<aside id="appNav" class="app-nav" aria-label="Разделы приложения"><div class="nav-top"><span data-i18n-ignore>Chronicles Companion</span><button id="navClose" type="button" aria-label="Закрыть меню">×</button></div><nav class="tabs"><button class="active" type="button" data-tab="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Главная</button><div class="nav-group">Ресурсы</div><button type="button" data-tab="stock"><span class="nav-icon" aria-hidden="true">▣</span>Склад</button><button type="button" class="" data-tab="calc" ><span class="nav-icon" aria-hidden="true">⚒</span>Крафт</button><button type="button" class="" data-tab="recipes" ><span class="nav-icon" aria-hidden="true">▤</span>Рецепты</button><button type="button" class="" data-tab="temper" ><span class="nav-icon" aria-hidden="true">✦</span>Заточка</button><button type="button" class="" data-tab="stones" ><span class="nav-icon" aria-hidden="true">◇</span>Камни</button><div class="nav-group">Персонаж</div><button type="button" class="" data-tab="profile" ><span class="nav-icon" aria-hidden="true">♙</span>Мой персонаж</button><button type="button" class="" data-tab="classes" ><span class="nav-icon" aria-hidden="true">⚔</span>Классы</button><div class="nav-group">Мир</div><button type="button" class="" data-tab="raids" ><span class="nav-icon" aria-hidden="true">◷</span>Рейды</button><button type="button" class="" data-tab="chronicles" ><span class="nav-icon" aria-hidden="true">▤</span>Хроники</button><button type="button" class="" data-tab="trade" ><span class="nav-icon" aria-hidden="true">⇄</span>Торговля</button><button type="button" class="" data-tab="news" ><span class="nav-icon" aria-hidden="true">▣</span>Новости</button><button type="button" class="" data-tab="patch" ><span class="nav-icon" aria-hidden="true">↻</span>Обновление</button></nav><div class="language-settings"><label for="appLanguage"><span aria-hidden="true">◎</span> Язык приложения</label><select id="appLanguage" data-i18n-ignore aria-label="Language"><option value="ru">Русский</option><option value="en">English</option><option value="ko">한국어</option><option value="de">Deutsch</option></select><p id="languageStatus" data-i18n-ignore class="muted" role="status" style="font-size:11px;line-height:1.4;margin:8px 0 0"></p><div class="server-setting"><label for="appServer">Регион игрового сервера</label><select id="appServer"></select></div></div></aside>
+<dialog id="firstRunSetup" class="setup-dialog" aria-labelledby="setupLangTitle" aria-modal="true">
+ <div class="setup-progress" aria-hidden="true"><span id="setupProgressLang" class="active"></span><span id="setupProgressServer"></span></div>
+ <section id="setupLanguageStep">
+  <div data-i18n-ignore style="margin:0 0 16px"><div style="font-family:Georgia,serif;color:var(--gold2);font-size:21px;line-height:1.2">Chronicles Companion</div><div style="color:var(--muted);font-size:12px;margin-top:5px">Your Adventure. Your Advantage.</div></div>
+  <h1 id="setupLangTitle">Выберите язык</h1>
+  <p data-i18n-ignore>Choose language · 언어 선택 · Sprache wählen</p>
+  <div class="setup-language-grid" data-i18n-ignore>
+   <button type="button" lang="ru" data-setup-lang="ru" aria-pressed="false">Русский</button>
+   <button type="button" lang="en" data-setup-lang="en" aria-pressed="false">English</button>
+   <button type="button" lang="ko" data-setup-lang="ko" aria-pressed="false">한국어</button>
+   <button type="button" lang="de" data-setup-lang="de" aria-pressed="false">Deutsch</button>
+  </div>
+ </section>
+ <section id="setupServerStep" class="hidden">
+  <h1 id="setupServerTitle">Выберите игровой сервер</h1>
+  <p>Мы покажем рейды по времени вашего сервера и устройства. Настройки можно изменить позже в боковом меню.</p>
+  <label for="setupServer">Регион игрового сервера</label><select id="setupServer" required></select>
+  <p class="setup-error" id="setupError" role="alert"></p>
+  <div class="setup-actions"><button type="button" id="setupBack" class="setup-back">Назад</button><button type="button" id="setupFinish" disabled>Открыть приложение</button></div>
+ </section>
+</dialog>
+<main id="appMain">
+<section id="home" class="view">
+ <p class="muted" style="font-size:12px;margin:0 0 12px">Независимый фанатский помощник · версия для ознакомления. Не связан с XLGAMES и не одобрен издателем. Игровые данные и переводы носят справочный характер.</p>
+ <div class="home-grid">
+  <section class="panel home-raid" aria-labelledby="homeRaidTitle">
+   <div class="home-section-heading"><h2 id="homeRaidTitle">Ближайшие рейды</h2><button type="button" class="home-link" data-tab="raids">Все рейды ›</button></div>
+   <div id="homeServer" class="muted home-meta">Европа · Время устройства</div>
+   <div id="homeRaidNext" class="home-raid-feature"><span class="muted">Загружаем расписание…</span></div>
+   <div id="homeRaidList" class="home-raid-list"></div>
+  </section>
+  <section class="panel home-news" aria-labelledby="homeNewsTitle">
+   <div class="home-section-heading"><h2 id="homeNewsTitle">Новости игры</h2><button type="button" class="home-link" data-tab="news">Все новости ›</button></div>
+   <div id="homeNewsStatus" class="muted home-meta">Загружаем официальные новости…</div>
+   <div id="homeNewsList" class="home-news-list"></div>
+  </section>
+ </div>
+</section>
+<section id="stock" class="view hidden">
 <div class="panel"><h2>Склад ресурсов</h2>
-<div class="row"><div><label>Категория</label><select id="sCat"></select></div><div><label>Уровень материала</label><select id="sQuality"></select></div></div>
-<label>Название ресурса</label><input id="sName" placeholder="Например, слиток металла">
-<div class="row"><div><label>Количество</label><input id="sQty" type="number" min="0" step="any" placeholder="0"></div><div><label>Единица</label><select id="sUnit"><option>шт.</option><option>кг</option><option>г</option><option>л</option><option>мл</option></select></div></div>
-<div class="actions"><button class="primary" id="addStock">Добавить / обновить</button></div>
+<div class="stock-toolbar">
+  <div class="stock-mode"><button id="stockOwned" type="button" aria-pressed="false">Мои запасы</button><button id="stockAll" type="button" class="active" aria-pressed="true">Все материалы</button></div>
+  <div class="stock-filter"><div><label for="stockSearch">Поиск по названию</label><input id="stockSearch" type="search" placeholder="Например, слиток или волк"></div><div><label for="stockCategory">Категория</label><select id="stockCategory"><option value="all">Все категории</option></select></div></div>
 </div>
-<div class="panel"><div class="row" style="align-items:center"><h2 style="margin:0">Мои запасы</h2><input id="stockSearch" placeholder="Поиск..." style="max-width:170px"></div>
-<div id="stockList"></div></div>
-<div class="panel"><h2>Резервная копия</h2><p class="muted">Сохрани склад и личные данные в файл, чтобы перенести их на другое устройство или восстановить позже. Данные приложения хранятся локально на этом устройстве.</p><div class="actions"><button id="exportData">Экспорт JSON</button><button id="importData">Импорт JSON</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div>
+<p class="muted" style="font-size:12px;margin:10px 0 0">Введи количество прямо в списке или нажми + / −. Сохраняется автоматически и учитывается в крафте.</p>
+<div class="stock-summary"><span id="stockCount"></span><span id="stockSaved" class="good" role="status" aria-live="polite"></span></div>
+<div id="stockList" class="stock-list"></div><button id="stockMore" class="stock-more hidden" type="button">Показать ещё</button>
+</div>
+<details class="panel stock-manual"><summary>Нет нужного предмета? Добавить вручную</summary>
+<label for="sName">Название ресурса</label><input id="sName" placeholder="Название отсутствующего предмета" maxlength="160">
+<div class="row"><div><label for="sQty">Количество</label><input id="sQty" type="number" min="0" max="1000000000" step="any" placeholder="0"></div><div><label>Единица</label><select id="sUnit"><option>шт.</option><option>кг</option><option>г</option><option>л</option><option>мл</option></select></div></div>
+<div class="row"><div><label>Категория</label><select id="sCat"></select></div><div><label>Уровень материала</label><select id="sQuality"></select></div></div>
+<div class="actions"><button class="primary" id="addStock" type="button">Сохранить</button></div>
+</details>
+<details class="panel stock-manual"><summary>Резервная копия</summary><p class="muted">Сохрани склад и личные данные в файл для переноса или восстановления.</p><div class="actions"><button id="exportData">Экспорт JSON</button><button id="importData">Импорт JSON</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></details>
 </section>
 
 <section id="calc" class="view hidden">
@@ -228,11 +349,11 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
 
 <section id="raids" class="view hidden">
 <div class="panel"><h2>Расписание рейдов</h2>
-<div class="notice">Время рейдов привязано к часовому поясу выбранного игрового сервера. Время телефона определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Вторые окна Багрового разлома и Кошмара приведены к фактическому расписанию после техработ 17.12.2026.</div>
+<div class="notice">Время рейдов привязано к часовому поясу выбранного игрового сервера. Часовой пояс устройства определяется автоматически. Пересчёт учитывает даты и переходы на летнее/зимнее время. Два ежедневных окна. Расписание сверено с изменениями 17.12.2026.</div>
 <div class="row"><div><label>Регион игрового сервера</label><select id="raidServer"><option value="Europe/Berlin" selected>Европа — Германия</option><option value="America/New_York">Америка — US East</option><option value="America/Los_Angeles">Америка — US West</option><option value="America/Sao_Paulo">Америка — São Paulo</option><option value="Asia/Seoul">Азия — Seoul</option><option value="Asia/Hong_Kong">Азия — Hong Kong</option><option value="Asia/Singapore">Азия — Singapore</option></select></div><div><label>Версия расписания</label><select id="raidMode"><option value="current">Подтверждённое · 17.12.2026</option></select></div></div>
 <div id="raidZoneInfo" class="muted" style="margin:10px 0"></div><div id="raidNext" class="raid-next"></div>
-<h3 style="margin-top:16px">Ближайшие открытия</h3><div id="raidSchedule" class="raid-table-wrap"></div>
-<div class="notice" style="margin-top:12px">Подтверждённые вторые окна по времени сервера: Багровый разлом — обычный 22:00–22:25, сложный 22:30–23:00; Кошмар — Цельтак — обычный 23:00–23:55, сложный 00:00–01:00.</div>
+<h3 style="margin-top:16px">Первое окно</h3><div id="raidWindowFirst" class="muted" style="margin:5px 0 8px"></div><div id="raidSchedule" class="raid-table-wrap"></div><h3 style="margin-top:18px">Второе окно (ночное)</h3><div id="raidWindowSecond" class="muted" style="margin:5px 0 8px"></div><div id="raidScheduleSecond" class="raid-table-wrap"></div>
+<div class="notice" style="margin-top:12px"><a href="https://steamcommunity.com/app/3218230/allnews/" target="_blank" rel="noopener noreferrer">Официальные новости ↗</a></div>
 </div></section>
 <section id="patch" class="view hidden"><div id="appUpdatePanel" class="panel hidden"><h2>Версия калькулятора</h2><p>Обновления Android проверяются при запуске. Скачать новую версию можно на странице релиза в браузере. Калькулятор не устанавливает APK самостоятельно.</p><button id="appCheckUpdate">Проверить обновления приложения</button></div>
 <div class="panel"><div class="row" style="align-items:center"><div><h2 style="margin:0">Последнее обновление · 23 декабря 2026</h2><div class="muted" style="font-size:12px;margin-top:5px">Сводка игровых изменений и новых возможностей</div></div><span class="pill">АКТУАЛЬНО</span></div><p class="muted">Вкладка объединяет то, что добавили в игру, и изменения, которые влияют на фарм, крафт, экипировку и расписание.</p></div>
@@ -284,12 +405,44 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
 </section>
 
 <section id="trade" class="view hidden">
-<div class="panel">
+<div class="trade-tabs" role="group" aria-label="Разделы торговли">
+ <button type="button" class="active" data-trade-tab="barter" aria-pressed="true">Бартер</button>
+ <button type="button" data-trade-tab="gold" aria-pressed="false">Золото</button>
+ <button type="button" data-trade-tab="rewards" aria-pressed="false">Награды</button>
+ <button type="button" data-trade-tab="posts" aria-pressed="false">Торговые посты</button>
+</div>
+<div class="panel" data-trade-pane="barter" id="barterPanel">
+ <h2>Бартер материалов</h2>
+ <p class="muted" style="font-size:13px">Обменивай обработанные материалы одинакового качества. Выбери, что у тебя есть, или начни с того, что хочешь получить.</p>
+ <div class="barter-mode" role="group" aria-label="Режим бартера">
+  <button type="button" class="active" data-barter-mode="give" aria-pressed="true">Что у меня есть</button>
+  <button type="button" data-barter-mode="want" aria-pressed="false">Что хочу получить</button>
+ </div>
+ <div class="barter-picker" id="barterPicker">
+  <div id="barterGiveWrap"><label for="barterGive">Отдаю материал</label><select id="barterGive"></select></div>
+  <div id="barterWantWrap"><label for="barterWant">Получаю материал</label><select id="barterWant"></select></div>
+ </div>
+ <div class="row barter-picker">
+  <div><label for="barterTier">Качество материала</label><select id="barterTier"><option value="standard">Стандартное</option><option value="fine">Качественное (Fine)</option><option value="superior">Превосходное (Superior)</option></select></div>
+  <div><label for="barterQuantity" id="barterQuantityLabel">Сколько материала есть</label><input id="barterQuantity" type="number" min="0" max="1000000" step="1" value="9" inputmode="numeric"></div>
+ </div>
+ <div class="barter-quick"><label>Грузов в одной повозке</label><div class="barter-quick-buttons" role="group" aria-label="Грузов в одной повозке"><button type="button" data-barter-packs="1" aria-pressed="false">1</button><button type="button" data-barter-packs="2" aria-pressed="false">2</button><button type="button" data-barter-packs="3" aria-pressed="false">3</button><button type="button" data-barter-packs="4" aria-pressed="false">4</button><button type="button" data-barter-packs="5" aria-pressed="false">5</button><button type="button" data-barter-packs="6" aria-pressed="false">6</button><button type="button" data-barter-packs="7" aria-pressed="false">7</button></div><small class="muted">Выбери от 1 до 7 грузов — количество материалов и награда пересчитаются автоматически.</small></div>
+ <div class="barter-options"><button type="button" id="barterUseStock" class="btn">Взять количество со склада</button><div><label for="barterCapacity">Максимум грузов за поездку</label><select id="barterCapacity"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option></select></div></div>
+ <div id="exchangeResult" class="barter-results" aria-live="polite"></div>
+ <details class="barter-guide"><summary>Как выполнить обмен в игре</summary>
+  <ol><li>Подготовь указанный материал и чистые торговые сертификаты.</li><li>Изготовь сертификат нужного торгового товара; загрузи соответствующий груз на указанном посту отправления.</li><li>Доставь груз в пункт назначения и проверь количество материала перед подтверждением продажи.</li></ol>
+  <p class="muted">Перед отправлением проверь открытие маршрута, оставшиеся разрешения и вместимость своей повозки. Базовые нормы могут измениться после патча.</p>
+ </details>
+ <details class="barter-guide"><summary>Все направления для выбранного материала</summary><div id="barterAlternatives"></div></details>
+ <p class="muted barter-source"><a id="barterSource" href="https://raiddex.com/en/archeage-chronicles/trade-routes" target="_blank" rel="noopener noreferrer">Карточка груза и источники ↗</a> · <span>Сверено 02.01.2027</span></p>
+</div>
+
+<div class="panel hidden" data-trade-pane="posts">
  <div class="row" style="align-items:center"><div><h2 style="margin:0">Торговля</h2><div class="muted" style="font-size:12px;margin-top:5px">Торговые посты, обмены и расчёт выгоды без карты</div></div><span class="pill">6 точек · 3 региона</span></div>
  <p class="muted" style="font-size:13px">Нажми на торговый пост: его описание откроется прямо под выбранной карточкой. Указанный материал — награда за специальные материальные торговые товары, а не универсальная награда за любой груз.</p>
  <div id="tradePosts" class="trade-post-grid"><div id="tradePostDetail" class="trade-detail empty">Выбери торговую точку.</div></div>
 </div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="gold">
  <h2>Лучшие маршруты, если нужна выплата золотом</h2>
  <p class="muted" style="font-size:13px">Таблица показывает самый выгодный известный груз за золото на каждом направлении. Это не означает, что любой груз на этом маршруте даст золото: некоторые товары вместо денег обмениваются на саженцы, материалы или предметы.</p>
  <div id="tradeBestRoutes" class="trade-best-routes"></div>
@@ -299,22 +452,14 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
  <div id="tradeRouteResult"></div>
  <div class="muted" style="font-size:11px;margin-top:9px">Выплата — опубликованная сумма для выбранного направления. Учитывай дневной лимит: 3 разрешения на мирный канал и 3 на конфликтный; товар хранится 1 440 минут. Торговая повозка стоит 100 золота, её грузоподъёмность — 7 единиц (слоты: 1 / 5 / 7). Цены и ограничения могут меняться после обновлений.</div>
 </div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="rewards">
  <h2>Награда за конкретный груз</h2>
  <p class="muted" style="font-size:13px">Проверь два частых варианта: купленный товар Братства Синей Соли (платит золотом) и региональные ящики трав (дают саженцы). Выбери груз и пункт назначения — приложение покажет именно его награду.</p>
  <div class="row"><div><label>Какой груз везём</label><select id="tradeRewardCargo"><option value="bluesalt">Товар Братства Синей Соли — из Гавани</option><option value="diamondHerb">Ящик трав Алмазных берегов — от Наблюдателей</option><option value="gyldenHerb">Ящик трав Руин Гилдана — из Водного Предела</option><option value="astronHerb">Ящик трав Равнин Астрон — из Храма Теневой Тропы</option></select></div><div><label>Куда доставляем</label><select id="tradeRewardTo"></select></div></div>
  <div class="row"><div><label>Количество грузов</label><input id="tradeRewardQty" type="number" min="1" step="1" value="1"></div><div><label>Количество повозок</label><input id="tradeRewardWagons" type="number" min="1" step="1" value="1"></div></div>
  <div id="tradeRewardResult" class="trade-result"></div>
 </div>
-<div class="panel">
- <h2>Обмен материалов между регионами</h2>
- <p class="muted" style="font-size:13px">Это отдельный тип груза: ты создаёшь торговый товар из своих материалов и сертификата, а на другом посту получаешь материал местной специализации — не золото. Выбери стартовый пост, материал и качество, чтобы увидеть количество на выходе.</p>
- <div class="row"><div><label>Откуда везём</label><select id="exchangeFrom"></select></div><div><label>Куда везём</label><select id="exchangeTo"></select></div></div>
- <div class="row"><div id="exchangeSourceTypeWrap" style="display:none"><label>Материал на стартовом посту</label><select id="exchangeSourceType"><option value="archeum">Археум</option><option value="stone">Камень</option></select></div><div><label>Качество</label><select id="exchangeTier"><option value="standard">Стандартное</option><option value="fine">Тонкое (Fine)</option><option value="superior">Превосходное (Superior)</option></select></div><div><label>Количество торговых товаров</label><input id="exchangeQty" type="number" min="1" step="1" value="1"></div></div>
- <div class="row"><div><label>Количество повозок</label><input id="exchangeWagons" type="number" min="1" step="1" value="1"></div></div>
- <div id="exchangeResult" class="trade-result"></div>
-</div>
-<div class="panel">
+<div class="panel hidden" data-trade-pane="posts">
  <h2>Как работает торговля</h2>
  <ul style="padding-left:20px;line-height:1.55">
   <li>Сначала выбери конкретный груз на стартовом посту. Его карточка показывает список пунктов назначения и тип награды: золото, материалы, саженцы или предметы.</li>
@@ -353,13 +498,14 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
   <h2>Хроники мира</h2>
   <p class="muted">Справочник предметов и материалов ArcheAge Chronicles. Ищи по русскому или английскому названию и отбирай предметы по категории.</p>
   <div class="row"><div><label>Поиск предмета</label><input id="chronicleSearch" type="search" placeholder="Например: железная руда, Wolf Fang…"></div><div><label>Категория предметов</label><select id="chronicleCategory"><option value="all">Все категории</option></select></div></div>
+  <label for="chronicleSourceFilter">Источник получения</label><select id="chronicleSourceFilter"><option value="all">Все предметы</option><option value="known">Есть источник или рецепт</option><option value="unknown">Требуют проверки</option></select>
   <div id="chroniclesStatus" class="notice">Загружаем предметы из каталога…</div>
   <div id="chronicleList" class="chronicle-list"><div class="empty">Справочник загружается…</div></div>
  </div>
  <div class="panel">
   <h3>О полноте справочника</h3>
-  <p class="muted" style="font-size:12px">В локальном каталоге сейчас 368 предметов и 253 рецепта. Это всё ещё не полный игровой справочник: RaidDex показывает около 2 125 предметов и 333 рецепта. Следующий этап — импортировать недостающие записи партиями, сверяя названия, составы, редкость и источники добычи. Неизвестные места и ингредиенты будут отмечаться отдельно, а не додумываться.</p>
-  <div class="actions"><a class="btn" href="https://archeagedb.cc/database/" target="_blank" rel="noopener noreferrer">Открыть внешний справочник предметов ↗</a></div>
+  <p class="muted" style="font-size:12px">Справочник обновляется партиями. Если карточка отмечена как требующая проверки, точное место добычи или рецепт ещё не сверены. Неизвестные данные не заменяются догадками.</p>
+  <div class="actions"><a class="btn" href="https://raiddex.com/en/archeage-chronicles/items" target="_blank" rel="noopener noreferrer">Открыть внешний справочник предметов ↗</a></div>
  </div>
 </section>
 <section id="stones" class="view hidden">
@@ -393,6 +539,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#111920ee;border-top:1p
 </main>
 <footer>Фанатский помощник • Неофициальный проект сообщества</footer>
 
+<script src="i18n.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let socketStoneData=null,expandedSocketStoneId=null;
@@ -400,7 +547,24 @@ if(window.AndroidBridge?.checkForUpdate){$("appUpdatePanel").classList.remove("h
 const AAC_ADMIN_BUILD=!!window.AndroidBridge?.isAdminBuild?.();
 const recipeAdminPanel=$("recipeAdminPanel");
 if(recipeAdminPanel)recipeAdminPanel.classList.toggle("hidden",!AAC_ADMIN_BUILD);
-document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;e.preventDefault();const id=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));if(id==="news")loadNews();if(id==="trade")initTrade();if(id==="classes")renderClasses();if(id==="chronicles")renderChronicles();if(id==="stones")loadSocketStones();});
+const navTitles={home:"Главная",stock:"Склад",calc:"Крафт",recipes:"Рецепты",temper:"Заточка",stones:"Камни",profile:"Мой персонаж",classes:"Классы",raids:"Рейды",chronicles:"Хроники",trade:"Торговля",news:"Новости",patch:"Обновление"};
+const navMedia=window.matchMedia("(min-width:900px)");
+function setMenu(open,restore=false){
+ if(navMedia.matches)open=false;
+ $("appNav").classList.toggle("open",open);$("navBackdrop").classList.toggle("hidden",!open);
+ document.body.classList.toggle("nav-open",open);$("navToggle").setAttribute("aria-expanded",String(open));$("navToggle").setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");
+ $("appNav").inert=!navMedia.matches&&!open;$("appMain").inert=open;
+ if(open)$("navClose").focus();else if(restore&&!navMedia.matches)$("navToggle").focus();
+}
+$("navToggle").onclick=()=>setMenu(!$("appNav").classList.contains("open"),true);
+$("navClose").onclick=$("navBackdrop").onclick=()=>setMenu(false,true);
+navMedia.addEventListener("change",()=>setMenu(false));setMenu(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("appNav").classList.contains("open"))setMenu(false,true)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;e.preventDefault();const id=b.dataset.tab;
+ document.querySelectorAll("#appNav [data-tab]").forEach(x=>{x.classList.toggle("active",x.dataset.tab===id);if(x.dataset.tab===id)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));const navButton=$("appNav").querySelector('[data-tab="'+id+'"]');$("currentSection").textContent=navTitles[id]||b.textContent.trim();setMenu(false,true);window.scrollTo(0,0);
+ if(id==="home"){loadNews();renderRaids()}if(id==="raids")renderRaids();if(id==="news")loadNews();if(id==="trade")initTrade();if(id==="classes")renderClasses();if(id==="chronicles")renderChronicles();if(id==="stones")loadSocketStones();if(id==="stock")renderStock();
+});
 const TRADE_POSTS=[
  {id:"seaglass",name:"Гавань Стеклянного моря",en:"Seaglass Harbor",region:"Алмазные берега",company:"Братство Синей Соли",companyEn:"Bluesalt Brotherhood",pays:"Древесина",goods:"Товар Братства Синей Соли (Bluesalt Brotherhood Trade Goods); мешок очищенного ячменя (Refined Barley Sack); торговые товары из стандартной, тонкой и превосходной древесины (Standard / Fine / Superior Lumber Trade Goods); кейс наследия старого гладиатора (Old Gladiator’s Legacy Case); кейс молота Шатигона (Shatigon’s Hammer Case); сундук заряженной молнии (Charged Lightning Chest); коробка приправ Михелана (Michelan’s Gourmet Seasoning Box); связка натурального грубого меха (Natural Crude Fur Bundle); связка переработанной ткани (Recycled Cloth Bundle); сверкающий набор камней закалки оружия (Brilliant Weapon Tempering Stone Bundle)"},
  {id:"watcher",name:"Торговый пост Наблюдателей",en:"Watcher's Trading Post",region:"Алмазные берега",company:"Братство Синей Соли",companyEn:"Bluesalt Brotherhood",pays:"Добавки",goods:"Ящик трав Алмазных берегов (Diamond Shores Herb Box); торговые товары из стандартных, тонких и превосходных добавок (Standard / Fine / Superior Additive Trade Goods); кейс брони Авангарда (Vanguard Armor Case); сундук закалённых железных пластин (Tempered Iron Plating Chest); ящик знаков батальона леопардов (Captured Leopard Battalion Mark Crate); ящик очищенных от ржавчины компасов (Rust-Cleaned Compass Crate); набор слабых камней закалки оружия (Faint Weapon Tempering Stone Bundle)"},
@@ -428,16 +592,15 @@ function tradePost(id){return TRADE_POSTS.find(p=>p.id===id)}
 function initTrade(){
  if(!tradeInitialized){
   const options=TRADE_POSTS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join("");
-  ["tradeFrom","tradeTo","exchangeFrom","exchangeTo","tradeRewardTo"].forEach(id=>$(id).innerHTML=options);
-  $("tradeFrom").value="seaglass";$("tradeTo").value="shadowpath";$("exchangeFrom").value="seaglass";$("exchangeTo").value="stargazer";$("tradeRewardCargo").value="bluesalt";$("tradeRewardTo").value="watcher";
+  ["tradeFrom","tradeTo","tradeRewardTo"].forEach(id=>$(id).innerHTML=options);
+  $("tradeFrom").value="seaglass";$("tradeTo").value="shadowpath";$("tradeRewardCargo").value="bluesalt";$("tradeRewardTo").value="watcher";
   $("tradePosts").innerHTML=TRADE_POSTS.map(p=>'<button type="button" class="trade-post" data-trade-post="'+p.id+'"><strong>'+esc(p.name)+'</strong><span>'+esc(p.region)+'</span><small>За материальные торговые товары выдаёт: '+esc(p.pays)+'</small><span class="trade-post-hint">Нажми, чтобы открыть описание ниже</span></button>').join("")+$("tradePostDetail").outerHTML;
   $("tradePosts").onclick=e=>{const b=e.target.closest("[data-trade-post]");if(b)renderTradePost(b.dataset.tradePost)};
   ["tradeFrom","tradeTo","tradeQty","tradeIngredientCost","tradeWagons"].forEach(id=>$(id).addEventListener("input",renderTradeRoute));
   ["tradeFrom","tradeTo"].forEach(id=>$(id).onchange=renderTradeRoute);
   ["tradeRewardCargo","tradeRewardTo","tradeRewardQty","tradeRewardWagons"].forEach(id=>$(id).addEventListener("input",renderTradeReward));
   ["tradeRewardCargo","tradeRewardTo"].forEach(id=>$(id).addEventListener("change",renderTradeReward));
-  ["exchangeFrom","exchangeTo","exchangeTier","exchangeQty","exchangeWagons","exchangeSourceType"].forEach(id=>$(id).addEventListener("input",renderExchange));
-  ["exchangeFrom","exchangeTo","exchangeTier","exchangeSourceType"].forEach(id=>$(id).addEventListener("change",renderExchange));
+  initBarter();
   tradeInitialized=true;renderTradePost("seaglass");renderTradeBestRoutes();
  }
  renderTradeRoute();renderExchange();renderTradeReward();
@@ -488,52 +651,157 @@ function renderTradeReward(){
   const payout=reward*qty,net=payout-purchase-wagon;
   $("tradeRewardResult").innerHTML='<span class="pill">Награда золотом</span><div class="trade-gold">'+payout.toLocaleString("ru-RU")+' золота</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена груза ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок ('+wagons+' шт.)</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><div class="trade-gold '+(net>=0?"good":"bad")+'">Остаток после покупки и аренды: '+net.toLocaleString("ru-RU")+' зол.</div><p class="trade-reward-note">'+esc(cargo.note)+' Остаток не учитывает дополнительные расходы и возможные изменения цен в игре.</p>';
  }else{
-  const outputs=String(reward).replace(/^(d+)/,m=>String(Number(m)*qty));
+  const outputs=String(reward).replace(/^(\d+)/,m=>String(Number(m)*qty));
   $("tradeRewardResult").innerHTML='<span class="pill">Награда предметами · без золотой выплаты</span><div class="trade-gold">'+esc(outputs)+'</div><strong>'+esc(cargo.name)+'</strong><p>'+esc(from.name)+' → '+esc(dest.name)+'</p><div class="trade-stats"><div><small>Цена грузов ('+qty+' × '+cargo.buyCost.toLocaleString("ru-RU")+' зол.)</small><b>'+purchase.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол.</b></div></div><p class="trade-reward-note">'+esc(cargo.note)+' Это награда саженцами, а не золотом. Проверь итоговое количество в окне продажи: игровые значения могут изменяться.</p>';
  }
 }
+// Reference material exchange rates. Route payout is determined by the specific cargo,
+// not just the destination. Data: RaidDex trade-good packing and payout records.
+const BARTER_MATERIALS={
+ lumber:{label:"Пиломатериалы",en:"Lumber",post:"seaglass",names:["Стандартный пиломатериал","Качественный пиломатериал","Высший пиломатериал"]},
+ additive:{label:"Добавки",en:"Additive",post:"watcher",names:["Стандартная добавка","Качественная добавка","Высшая добавка"]},
+ ingot:{label:"Слитки",en:"Ingot",post:"waterdrift",names:["Стандартный слиток","Качественный слиток","Высший слиток"]},
+ leather:{label:"Кожа",en:"Leather",post:"jubilant",names:["Стандартная кожа","Качественная кожа","Высшая кожа"]},
+ textile:{label:"Ткань",en:"Textile",post:"stargazer",names:["Стандартная ткань","Качественная ткань","Высшая ткань"]},
+ archeum:{label:"Археум",en:"Archeum",post:"shadowpath",names:["Стандартный археум","Качественный археум","Высший археум"]},
+ stone:{label:"Камень",en:"Stone",post:"shadowpath",names:["Стандартный камень","Качественный камень","Высший камень"]}
+};
+const BARTER_TARGETS={
+ lumber:["additive","ingot","leather","textile","archeum"],
+ additive:["lumber","ingot","leather","textile","stone"],
+ ingot:["lumber","additive","leather","textile","archeum"],
+ leather:["lumber","additive","ingot","textile","stone"],
+ textile:["lumber","additive","ingot","leather","stone"],
+ archeum:["lumber","additive","ingot","leather","textile"],
+ stone:["lumber","additive","ingot","leather","textile"]
+};
+const BARTER_TIERS={standard:{quality:1,original:"Standard",units:9,fee:80,weight:2},fine:{quality:2,original:"Fine",units:3,fee:200,weight:3},superior:{quality:3,original:"Superior",units:1,fee:1000,weight:4}};
+function barterItem(material,tier){
+ const m=BARTER_MATERIALS[material],t=BARTER_TIERS[tier];if(!m||!t)return null;
+ return {name:m.names[t.quality-1],originalName:t.original+" "+m.en,quality:t.quality,post:m.post};
+}
+function barterSources(want){return Object.keys(BARTER_TARGETS).filter(k=>BARTER_TARGETS[k].includes(want))}
+function calculateBarter(give,want,tier,mode,amount,capacity){
+ const t=BARTER_TIERS[tier],source=barterItem(give,tier),target=barterItem(want,tier);
+ if(!t||!source||!target||!BARTER_TARGETS[give]?.includes(want)||!["give","want"].includes(mode)||!Number.isSafeInteger(amount)||amount<0||amount>1000000||!Number.isInteger(capacity)||capacity<1||capacity>7)return null;
+ const packs=mode==="give"?Math.floor(amount/t.units):Math.ceil(amount/t.units);
+ const required=packs*t.units,received=packs*t.units,wagons=Math.ceil(packs/capacity);
+ const cargo=(give==="archeum"&&tier==="fine"?"Uncommon":t.original)+" "+BARTER_MATERIALS[give].en+" Trade Goods";
+ return {source,target,cargo,unit:t.units,weight:t.weight,packs,required,received,certificates:packs,packing:packs*t.fee,certificateCost:packs*20,wagons,wagonCost:wagons*100,total:packs*(t.fee+20)+wagons*100,remainder:mode==="give"?amount-required:received-amount,sourceUrl:"https://raiddex.com/en/archeage-chronicles/trade-goods/"+cargo.toLowerCase().replaceAll(" ","-")};
+}
+let barterMode="give",barterQuickPacks=null;
+function barterUnitsForPacks(tier,packs){
+ const t=BARTER_TIERS[tier];return t&&Number.isInteger(packs)&&packs>=1&&packs<=7?packs*t.units:null;
+}
+function setBarterQuickPacks(packs){
+ const amount=barterUnitsForPacks($("barterTier").value,packs);if(amount===null)return;
+ barterQuickPacks=packs;$("barterQuantity").value=String(amount);$("barterCapacity").value="7";
+ updateBarterQuickButtons();renderExchange();
+}
+function updateBarterQuickButtons(){
+ document.querySelectorAll("[data-barter-packs]").forEach(b=>{const on=Number(b.dataset.barterPacks)===barterQuickPacks;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
+}
+function clearBarterQuickPacks(){barterQuickPacks=null;updateBarterQuickButtons()}
+
+function renderBarterSelect(el,allowed,preferred){
+ const value=allowed.includes(preferred)?preferred:allowed[0];
+ el.innerHTML=allowed.map(id=>'<option value="'+id+'">'+esc(BARTER_MATERIALS[id].label)+'</option>').join("");
+ el.value=value;
+}
+function syncBarterSelectors(){
+ const g=$("barterGive"),w=$("barterWant"),all=Object.keys(BARTER_MATERIALS);
+ const oldGive=g.value||"lumber",oldWant=w.value||"ingot";
+ if(barterMode==="give"){
+  renderBarterSelect(g,all,oldGive);renderBarterSelect(w,BARTER_TARGETS[g.value],oldWant);
+ }else{
+  renderBarterSelect(w,all,oldWant);renderBarterSelect(g,barterSources(w.value),oldGive);
+ }
+ $("barterPicker").classList.toggle("reverse",barterMode==="want");
+ $("barterQuantityLabel").textContent=barterMode==="give"?"Сколько материала есть":"Сколько материала нужно получить";
+ $("barterUseStock").classList.toggle("hidden",barterMode!=="give");
+}
+function getBarterStock(item){
+ const match=stockEntries().get(stockIdentity({...item,unit:"шт."}));return Math.max(0,Number(match?.qty)||0);
+}
+function setBarterMode(mode){
+ if(!["give","want"].includes(mode))return;
+ barterMode=mode;document.querySelectorAll("[data-barter-mode]").forEach(b=>{const on=b.dataset.barterMode===mode;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});
+ syncBarterSelectors();renderExchange();
+}
 function renderExchange(){
- const from=$("exchangeFrom").value,to=$("exchangeTo").value,tier=$("exchangeTier").value,qty=Math.max(1,Math.floor(Number($("exchangeQty").value)||1));
- const cfg={standard:{units:9,fee:80,label:"Стандартный"},fine:{units:3,fee:200,label:"Тонкий"},superior:{units:1,fee:1000,label:"Превосходный"}};
- const materialNames={lumber:"древесина",additive:"добавка",ingot:"слиток",leather:"кожа",textile:"текстиль",stone:"камень",archeum:"археум"};
- const routes={
-  seaglass:{watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
-  watcher:{seaglass:"lumber",waterdrift:"ingot",jubilant:"leather",stargazer:"textile",shadowpath:"stone"},
-  waterdrift:{seaglass:"lumber",watcher:"additive",jubilant:"leather",stargazer:"textile",shadowpath:"archeum"},
-  jubilant:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",stargazer:"textile",shadowpath:"stone"},
-  stargazer:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",shadowpath:"stone"},
-  shadowpath:{seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}
- };
- const isShadowpath=from==="shadowpath";
- $("exchangeSourceTypeWrap").style.display=isShadowpath?"block":"none";
- const sourceType=isShadowpath?$("exchangeSourceType").value:"";
- const sourceMaterial=isShadowpath?sourceType:({seaglass:"lumber",watcher:"additive",waterdrift:"ingot",jubilant:"leather",stargazer:"textile"}[from]||"");
- $("exchangeTier").querySelector('option[value="fine"]').textContent=isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":"Тонкий (Fine)";
- if(from===to){$("exchangeResult").innerHTML='<div class="empty">Для обмена выбери две разные точки.</div>';return}
- const target=routes[from]?.[to];
- if(!target){$("exchangeResult").innerHTML='<div class="empty">Для этой пары постов нет подтверждённого маршрута обмена.</div>';return}
- const c=cfg[tier],a=tradePost(from),b=tradePost(to),cert=qty*20,wagons=Math.max(1,Math.floor(Number($("exchangeWagons").value)||1)),wagon=100*wagons,total=c.fee*qty+cert+wagon;
- const sourceLabel=materialNames[sourceMaterial],targetLabel=materialNames[target],outputQty=qty*c.units;
- const sourceTierLabel=tier==="fine"&&isShadowpath&&sourceType==="archeum"?"Необычный (Uncommon)":c.label;
- const outputTierLabel=c.label,qualityName=tier==="standard"?"Стандартное":tier==="fine"?"Тонкое":"Превосходное";
- $("exchangeResult").innerHTML='<div class="trade-result"><span class="pill">Подтверждённый обмен материалами</span><div class="trade-gold">'+outputQty.toLocaleString("ru-RU")+' ед.</div><strong>На выходе: '+outputQty.toLocaleString("ru-RU")+' ед. материала «'+esc(targetLabel)+'» · качество: '+esc(qualityName.toLowerCase())+'</strong><p>'+esc(a.name)+' → '+esc(b.name)+'</p><p>Торговый товар: '+esc(sourceTierLabel)+' материал «'+esc(sourceLabel)+'» · результат: '+esc(outputTierLabel)+' материал «'+esc(targetLabel)+'»</p><div class="trade-stats"><div><small>Торговых товаров</small><b>'+qty+'</b></div><div><small>Материал на выходе</small><b>'+outputQty.toLocaleString("ru-RU")+' ед.</b></div><div><small>Упаковка</small><b>'+(c.fee*qty).toLocaleString("ru-RU")+' зол.</b></div><div><small>Сертификаты</small><b>'+cert.toLocaleString("ru-RU")+' зол.</b></div><div><small>Аренда повозок</small><b>'+wagon.toLocaleString("ru-RU")+' зол. · '+wagons+' шт.</b></div><div><small>Фиксированные расходы</small><b>'+total.toLocaleString("ru-RU")+' зол.</b></div></div><p class="muted" style="font-size:11px">Норма на один торговый товар: 9 стандартных, 3 тонких/необычных или 1 превосходный материал. Суммы и типы материалов взяты из таблиц маршрутов RaidDex; стоимость исходных материалов и возможные дополнительные расходы не включены. Проверь актуальность рецепта в игре перед упаковкой.</p></div>';
+ const give=$("barterGive").value,want=$("barterWant").value,tier=$("barterTier").value,raw=$("barterQuantity").value;
+ const value=raw===""?NaN:Number(raw),capacity=Number($("barterCapacity").value),result=$("exchangeResult"),r=calculateBarter(give,want,tier,barterMode,value,capacity);
+ if(!r){result.innerHTML='<div class="empty">Введи целое количество материала от 0 до 1 000 000.</div>';$("barterAlternatives").innerHTML="";return}
+ const fmt=n=>n.toLocaleString(window.AAC_I18N?.locale||"ru-RU"),loc=s=>esc(s);
+ const from=tradePost(r.source.post),to=tradePost(r.target.post),owned=getBarterStock(r.source);
+ const certItem={name:"Чистый торговый сертификат",originalName:"Blank Trade Certificate",quality:null},certOwned=getBarterStock(certItem);
+ const stockMissing=Math.max(0,r.required-owned),certMissing=Math.max(0,r.certificates-certOwned);
+ const stockLine=(have,missing)=>'<small class="muted"><span>На складе</span>: <b>'+fmt(have)+'</b> · <span>Не хватает</span>: <b class="'+(missing?"bad":"good")+'">'+fmt(missing)+'</b></small>';
+ const resource=(item,qty,heading,stock="")=>'<div class="barter-resource"><span class="muted">'+heading+'</span><div class="barter-resource-main">'+itemIcon(item.name,item.originalName)+'<div><strong>'+loc(item.name)+'</strong><small class="muted">'+loc(item.originalName)+'</small></div></div><b class="barter-quantity">'+fmt(qty)+'</b>'+stock+'</div>';
+ const stat=(label,value,extra='')=>'<div><small>'+label+'</small><b>'+value+'</b>'+extra+'</div>';
+ const emptyNotice=r.packs===0?'<p class="notice"><span>Для одного груза нужно материала:</span> <b>'+r.unit+'</b>. <span>Увеличь количество, чтобы выполнить обмен.</span></p>':"";
+ const extra=r.remainder?'<p class="barter-note"><span>'+(barterMode==="give"?"Останется исходного материала":"Получишь сверх цели")+'</span>: <b>'+fmt(r.remainder)+'</b></p>':"";
+ result.innerHTML='<div class="barter-route"><div><small>Пост отправления</small><strong>'+loc(from.name)+'</strong><small>'+loc(from.en)+'</small></div><span class="barter-arrow" aria-hidden="true">→</span><div><small>Пост назначения</small><strong>'+loc(to.name)+'</strong><small>'+loc(to.en)+'</small></div></div>'
+ +'<div class="barter-exchange barter-quality-'+tier+'">'+resource(r.source,r.required,"Нужно вложить",stockLine(owned,stockMissing))+'<span class="barter-arrow" aria-hidden="true">→</span>'+resource(r.target,r.received,"Получишь при базовом обмене")+'</div>'
+ +emptyNotice+extra+'<div class="barter-cargo"><small>Название груза в справочнике</small><strong data-i18n-ignore>'+loc(r.cargo)+'</strong><div><span>За 1 груз</span>: <b>'+r.unit+' → '+r.unit+'</b></div></div>'
+ +'<h3>Подготовить к поездке</h3><div class="trade-stats barter-stats">'+stat("Торговых грузов",fmt(r.packs))+stat("Чистые торговые сертификаты",fmt(r.certificates),stockLine(certOwned,certMissing))+stat("Упаковка",fmt(r.packing))+stat("Стоимость сертификатов",fmt(r.certificateCost))+stat("Поездок по вместимости",fmt(r.wagons))+stat("Аренда повозок",fmt(r.wagonCost))+'</div>'
+ +'<div class="barter-total"><span>Расходы золотом</span><strong>'+fmt(r.total)+' <span>зол.</span></strong></div>'
+ +'<p class="muted">Расчёт включает покупку всех сертификатов, упаковку и аренду. Цена самих материалов не включена. Вместимость указана тобой; проверь фактическую загрузку в игре.</p>'
+ +(r.wagons>3?'<p class="notice">Больше трёх поездок: проверь остаток разрешений и при необходимости раздели доставку по дням или каналам.</p>':"")
+ +'<p class="muted">Склад показан для сравнения; расчёт ничего не списывает. Результат справочный: перед продажей сверяй предложение в игре.</p>';
+ $("barterSource").href=r.sourceUrl;
+ const alternatives=barterMode==="give"?BARTER_TARGETS[give].map(k=>[give,k]):barterSources(want).map(k=>[k,want]);
+ $("barterAlternatives").innerHTML='<div class="barter-alternatives">'+alternatives.map(([g,w])=>{
+  const a=barterItem(g,tier),b=barterItem(w,tier);
+  const x=barterMode==="give"?b:a;
+  return '<button type="button" class="barter-alternative'+(g===give&&w===want?' active':'')+'" data-barter-give="'+g+'" data-barter-want="'+w+'"><b>'+loc(x.name)+'</b><small>'+loc(tradePost(x.post).name)+'</small><span>'+r.unit+' → '+r.unit+'</span></button>';
+ }).join("")+'</div>';
+}
+function setTradePane(id){
+ document.querySelectorAll("[data-trade-pane]").forEach(p=>p.classList.toggle("hidden",p.dataset.tradePane!==id));
+ document.querySelectorAll("[data-trade-tab]").forEach(b=>{const active=b.dataset.tradeTab===id;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
+ if(id==="barter")renderExchange();
+}
+function initBarter(){
+ document.querySelectorAll("[data-trade-tab]").forEach(b=>b.onclick=()=>setTradePane(b.dataset.tradeTab));
+ document.querySelectorAll("[data-barter-mode]").forEach(b=>b.onclick=()=>setBarterMode(b.dataset.barterMode));
+ for(const id of ["barterGive","barterWant"]){$(id).onchange=()=>{syncBarterSelectors();renderExchange()}}
+ document.querySelectorAll("[data-barter-packs]").forEach(b=>b.onclick=()=>setBarterQuickPacks(Number(b.dataset.barterPacks)));
+ const tierChanged=()=>{if(barterQuickPacks!==null)$("barterQuantity").value=String(barterUnitsForPacks($("barterTier").value,barterQuickPacks));renderExchange()};
+ for(const event of ["input","change"]){$("barterTier").addEventListener(event,tierChanged);for(const id of ["barterCapacity","barterQuantity"])$(id).addEventListener(event,()=>{clearBarterQuickPacks();renderExchange()})}
+ $("barterUseStock").onclick=()=>{clearBarterQuickPacks();const item=barterItem($("barterGive").value,$("barterTier").value);$("barterQuantity").value=String(Math.min(1000000,Math.floor(getBarterStock(item))));renderExchange()};
+ $("barterAlternatives").onclick=e=>{const b=e.target.closest("[data-barter-give]");if(!b)return;$("barterGive").value=b.dataset.barterGive;$("barterWant").value=b.dataset.barterWant;syncBarterSelectors();renderExchange()};
+ syncBarterSelectors();
 }
 let newsItems=[];
-let newsLoaded=false;
+let newsLoaded=false,newsLoading=false,newsFetchedAt="";
+function renderHomeNews(){
+ const list=$("homeNewsList"),status=$("homeNewsStatus");if(!list||!status)return;
+ // The home overview shows the newest original announcements, without duplicate manual translations.
+ const sorted=[...newsItems].sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0));
+ const original=sorted.filter(n=>!String(n.id||"").startsWith("aac-manual-"));
+ const picks=(original.length?original:sorted).slice(0,4);
+ const titles={"[CEO Letter] To Our Pioneers":"Письмо руководителя XLGAMES: будущее ArcheAge Chronicles","Scheduled Maintenance Completed":"Технические работы завершены","Scheduled Maintenance Notice":"Объявление о плановых технических работах","[Event] Karshid, Tyrant of the Ruins Server First Kill Event Winners":"Объявлены победители события первого убийства Каршида"};
+ status.textContent=newsFetchedAt?"Steam · XLGAMES · архив "+new Date(newsFetchedAt).toLocaleDateString(globalThis.AAC_I18N?.locale||"ru-RU"):"Steam · XLGAMES";
+ list.innerHTML=picks.length?picks.map(n=>'<a class="home-news-row" href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer"><span class="home-news-date">'+esc(Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString(globalThis.AAC_I18N?.locale||"ru-RU"):"Дата неизвестна")+'</span><strong>'+esc((globalThis.AAC_I18N?.locale||'ru')==='ru'&&Object.hasOwn(titles,n.title)?titles[n.title]:n.title)+'</strong><span class="home-news-open">Читать публикацию ↗</span></a>').join(""):'<p class="muted">В архиве пока нет публикаций.</p>';
+}
+
 function safeNewsUrl(value){
  try{const url=new URL(String(value||""));return url.protocol==="https:"?url.href:"#"}
  catch(_){return "#"}
 }
 function renderNews(){
  const query=($("newsSearch")?.value||"").trim().toLocaleLowerCase("ru");
- const filtered=newsItems.filter(n=>String(n.title||"").toLocaleLowerCase("ru").includes(query));
+ const lang=globalThis.AAC_I18N?.locale||"ru";const filtered=newsItems.filter(n=>(lang==="ru"||!String(n.id||"").startsWith("aac-manual-"))&&String(n.title||"").toLocaleLowerCase(lang).includes(query));
  $("newsList").innerHTML=filtered.length?filtered.map(n=>{
-  const date=Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString("ru-RU"):"Дата неизвестна";
+  const date=Number.isFinite(Date.parse(n.publishedAt))?new Date(n.publishedAt).toLocaleDateString(globalThis.AAC_I18N?.locale||"ru-RU"):"Дата неизвестна";
   return '<article class="news-card"><div class="news-meta"><span>'+esc(date)+'</span><span>'+esc(n.source||"Steam · XLGAMES")+'</span></div><h3>'+esc(n.title)+'</h3><a href="'+esc(safeNewsUrl(n.url))+'" target="_blank" rel="noopener noreferrer">Открыть оригинальную публикацию ↗</a></article>';
  }).join(""):'<div class="empty">По этому запросу новости не найдены.</div>';
 }
 async function loadNews(force=false){
- if(newsLoaded&&!force){renderNews();return}
+ if(newsLoading)return;
+ if(newsLoaded&&!force){renderNews();renderHomeNews();return}
+ newsLoading=true;
  $("newsStatus").textContent="Проверяем архив официальных объявлений…";
  $("newsList").innerHTML='<div class="empty">Загружаем публикации…</div>';
  try{
@@ -545,14 +813,17 @@ async function loadNews(force=false){
    if(!response)throw new Error("News archive unavailable");
   const archive=await response.json();
   newsItems=Array.isArray(archive.items)?archive.items:[];
-  newsLoaded=true;renderNews();
+  newsLoaded=true;newsFetchedAt=archive.fetchedAt||"";renderNews();renderHomeNews();
   const updated=archive.fetchedAt?new Date(archive.fetchedAt).toLocaleString("ru-RU"):"ещё не запускалось";
   $("newsStatus").textContent=newsItems.length+" публикаций в архиве · последнее обновление: "+updated+". Архив хранит только сведения и ссылки на официальные публикации.";
  }catch(error){
   $("newsStatus").textContent="Не удалось загрузить архив. Проверь подключение к интернету и попробуй ещё раз.";
   $("newsList").innerHTML='<div class="empty">Архив временно недоступен.</div>';
+  $("homeNewsStatus").textContent="Новости временно недоступны.";
+  $("homeNewsList").innerHTML='<button type="button" class="secondary" id="homeNewsRetry">Повторить загрузку</button>';
+  $("homeNewsRetry").onclick=()=>loadNews(true);
   console.warn("News archive load failed",error);
- }
+ }finally{newsLoading=false}
 }
 $("refreshNews").onclick=()=>loadNews(true);
 $("newsSearch").oninput=renderNews;
@@ -560,6 +831,7 @@ const CATS=["Металлы и руды","Камни и кристаллы","А�
 const Q=["Обычный","Стандартный","Качественный","Превосходный","Легендарный"];
 const QCLS=["q0","q1","q2","q3"];
 let data=(()=>{try{const v=JSON.parse(localStorage.getItem("aac_data")||'{"stock":[],"recipes":[]}');return v&&Array.isArray(v.stock)&&Array.isArray(v.recipes)?{...v,items:Array.isArray(v.items)?v.items:[]}:{stock:[],recipes:[],items:[]}}catch(e){console.warn("Повреждённые локальные данные AAC; запущено пустое хранилище",e);return {stock:[],recipes:[]}}})();
+window.AAC_I18N?.setCatalog(data.items||[],data.recipes||[]);
 let draft=[];
 let classCatalog=[],expandedClassId="warrior",expandedChronicleIndex=-1;
 function save(){localStorage.setItem("aac_data",JSON.stringify(data));renderStock();renderRecipes();fillRecipeSelect()}
@@ -569,22 +841,94 @@ function fillSelect(id,arr){$(id).innerHTML=arr.map((x,i)=>`<option value="${i}"
 ["sQuality","rQuality","iQuality"].forEach(id=>$(id).insertAdjacentHTML("afterbegin",'<option value="none">Не применяется</option>'));
 ["sQuality","rQuality","iQuality"].forEach(id=>$(id).value="0");
 function readQuality(id){return $(id).value==="none"?null:Number($(id).value)}
-function key(n,q,u){return [n.trim().toLowerCase(),q,u].join("|")}
+function key(n,q,u){return [String(n).trim().toLowerCase(),q??null,u||"шт."].join("|")}
+// Inventory model: match canonical item identity and keep quality/unit separate.
+function stockIdentity(record){
+ const name=String(record.name||"");
+ const match=itemMeta(name,record.originalName);
+ const ingredient=match||record.originalName?null:(data.recipes||[]).flatMap(r=>r.ingredients||[]).find(i=>i.name===name||i.originalName===name);
+ return key(match?.originalName||record.originalName||ingredient?.originalName||name,record.quality??null,record.unit||"шт.");
+}
+function stockEntries(){
+ const rows=new Map();
+ function add(record,owned=false){
+  if(!record?.name)return;
+  const meta=itemMeta(record.name,record.originalName),id=stockIdentity(record);
+  const x=rows.get(id)||{name:meta?.name||record.name,originalName:meta?.originalName||record.originalName||"",category:meta?.category||record.category||"Прочее",quality:record.quality??null,rarity:meta?.rarity||record.rarity||null,unit:record.unit||"шт.",qty:0};
+  if(owned)x.qty+=Number(record.qty)||0;
+  rows.set(id,x);
+ }
+ (data.items||[]).forEach(i=>add({...i,unit:"шт."}));
+ (data.recipes||[]).forEach(r=>{(r.ingredients||[]).forEach(i=>add(i));});
+ (data.stock||[]).forEach(s=>add(s,true));
+ return rows;
+}
+function setStockQuantity(id,meta,quantity){
+ if(!Number.isFinite(quantity)||quantity<0||quantity>1e9)return false;
+ const qty=Math.round(quantity*1000)/1000;
+ data.stock=data.stock.filter(s=>stockIdentity(s)!==id);
+ if(qty>0)data.stock.push({name:meta.name,originalName:meta.originalName||undefined,category:meta.category||"Прочее",quality:meta.quality??null,rarity:meta.rarity||null,unit:meta.unit||"шт.",qty});
+ localStorage.setItem("aac_data",JSON.stringify(data));
+ if($("calcResult"))$("calcResult").innerHTML="";if($("temperResult"))$("temperResult").innerHTML="";
+ return true;
+}
+let stockMode=data.stock.some(s=>s.qty>0)?"owned":"all",stockLimit=80,stockRows=new Map();
+const localizedSearch=(...values)=>window.AAC_I18N?.searchText(...values)||values.join(" ");
+const stockAliases=value=>String(value||"").toLowerCase().replace(/ё/g,"е").replace(/превосходн\S*/g,"высш").replace(/высш\S*/g,"высш");
 function addStock(){
- const name=$("sName").value.trim(), qty=Number($("sQty").value), cat=CATS[+$("sCat").value], unit=$("sUnit").value;let quality=readQuality("sQuality");
- if(!name||!Number.isFinite(qty)||qty<0){alert("Укажи название и корректное количество.");return}
- const meta=itemMeta(name);if(meta&&Object.prototype.hasOwnProperty.call(meta,"quality"))quality=meta.quality;
- let x=data.stock.find(x=>key(x.name,x.quality??null,x.unit)===key(name,quality,unit));
- if(x){x.qty=qty;x.category=cat;x.rarity=(meta&&meta.rarity)||x.rarity||null}else data.stock.push({name,qty,category:cat,quality,rarity:(meta&&meta.rarity)||null,unit});
- $("sQty").value="";save();
+ const name=$("sName").value.trim(),raw=$("sQty").value.trim(),qty=Number(raw),meta=itemMeta(name);
+ if(!name||!raw||!Number.isFinite(qty)||qty<0||qty>1e9){alert("Укажи название и корректное количество.");return}
+ const record={name:meta?.name||name,originalName:meta?.originalName,category:meta?.category||CATS[+$("sCat").value]||"Прочее",quality:meta?.quality??(meta?null:readQuality("sQuality")),rarity:meta?.rarity,unit:$("sUnit").value};
+ if(!setStockQuantity(stockIdentity(record),record,qty))return;
+ $("sQty").value="";$("sName").value="";$("stockSearch").value="";$("stockCategory").value="all";stockMode="owned";stockLimit=80;renderStock();$("stockSaved").textContent="Сохранено";
 }
-$("addStock").onclick=addStock;
+$("sQuality").value="none";$("addStock").onclick=addStock;
 function renderStock(){
- const q=$("stockSearch").value.toLowerCase(),list=data.stock.filter(x=>(x.name+" "+x.category).toLowerCase().includes(q)).sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
- $("stockList").innerHTML=list.length?list.map(x=>{const meta=itemMeta(x.name),rarity=x.rarity||(meta&&meta.rarity)||null;return '<div class="item"><div class="ingredient-heading">'+itemIcon(x.name,meta&&meta.originalName)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(materialInfo(x.quality??null,rarity))+'</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="qty">'+fmt(x.qty)+' '+esc(x.unit)+'</span><button data-delstock="'+encodeURIComponent(key(x.name,x.quality??null,x.unit))+'" class="danger">×</button></div></div>'}).join(""):'<div class="empty">Склад пока пуст. Добавь первый ресурс.</div>';
- document.querySelectorAll("[data-delstock]").forEach(b=>b.onclick=()=>{let k=decodeURIComponent(b.dataset.delstock);data.stock=data.stock.filter(x=>key(x.name,x.quality??null,x.unit)!==k);save()});
+ stockRows=stockEntries();
+ const catSelect=$("stockCategory"),cur=catSelect.value||"all",cats=[...new Set([...stockRows.values()].map(x=>x.category))].sort((a,b)=>a.localeCompare(b,"ru"));
+ catSelect.innerHTML='<option value="all">Все категории</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+ catSelect.value=cats.includes(cur)?cur:"all";
+ $("stockOwned").classList.toggle("active",stockMode==="owned");$("stockAll").classList.toggle("active",stockMode==="all");
+ $("stockOwned").setAttribute("aria-pressed",String(stockMode==="owned"));$("stockAll").setAttribute("aria-pressed",String(stockMode==="all"));
+ const q=stockAliases($("stockSearch").value.trim()),cat=catSelect.value;
+ const list=[...stockRows.entries()].filter(([id,x])=>(stockMode==="all"||q||x.qty>0)&&(cat==="all"||x.category===cat)&&(!q||stockAliases(localizedSearch(x.name,x.originalName,x.category,x.originalName==="Wolf Molar"?"клык волка волчий клык":"")).includes(q))).sort((a,b)=>recipeRarityRank(a[1])-recipeRarityRank(b[1])||a[1].name.localeCompare(b[1].name,"ru"));
+ const owned=[...stockRows.values()].filter(x=>x.qty>0).length;
+ $("stockCount").textContent=owned+" в запасах · "+list.length+" в списке";
+ $("stockMore").classList.toggle("hidden",list.length<=stockLimit);
+ $("stockList").innerHTML=list.length?list.slice(0,stockLimit).map(([id,x])=>{
+  const k=esc(encodeURIComponent(id)),caption=esc(x.name),details=[x.rarity?rarityLabel(x.rarity):"Редкость не указана",x.quality!=null?qualityLabel(x.quality):"",x.category,x.unit==="шт."?"":x.unit].filter(Boolean).join(" · ");
+  return '<div class="stock-row" data-stock-id="'+k+'"><div class="ingredient-heading">'+itemIcon(x.name,x.originalName)+'<div class="stock-copy"><b>'+caption+'</b><small>'+esc(details)+'</small></div></div><div class="stock-qty"><button type="button" data-stock-delta="-1" aria-label="Уменьшить: '+caption+'" '+(x.qty<=0?"disabled":"")+'>−</button><input type="number" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="Количество: '+caption+'" data-stock-qty value="'+esc(x.qty)+'"><button type="button" data-stock-delta="1" aria-label="Увеличить: '+caption+'">+</button></div></div>';
+ }).join(""):'<div class="empty">'+(stockRows.size===0?"Каталог загружается…":stockMode==="owned"&&!q?"Запасов пока нет. Открой «Все материалы», чтобы добавить ресурсы.":"Ничего не найдено. Проверь название или категорию.")+'</div>';
 }
-$("stockSearch").oninput=renderStock;
+function setStockMode(mode){stockMode=mode;stockLimit=80;$("stockSearch").value="";renderStock()}
+$("stockOwned").onclick=()=>setStockMode("owned");$("stockAll").onclick=()=>setStockMode("all");
+$("stockSearch").oninput=$("stockCategory").onchange=()=>{stockLimit=80;renderStock()};
+$("stockMore").onclick=()=>{stockLimit+=80;renderStock()};
+function stockRowChange(row,value){
+ const id=decodeURIComponent(row.dataset.stockId),x=stockRows.get(id);
+ if(!x||!setStockQuantity(id,x,value))return false;
+ x.qty=Math.round(value*1000)/1000;
+ row.querySelector('[data-stock-delta="-1"]').disabled=x.qty<=0;
+ $("stockSaved").textContent="Сохранено";
+ $("stockCount").textContent=[...stockRows.values()].filter(x=>x.qty>0).length+" в запасах";
+ return true;
+}
+$("stockList").addEventListener("input",e=>{
+ if(!e.target.matches("[data-stock-qty]"))return;
+ const val=e.target.value;if(val!=="")stockRowChange(e.target.closest("[data-stock-id]"),Number(val));
+});
+$("stockList").addEventListener("change",e=>{
+ if(!e.target.matches("[data-stock-qty]"))return;
+ const row=e.target.closest("[data-stock-id]"),x=stockRows.get(decodeURIComponent(row.dataset.stockId));
+ if(!x)return;if(e.target.value==="")stockRowChange(row,0);else stockRowChange(row,Number(e.target.value));
+ e.target.value=x.qty;
+});
+$("stockList").addEventListener("click",e=>{
+ const button=e.target.closest("[data-stock-delta]");if(!button)return;
+ const row=button.closest("[data-stock-id]"),x=stockRows.get(decodeURIComponent(row.dataset.stockId));if(!x)return;
+ const qty=Math.min(1e9,Math.max(0,x.qty+Number(button.dataset.stockDelta)));
+ if(stockRowChange(row,qty))row.querySelector("[data-stock-qty]").value=x.qty;
+});
 $("addIngredient").onclick=()=>{
  let name=$("iName").value.trim(),qty=Number($("iQty").value);
  if(!name||!Number.isFinite(qty)||qty<=0){alert("Укажи ингредиент и количество больше нуля.");return}
@@ -618,13 +962,13 @@ async function loadStarterCatalog(){
   let added=0,updated=0;
   data.items=Array.isArray(catalog.items)?catalog.items:[];
   classCatalog=Array.isArray(catalog.classes)?catalog.classes:[];
-  data.stock.forEach(s=>{const m=itemMeta(s.name);if(m&&Object.prototype.hasOwnProperty.call(m,"quality")){s.quality=m.quality;s.rarity=m.rarity||s.rarity||null}});
+  data.stock.forEach(s=>{const m=itemMeta(s.name,s.originalName);if(m&&Object.prototype.hasOwnProperty.call(m,"quality")){s.quality=m.quality;s.rarity=m.rarity||s.rarity||null}});
   catalog.recipes.forEach(r=>{
    const index=data.recipes.findIndex(x=>recipeCatalogKey(x)===recipeCatalogKey(r));
    if(index<0){data.recipes.push({...r,id:crypto.randomUUID()});added++}
    else if(r.originalName){data.recipes[index]={...data.recipes[index],...r,id:data.recipes[index].id};updated++}
   });
-  save();localStorage.setItem("aac_catalog_loaded","2026-12-18-v15");
+  window.AAC_I18N?.setCatalog(data.items,data.recipes);save();localStorage.setItem("aac_catalog_loaded","2027-01-01-v16");
   $("catalogStatus").textContent="Каталог загружен: "+data.recipes.length+" рецептов. Добавлено: "+added+". Обновлено: "+updated+". Русские названия — рабочие переводы; оригиналы показаны ниже.";
   renderRecipes();fillRecipeSelect();renderStock();showCraftRecipe();renderClasses();renderChronicleCategories();renderChronicles();
  }catch(e){$("catalogStatus").textContent="Ошибка загрузки каталога: "+e.message}
@@ -691,6 +1035,110 @@ const CHRONICLE_GATHERING_SOURCES={
  "Sea Mushroom":{node:"Морской грибной коралл (Sea Mushroom Coral)",spots:"482 точки",regions:[["Алмазные берега",302]],yield:"Собирается серпом; основная концентрация точек — Алмазные берега.",tool:"Серп",url:"https://raiddex.com/en/archeage-chronicles/guides/gathering-professions-guide"},
  "Clam (Common)":{node:"Моллюск (Clam)",spots:"66 точек",regions:[["Руины Гилдана",30]],yield:"Редкий узел; собирается без инструмента. В Руинах Гилдана находится крупнейшая известная группа.",tool:"Не требуется",url:"https://raiddex.com/en/archeage-chronicles/guides/gathering-professions-guide"}
 };
+const CHRONICLE_EXTRA_SOURCES={
+  "Wolf Molar": {
+    "node": "Волки",
+    "location": "Алмазные берега (Meadow Wolf, Alpha Wolf), Руины Гилдана (Forest Incisor), Ferrous Ravine (Fierce Wolf).",
+    "yieldText": "Добыча с волков; также награды некоторых торговых перевозок.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/wolf-molar",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Turtle Shell Fragment": {
+    "node": "Аллигаторовые черепахи",
+    "location": "Затерянная рыбацкая деревня (Giant Alligator Turtle); дворец Гилденлорда (Prince of the Ruins); Central Wetlands.",
+    "yieldText": "Добыча с черепах; также торговые маршруты.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/turtle-shell-fragment",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Bear Gallbladder": {
+    "node": "Медведи и полевые боссы",
+    "location": "Алмазные берега (Great Wild Bear); Gloam Ruins, Fell Woods, Central Wetlands.",
+    "yieldText": "Добыча с указанных боссов; некоторые торговые перевозки в пост Наблюдателей.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/bear-gallbladder",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Buffalo Horn": {
+    "node": "Буйволы",
+    "location": "Руины Гилдана и Равнины Астрон, также Mistwind Plateau.",
+    "yieldText": "Добыча с буйволов. Дополнительно — награды некоторых маршрутов в Seaglass Harbor.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/buffalo-horn",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Crocodile Hide": {
+    "node": "Крокодилы",
+    "location": "Алмазные берега (Fierce Crocodile), Руины Гилдана (обычные и голодные крокодилы), Central Wetlands.",
+    "yieldText": "Добыча с крокодилов; также награды ряда перевозок в Jubilant Village.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/crocodile-hide",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Mountain Goat Wool": {
+    "node": "Горные козлы",
+    "location": "Равнины Астрон (34–36 ур.), Руины Гилдана (20 ур.); также Cliffs of Avarice.",
+    "yieldText": "Добыча с козлов; часть торговых грузов в Stargazer тоже даёт шерсть.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/mountain-goat-wool",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Crystalline Ore": {
+    "node": "Аметистовая жила и боссы загробного мира",
+    "location": "Порог загробного мира (Hereafter Threshold). В частности, Голиус и другие боссы уровня 40; сверяй доступность.",
+    "yieldText": "Редкая жила Amethyst Vein; добыча также у боссов указанной области.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/crystalline-ore",
+    "sourceDate": "2026-12-25",
+    "checked": "2027-01-01"
+  },
+  "Star Fragment": {
+    "node": "Звёздный метеорит и боссы загробного мира",
+    "location": "Порог загробного мира (Hereafter Threshold). В частности, Голиус и другие боссы уровня 40; сверяй доступность.",
+    "yieldText": "Объекты Star Meteor (метеорит); добыча также у боссов указанной области.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/star-fragment",
+    "sourceDate": "2026-12-25",
+    "checked": "2027-01-01"
+  },
+  "Blushpetal Branch": {
+    "node": "Дерево Blushpetal и боссы загробного мира",
+    "location": "Порог загробного мира (Hereafter Threshold). В частности, Голиус и другие боссы уровня 40; сверяй доступность.",
+    "yieldText": "Редкое дерево Blushpetal Tree; дополнительно награда Dream Come True и добыча с ряда боссов.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/blushpetal-branch",
+    "sourceDate": "2026-12-25",
+    "checked": "2027-01-01"
+  },
+  "Evening Dewdrop": {
+    "node": "Вечерний колокольчик и боссы загробного мира",
+    "location": "Порог загробного мира (Hereafter Threshold). В частности, Голиус и другие боссы уровня 40; сверяй доступность.",
+    "yieldText": "Сбор у Evening Dew Bellflower; также добыча с боссов.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/evening-dewdrop",
+    "sourceDate": "2026-12-25",
+    "checked": "2027-01-01"
+  },
+  "Goldroot Branch": {
+    "node": "Дерево Goldroot",
+    "location": "Редкое дерево; точную доступную локацию в текущей версии ещё нужно сверить.",
+    "yieldText": "Сбор у Goldroot Tree.",
+    "url": "https://raiddex.com/en/archeage-chronicles/items/goldroot-branch",
+    "sourceDate": "2026-12-17",
+    "checked": "2027-01-01"
+  },
+  "Raw Pelt": {
+    "node": "Волки и медведи",
+    "location": "Зоны с волками и медведями; точные лучшие точки нужно сверить.",
+    "yieldText": "Разделка животных — охотничий нож.",
+    "url": "https://raiddex.com/en/archeage-chronicles/guides/crafting-materials-bone-chips-additive-ingots",
+    "checked": "2027-01-01"
+  },
+  "Bone Chip (Common)": {
+    "node": "Аллигаторовые черепахи и крокодилы",
+    "location": "Скопления черепах и крокодилов; не путать с одноимённым квестовым предметом.",
+    "yieldText": "Разделка животных.",
+    "url": "https://raiddex.com/en/archeage-chronicles/patch-changes",
+    "checked": "2027-01-01"
+  }
+};
 const CHRONICLE_CATEGORY_HINTS={
  "Металлы и руды":"Руда и металлические заготовки для кузнечного дела и других рецептов.",
  "Камни и кристаллы":"Каменные и кристаллические материалы для изготовления и улучшения предметов.",
@@ -731,7 +1179,7 @@ function renderChronicleCategories(){
 function chronicleItemDetail(item){
  const output=(data.recipes||[]).filter(r=>(r.originalName&&r.originalName===item.originalName)||r.name===item.name);
  const used=(data.recipes||[]).filter(r=>(r.ingredients||[]).some(i=>(i.originalName&&i.originalName===item.originalName)||i.name===item.name));
- const source=CHRONICLE_GATHERING_SOURCES[item.originalName]||item.bestSource||null;
+ const source=CHRONICLE_EXTRA_SOURCES[item.originalName]||CHRONICLE_GATHERING_SOURCES[item.originalName]||item.bestSource||null;
  const categoryText=CHRONICLE_CATEGORY_HINTS[item.category]||"Игровой предмет из каталога ArcheAge Chronicles.";
  const recipeText=output.length?'<ul>'+output.slice(0,8).map(r=>'<li>'+esc(r.professionRu||r.profession||"Ремесло")+' · '+esc(recipeStationLabel(r))+' · выход '+Number(r.yieldQty||1)+' шт.</li>').join("")+'</ul>':'<p>В текущей базе нет подтверждённого рецепта изготовления этого предмета.</p>';
  const usedText=used.length?'<p>Используется в рецептах: '+used.slice(0,6).map(r=>esc(r.name)).join(", ")+(used.length>6?" и ещё "+(used.length-6):"")+'.</p>':'<p>Связанные рецепты в текущей базе не найдены.</p>';
@@ -761,20 +1209,24 @@ function chronicleItemDetail(item){
  if(item.disassemblesInto&&item.disassemblesInto.length)facts.push("Разборка: "+item.disassemblesInto.map(x=>x.originalName+" ×"+x.qty).join(", "));
  if(item.statusEffect)facts.push("Эффект: "+item.statusEffect);
  const factsText=facts.length?'<p>'+facts.map(esc).join(" · ")+'</p>':"";
- let sourceText=source?'<div class="chronicle-source"><b>Где добывать в большом количестве</b><p>'+esc(source.node)+' · '+esc(source.spots||"")+' · инструмент: '+esc(source.tool||"указан в источнике")+'</p><p>'+esc(source.yield||"")+'</p>'+(source.regions&&source.regions.length?'<p>Регионы по числу точек: '+(source.regions||[]).map(x=>esc(x[0])+" — "+Number(x[1]).toLocaleString("ru-RU")).join("; ")+'.</p>':'')+'<a href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">Источник и карта точек ↗</a></div>':'<div class="chronicle-source"><b>Где добыть</b><p>Для этого предмета точное место и наиболее выгодная зона добычи пока не подтверждены в локальной базе. Не будем указывать случайную локацию. Можно открыть карточку внешнего справочника и сверить источник.</p><a href="https://raiddex.com/en/archeage-chronicles/items" target="_blank" rel="noopener noreferrer">Открыть базу предметов RaidDex ↗</a></div>';
+ const sourceUrl=typeof source?.url==="string"&&/^https:\/\/raiddex\.com\//.test(source.url)?source.url:"https://raiddex.com/en/archeage-chronicles/items";
+ let sourceText=source?'<div class="chronicle-source"><b>Где добыть</b><p>'+esc(source.node)+(source.spots?' · '+esc(source.spots):'')+(source.tool?' · инструмент: '+esc(source.tool):'')+'</p>'+(source.location?'<p><b>Где искать:</b> '+esc(source.location)+'</p>':'')+'<p>'+esc(source.yieldText||source.yield||"")+'</p>'+(source.regions&&source.regions.length?'<p>Регионы по числу точек: '+(source.regions||[]).map(x=>esc(x[0])+" — "+Number(x[1]).toLocaleString("ru-RU")).join("; ")+'.</p>':'')+(source.checked?'<p class="muted">Справочник RaidDex · проверено '+esc(source.checked)+(source.sourceDate?' · карточка от '+esc(source.sourceDate):'')+'</p>':'')+'<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener noreferrer">Открыть источник, точки и список добычи ↗</a></div>':output.length?'<div class="chronicle-source"><b>Способ получения: крафт</b><p>В каталоге есть рецепт. Другие способы получения ещё не проверены.</p></div>':'<div class="chronicle-source"><b>Где добыть</b><p>Источник добычи пока не подтверждён. Проверь оригинальное название во внешнем справочнике.</p><a href="https://raiddex.com/en/archeage-chronicles/items" target="_blank" rel="noopener noreferrer">Открыть базу предметов RaidDex ↗</a></div>';
+
  return '<div class="chronicle-detail"><p>'+esc(item.description||categoryText)+'</p><p><b>Оригинальное название:</b> '+esc(item.originalName||"не указано")+'</p>'+factsText+'<p><b>Редкость:</b> '+esc(rarityLabel(item.rarity))+' · <b>Уровень материала:</b> '+esc(qualityLabel(item.quality))+'</p>'+sourceText+'<h4>Изготовление</h4>'+recipeText+'<h4>Где используется</h4>'+usedText+'</div>';
 }
 function renderChronicles(){
  const list=$("chronicleList"),status=$("chroniclesStatus");if(!list||!status)return;
  const items=Array.isArray(data.items)?data.items:[],q=($("chronicleSearch")?.value||"").trim().toLowerCase(),cat=$("chronicleCategory")?.value||"all";
- const filtered=items.map((item,index)=>({item,index})).filter(x=>(cat==="all"||x.item.category===cat)&&(!q||[x.item.name,x.item.originalName,x.item.category].join(" ").toLowerCase().includes(q))).sort((a,b)=>recipeRarityRank(a.item)-recipeRarityRank(b.item)||(a.item.name||"").localeCompare(b.item.name||"","ru"));
- status.textContent="Показано "+filtered.length+" из "+items.length+" предметов в текущем каталоге. Выбери запись, чтобы увидеть описание, способы изготовления и подтверждённые места добычи.";
+ const hasSource=item=>!!(CHRONICLE_EXTRA_SOURCES[item.originalName]||CHRONICLE_GATHERING_SOURCES[item.originalName]||item.bestSource||(data.recipes||[]).some(r=>(r.originalName&&r.originalName===item.originalName)||r.name===item.name));
+ const sourceFilter=$("chronicleSourceFilter")?.value||"all",known=items.filter(hasSource).length;
+ const filtered=items.map((item,index)=>({item,index})).filter(x=>(cat==="all"||x.item.category===cat)&&(!q||localizedSearch(x.item.name,x.item.originalName,x.item.category).toLowerCase().includes(q))&&(sourceFilter==="all"||hasSource(x.item)===(sourceFilter==="known"))).sort((a,b)=>recipeRarityRank(a.item)-recipeRarityRank(b.item)||(a.item.name||"").localeCompare(b.item.name||"","ru"));
+ status.textContent="Показано "+filtered.length+" из "+items.length+" · источник или рецепт: "+known+" · требуют проверки: "+(items.length-known)+".";
  if(!filtered.length){list.innerHTML='<div class="empty">Ничего не найдено. Измени запрос или категорию.</div>';return}
- list.innerHTML=filtered.map(({item,index})=>'<div class="chronicle-entry"><button type="button" class="chronicle-item" data-chronicle-index="'+index+'">'+itemIcon(item.name,item.originalName)+'<span class="chronicle-item-main"><b>'+esc(item.name)+'</b><small>'+esc(item.originalName||"")+' · '+esc(item.category||"Без категории")+'</small></span><span class="chronicle-meta">'+esc(rarityLabel(item.rarity))+(item.quality!==null&&item.quality!==undefined?"<br>"+esc(qualityLabel(item.quality)):"")+'</span></button>'+(expandedChronicleIndex===index?chronicleItemDetail(item):"")+'</div>').join("");
+ list.innerHTML=filtered.map(({item,index})=>'<div class="chronicle-entry"><button type="button" class="chronicle-item" data-chronicle-index="'+index+'">'+itemIcon(item.name,item.originalName)+'<span class="chronicle-item-main"><b>'+esc(item.name)+'</b><small>'+esc(item.originalName||"")+' · '+esc(item.category||"Без категории")+'</small><small class="source-state '+(hasSource(item)?"known":"")+'">'+(hasSource(item)?"Источник или рецепт есть":"Источник уточняется")+'</small></span><span class="chronicle-meta">'+esc(rarityLabel(item.rarity))+(item.quality!==null&&item.quality!==undefined?"<br>"+esc(qualityLabel(item.quality)):"")+'</span></button>'+(expandedChronicleIndex===index?chronicleItemDetail(item):"")+'</div>').join("");
 }
 function rarityLabel(r){return ({Common:"Обычная",Uncommon:"Необычная",Rare:"Редкая",Epic:"Эпическая",Legendary:"Легендарная"}[r]||r||"—")}
 function qualityLabel(q){return q!==null&&q!==undefined&&Number.isInteger(Number(q))&&Q[Number(q)]?Q[Number(q)]:"—"}
-function itemMeta(name,originalName){return (data.items||[]).find(x=>(originalName&&x.originalName===originalName)||x.name===name||x.originalName===name)||null}
+function itemMeta(name,originalName){const items=data.items||[];return (originalName&&items.find(x=>x.originalName===originalName))||items.find(x=>x.originalName===name)||items.find(x=>x.name===name)||null}
 function safeIconUrl(value){if(typeof value!=="string"||!/^\.\/assets\/icons\/[A-Za-z0-9_./-]+\.svg$/.test(value)||value.split("/").includes("..")||value.includes("\\"))return "";return value}
 function itemIcon(name,originalName){const m=itemMeta(name,originalName),iconUrl=safeIconUrl(m&&m.iconUrl);if(!m||!iconUrl)return '<span class="item-icon-frame item-rarity-none"><span class="item-icon-fallback">'+esc((name||"?").trim().slice(0,1).toUpperCase())+'</span></span>';const slug=(iconUrl.match(/([^/]+)\.svg$/)||[])[1]||"generic",custom=m.iconLicense==="Original artwork",rarity=({Common:"common",Uncommon:"uncommon",Rare:"rare",Epic:"epic",Legendary:"legendary"})[m.rarity]||"none",author=m.iconAuthor||"Источник не указан";return '<span class="item-icon-frame item-rarity-'+rarity+'" title="'+esc((m.iconLicense||"")+" · "+author)+'"><img class="item-icon '+(custom?"item-icon-custom":"item-icon-game item-icon-"+slug)+'" src="'+esc(iconUrl)+'" alt="'+esc(name)+'" loading="lazy"></span>'}
 function materialInfo(q,rarity){const a=[];if(q!==null&&q!==undefined)a.push("Уровень материала: "+qualityLabel(q));a.push("Редкость: "+(rarity?rarityLabel(rarity):"не проверена"));return a.join(" · ")}
@@ -800,7 +1252,7 @@ function recipeQualityFilterKey(r){
 }
 function renderRecipes(){
  const q=($("recipeSearch")?.value||"").trim().toLowerCase(),cat=$("recipeCategoryFilter")?.value||"all",quality=$("recipeQualityFilter")?.value||"all";
- const list=data.recipes.filter(r=>(cat==="all"||r.category===cat)&&(quality==="all"||recipeQualityFilterKey(r)===quality)&&(!q||(r.name+" "+(r.originalName||"")+" "+(r.category||"")).toLowerCase().includes(q))).sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||(a.category||"").localeCompare(b.category||"")||a.name.localeCompare(b.name));
+ const list=data.recipes.filter(r=>(cat==="all"||r.category===cat)&&(quality==="all"||recipeQualityFilterKey(r)===quality)&&(!q||localizedSearch(r.name,r.originalName,r.category).toLowerCase().includes(q))).sort((a,b)=>recipeRarityRank(a)-recipeRarityRank(b)||(a.category||"").localeCompare(b.category||"")||a.name.localeCompare(b.name));
  $("recipeList").innerHTML=list.length?list.map(r=>'<details class="recipe-card"><summary><div class="recipe-heading">'+itemIcon(r.name,r.originalName)+'<div><b>'+esc(r.name)+'</b><small class="original-name">'+esc(r.originalName||"")+'</small><div class="recipe-meta">'+esc(recipeDescription(r))+' · выход '+fmt(r.yieldQty)+' '+esc(r.unit||"шт.")+'</div></div></div></summary><b style="display:block;margin-top:10px;color:var(--gold2)">Требуемые материалы</b><div class="ingredient-list">'+((r.ingredients||[]).map(renderIngredientRow).join("")||'<span class="muted">Состав не указан</span>')+'</div>'+(AAC_ADMIN_BUILD?'<button class="danger" data-delrecipe="'+esc(r.id)+'" style="margin-top:10px">Удалить запись</button>':'')+'</details>').join(""):'<div class="empty">По этому фильтру рецептов нет.</div>';
  document.querySelectorAll("[data-delrecipe]").forEach(b=>b.onclick=()=>{if(!AAC_ADMIN_BUILD)return;if(!confirm("Удалить рецепт?"))return;data.recipes=data.recipes.filter(r=>r.id!==b.dataset.delrecipe);save()});
 }
@@ -847,10 +1299,10 @@ function calculate(){
  if(!r||!Number.isFinite(n)||n<=0){$("calcResult").innerHTML='<p class="empty">Выбери рецепт и количество.</p>';return}
  const stockLeft=new Map();
  data.stock.forEach(s=>{
-  const k=key(s.name,s.quality??null,s.unit);
+  const k=stockIdentity(s);
   stockLeft.set(k,(stockLeft.get(k)||0)+(Number(s.qty)||0));
  });
- const outputKey=key(r.name,r.quality??null,r.unit);
+ const outputKey=stockIdentity(r);
  const outputHave=stockLeft.get(outputKey)||0;
  const outputUsed=Math.min(outputHave,n);
  const outputToCraft=Math.max(0,n-outputUsed);
@@ -865,7 +1317,7 @@ function calculate(){
   return candidates.filter(x=>(quality===null||quality===undefined?x.quality===null||x.quality===undefined:Number(x.quality)===Number(quality))).sort((a,b)=>(Number(a.professionLevel)||1)-(Number(b.professionLevel)||1)||(Number(a.costGold)||0)-(Number(b.costGold)||0))[0]||null;
  }
  function buildNode(name,originalName,quality,rarity,unit,amount,path,rootId){
-  const q=quality??null,k=key(name,q,unit),have=stockLeft.get(k)||0,used=Math.min(have,amount),left=Math.max(0,amount-used);stockLeft.set(k,Math.max(0,have-used));
+  const q=quality??null,k=stockIdentity({name,originalName,quality:q,unit}),have=stockLeft.get(k)||0,used=Math.min(have,amount),left=Math.max(0,amount-used);stockLeft.set(k,Math.max(0,have-used));
   const meta=itemMeta(name,originalName),resolvedRarity=rarity||(meta&&meta.rarity)||null;
   const node={name,originalName,quality:q,rarity:resolvedRarity,unit,qty:amount,used,remaining:left,children:[],crafts:0,recipe:null};
   if(left<=0)return node;
@@ -927,7 +1379,7 @@ $("classFilter").onchange=()=>{fillRecipeSelect();showCraftRecipe();$("calcResul
 $("recipePickerType").onchange=()=>{fillRecipeSelect();showCraftRecipe();$("calcResult").innerHTML="";};
 $("recipeSelect").onchange=()=>{showCraftRecipe();$("calcResult").innerHTML="";renderRecipePicker(data.recipes.filter(r=>Array.from($("recipeSelect").options).some(o=>o.value===r.id)));};
 $("recipePickerToggle").onclick=()=>{const panel=$("recipePickerPanel"),open=panel.classList.contains("hidden");panel.classList.toggle("hidden",!open);panel.style.display=open?"block":"none";$("recipePickerToggle").setAttribute("aria-expanded",String(open));if(open){$("recipePickerSearch").value="";renderRecipePicker(craftPickerRecipes(),false);$("recipePickerSearch").focus();}};
-$("recipePickerSearch").oninput=()=>{const q=$("recipePickerSearch").value.trim().toLowerCase();const list=craftPickerRecipes().filter(r=>(r.name+" "+(r.originalName||"")).toLowerCase().includes(q));renderRecipePicker(list,false);};
+$("recipePickerSearch").oninput=()=>{const q=$("recipePickerSearch").value.trim().toLowerCase();const list=craftPickerRecipes().filter(r=>localizedSearch(r.name,r.originalName).toLowerCase().includes(q));renderRecipePicker(list,false);};
 $("recipePickerList").onclick=e=>{const b=e.target.closest("[data-recipe-pick]");if(!b)return;$("recipeSelect").value=b.dataset.recipePick;showCraftRecipe();$("calcResult").innerHTML="";const list=data.recipes.filter(r=>Array.from($("recipeSelect").options).some(o=>o.value===r.id));renderRecipePicker(list);$("recipePickerPanel").classList.add("hidden");$("recipePickerSearch").value="";};
 document.addEventListener("click",e=>{if(!e.target.closest("#recipePicker")){$("recipePickerPanel").classList.add("hidden");$("recipePickerPanel").style.display="none";$("recipePickerToggle").setAttribute("aria-expanded","false");}});
 $("recipeSearch").oninput=renderRecipes;
@@ -982,28 +1434,67 @@ const RAID_EVENTS=[
  {name:"Каршид",mode:"Рейд на 4 игроков",start:"21:00",end:"22:00",secondCurrent:"01:00",secondEndCurrent:"02:00",secondAnnounced:"01:00",secondEndAnnounced:"02:00"}
 ];
 const RAID_ZONES={ "Europe/Berlin":"Европа — Германия","America/New_York":"Америка — US East","America/Los_Angeles":"Америка — US West","America/Sao_Paulo":"Америка — São Paulo","Asia/Seoul":"Азия — Seoul","Asia/Hong_Kong":"Азия — Hong Kong","Asia/Singapore":"Азия — Singapore" };
-const AAC_MSK="Europe/Moscow";
 const raidPhoneZone=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";try{new Intl.DateTimeFormat("en",{timeZone:z});return z}catch{return "UTC"}};
 function raidParts(date,zone){const p=new Intl.DateTimeFormat("en-GB",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=+x.value});return o}
 function raidZonedDate(y,m,d,hh,mm,zone){let guess=Date.UTC(y,m-1,d,hh,mm);for(let i=0;i<4;i++){const p=raidParts(new Date(guess),zone);const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);const target=Date.UTC(y,m-1,d,hh,mm);const delta=target-represented;if(!delta)break;guess+=delta}return new Date(guess)}
-function raidDateLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
-function raidTimeLabel(date,zone){return new Intl.DateTimeFormat("ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
-function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>now)return candidate}return new Date(now.getTime()+86400000)}
-function raidDuration(ms){if(ms<=0)return"сейчас";const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+" д ":"")+(hours?hours+" ч ":"")+(mins?mins+" мин ":"")+secs+" сек"}
+function raidDateLabel(date,zone){return new Intl.DateTimeFormat(globalThis.AAC_I18N?.locale||"ru-RU",{timeZone:zone,weekday:"short",day:"2-digit",month:"short"}).format(date)}
+function raidTimeLabel(date,zone){return new Intl.DateTimeFormat(globalThis.AAC_I18N?.locale||"ru-RU",{timeZone:zone,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(date)}
+function raidNextAt(time,zone,now){const [hh,mm]=time.split(":").map(Number),p=raidParts(now,zone);for(let add=0;add<3;add++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+add));const candidate=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),hh,mm,zone);if(candidate>=now)return candidate}return new Date(now.getTime()+86400000)}
+function raidEndAt(at,start,end,zone){
+ const p=raidParts(at,zone),[sh,sm]=start.split(":").map(Number),[eh,em]=end.split(":").map(Number);
+ const dayOffset=eh*60+em<=sh*60+sm?1:0,d=new Date(Date.UTC(p.year,p.month-1,p.day+dayOffset));
+ return raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),eh,em,zone)
+}
+function raidCurrentOrNext(e,zone,now){
+ const p=raidParts(now,zone),[h,m]=e.time.split(":").map(Number);
+ for(const offset of [0,-1]){
+  const d=new Date(Date.UTC(p.year,p.month-1,p.day+offset));
+  const at=raidZonedDate(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),h,m,zone),end=raidEndAt(at,e.time,e.endTime,zone);
+  if(at<=now&&now<end)return {at,end,active:true};
+ }
+ const at=raidNextAt(e.time,zone,now),end=raidEndAt(at,e.time,e.endTime,zone);
+ return {at,end,active:false};
+}
+function raidDuration(ms){const lang=globalThis.AAC_I18N?.locale||"ru",words=({ru:["сейчас"," д "," ч "," мин "," сек"],en:["now"," d "," h "," min "," sec"],ko:["지금","일 ","시간 ","분 ","초"],de:["jetzt"," T "," Std "," Min "," Sek"]})[lang];if(ms<=0)return words[0];const total=Math.floor(ms/1000),days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600),mins=Math.floor((total%3600)/60),secs=total%60;return (days?days+words[1]:"")+(hours?hours+words[2]:"")+(mins?mins+words[3]:"")+secs+words[4]}
+function compactCountdown(ms){const sec=Math.max(0,Math.floor(ms/1000));return [Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,"0")).join(":")}
+function renderHomeRaids(rows,server){
+ const next=rows[0];if(!next)return;
+ $("homeServer").textContent=(RAID_ZONES[server]||server)+" · Время устройства · расписание от 17.12.2026";
+ $("homeRaidNext").innerHTML='<div class="home-raid-kicker">СЛЕДУЮЩЕЕ ОТКРЫТИЕ</div><div class="home-raid-name">'+esc(next.name)+'</div><div class="home-raid-mode">'+esc(next.mode)+'</div><div class="home-raid-bottom"><div><div class="home-raid-time"><time datetime="'+next.at.toISOString()+'">'+esc(next.localDate)+' · '+esc(next.local)+'</time></div><div class="home-raid-mode">'+esc(next.serverDate)+' · '+esc(next.time)+' сервер</div></div><div><div class="home-countdown-label">До начала</div><div class="home-countdown">'+compactCountdown(next.count)+'</div></div></div>';
+ $("homeRaidList").innerHTML=rows.slice(1,3).map(r=>'<div class="home-raid-row"><div><strong>'+esc(r.name)+'</strong><span>'+esc(r.mode)+'</span></div><time datetime="'+r.at.toISOString()+'">'+esc(r.local)+'<span>'+esc(r.localDate)+'</span><span>'+esc(r.time)+' сервер</span></time></div>').join("");
+}
 function renderRaids(){
  const server=$("raidServer").value,phone=raidPhoneZone(),mode=$("raidMode").value,now=new Date();
  const events=RAID_EVENTS.flatMap(e=>[{...e,window:"Первое",time:e.start,endTime:e.end},{...e,window:"Второе",time:mode==="current"?e.secondCurrent:e.secondAnnounced,endTime:mode==="current"?e.secondEndCurrent:e.secondEndAnnounced}]);
- const rows=events.map(e=>{const at=raidNextAt(e.time,server,now),end=raidNextAt(e.endTime,server,now);return {...e,at,end,local:raidTimeLabel(at,phone),msk:raidTimeLabel(at,AAC_MSK),mskDate:raidDateLabel(at,AAC_MSK),localDate:raidDateLabel(at,phone),serverDate:raidDateLabel(at,server),count:at-now}});
- rows.sort((a,b)=>a.at-b.at);
- $("raidZoneInfo").textContent="Сервер: "+server+" · Телефон: "+phone+" · Сейчас у сервера: "+raidTimeLabel(now,server)+" · На телефоне: "+raidTimeLabel(now,phone);
- const next=rows[0];$("raidNext").innerHTML='<div class="raid-tag">СЛЕДУЮЩИЙ РЕЙД · '+esc(next.window)+'</div><h3 style="margin:5px 0">'+esc(next.name)+' — '+esc(next.mode)+'</h3><div class="raid-clock">'+next.local+' <span style="font-size:13px;font-weight:500">('+next.time+' сервер)</span></div><div>'+esc(next.localDate)+' · МСК '+esc(next.mskDate)+' '+esc(next.msk)+' · начнётся через <b>'+raidDuration(next.count)+'</b></div>';
- $("raidSchedule").innerHTML=rows.map(r=>'<article class="raid-row"><div class="raid-row-main"><b>'+esc(r.name)+'</b><span class="raid-tag">'+esc(r.mode)+' · '+esc(r.window)+'</span></div><div style="text-align:right"><div class="raid-row-time">'+r.local+' · сервер '+r.time+'</div><span class="raid-tag">МСК '+esc(r.mskDate)+' '+esc(r.msk)+'</span><span class="raid-tag">'+esc(r.localDate)+' · до '+r.endTime+'</span></div><div class="raid-row-count"><span class="raid-tag">До начала</span><strong>'+raidDuration(r.count)+'</strong></div></article>').join("");
+ const buildRow=(e,occ)=>({...e,...occ,local:raidTimeLabel(occ.at,phone),localDate:raidDateLabel(occ.at,phone),serverDate:raidDateLabel(occ.at,server),count:Math.max(0,occ.at-now)});
+ const schedule=events.map(e=>buildRow(e,raidCurrentOrNext(e,server,now)));
+ const rows=events.map(e=>{const at=raidNextAt(e.time,server,now);return buildRow(e,{at,end:raidEndAt(at,e.time,e.endTime,server),active:false})}).sort((a,b)=>a.at-b.at);
+ $("raidZoneInfo").textContent="Сервер: "+server+" · Часовой пояс устройства: "+phone+" · Сейчас у сервера: "+raidTimeLabel(now,server)+" · На устройстве: "+raidTimeLabel(now,phone);
+ const next=rows[0];renderHomeRaids(rows,server);$("raidNext").innerHTML='<div class="raid-tag">СЛЕДУЮЩИЙ РЕЙД · '+esc(next.window)+'</div><h3 style="margin:5px 0">'+esc(next.name)+' — '+esc(next.mode)+'</h3><div class="raid-clock">'+next.local+' <span style="font-size:13px;font-weight:500">('+next.time+' сервер)</span></div><div>'+esc(next.localDate)+' · <span>Начнётся через</span> <b>'+raidDuration(next.count)+'</b></div>';
+ const card=r=>'<article class="raid-row"><div class="raid-row-main"><b>'+esc(r.name)+'</b><span class="raid-tag">'+esc(r.mode)+'</span></div><div style="text-align:right"><div class="raid-tag">Время устройства</div><div class="raid-row-time">'+r.local+'–'+raidTimeLabel(r.end,phone)+'</div><div class="raid-tag">'+esc(r.localDate)+'</div><div class="raid-tag">'+r.time+'–'+r.endTime+' сервер · '+esc(r.serverDate)+'</div></div><div class="raid-row-count"><span class="raid-tag">'+(r.active?'Окно открыто · до закрытия':'До ближайшего открытия')+'</span><strong>'+raidDuration(r.active?r.end-now:r.count)+'</strong></div></article>';
+ for(const [window,id,label] of [["Первое","raidSchedule","raidWindowFirst"],["Второе","raidScheduleSecond","raidWindowSecond"]]){
+  const group=schedule.filter(r=>r.window===window),start=group[0];
+  $(label).textContent="Начало цикла: "+start.time+" сервер · "+start.local+" Время устройства. В строках — ближайшие даты каждого рейда.";
+  $(id).innerHTML=group.map(card).join("");
+ }
 
 }
-$("raidServer").onchange=()=>{try{renderRaids()}catch(error){console.error("Raid render failed",error);$("raidNext").textContent="Не удалось построить расписание рейдов: "+(error.message||error);}};
+try{const savedRaidZone=localStorage.getItem("aac_raid_zone");if(savedRaidZone&&Object.hasOwn(RAID_ZONES,savedRaidZone))$("raidServer").value=savedRaidZone}catch(_){}
+function raidZoneOptions(placeholder=false){return (placeholder?'<option value="" disabled>Выберите сервер</option>':"")+Object.entries(RAID_ZONES).map(([z,label])=>'<option value="'+esc(z)+'">'+esc(label)+'</option>').join("")}
+$("appServer").innerHTML=raidZoneOptions();
+$("appServer").value=$("raidServer").value;
+function setRaidZone(zone){
+ if(!Object.hasOwn(RAID_ZONES,zone))return false;
+ try{localStorage.setItem("aac_raid_zone",zone)}catch(error){console.warn("Could not save server",error);return false}
+ $("raidServer").value=zone;$("appServer").value=zone;
+ try{renderRaids()}catch(error){console.error("Raid render failed",error);$("raidNext").textContent="Не удалось построить расписание рейдов: "+(error.message||error);}
+ return true;
+}
+$("raidServer").onchange=() => {if(!setRaidZone($("raidServer").value))$("raidServer").value=$("appServer").value};
+$("appServer").onchange=() => {if(!setRaidZone($("appServer").value))$("appServer").value=$("raidServer").value};
 $("raidMode").onchange=()=>{try{renderRaids()}catch(error){console.error("Raid render failed",error);$("raidNext").textContent="Не удалось построить расписание рейдов: "+(error.message||error);}};
 try{renderRaids()}catch(error){console.error("Raid initial render failed",error);$("raidNext").textContent="Ошибка расписания: "+(error.message||error);$("raidSchedule").textContent="Проверь часовой пояс устройства и выбранный сервер."}
-setInterval(()=>{if(!$("raids").classList.contains("hidden")){try{renderRaids()}catch(error){console.error("Raid refresh failed",error)}}},1000);
+setInterval(()=>{if(!$("raids").classList.contains("hidden")||!$("home").classList.contains("hidden")){try{renderRaids()}catch(error){console.error("Raid refresh failed",error)}}},1000);
 
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1020,6 +1511,7 @@ function validBackup(d){
  return d.recipes.every(r=>r&&typeof r==="object"&&textValue(r.id,100)&&textValue(r.name,160)&&quantity(r.yieldQty,0.000001)&&textValue(r.unit,24)&&(r.category===undefined||textValue(r.category,100))&&(r.originalName===undefined||typeof r.originalName==="string"&&r.originalName.length<=200)&&(r.rarity===undefined||r.rarity===null||typeof r.rarity==="string"&&r.rarity.length<=40)&&(r.classes===undefined||Array.isArray(r.classes)&&r.classes.length<=10&&r.classes.every(x=>typeof x==="string"&&x.length<=40))&&Array.isArray(r.ingredients)&&r.ingredients.length>0&&r.ingredients.length<=100&&r.ingredients.every(i=>i&&typeof i==="object"&&textValue(i.name,160)&&quantity(i.qty,0.000001)&&textValue(i.unit||"шт.",24)&&quality(i.quality)&&(i.originalName===undefined||typeof i.originalName==="string"&&i.originalName.length<=200)));
 }
 $("importFile").onchange=async e=>{try{const file=e.target.files?.[0];if(!file||file.size>5*1024*1024)throw new Error("Файл пустой или превышает 5 МБ");const d=JSON.parse(await file.text());if(!validBackup(d))throw new Error("Структура резервной копии не прошла проверку");d.items=Array.isArray(d.items)?d.items:[];data=d;save();window.dispatchEvent(new Event("aac-profile-imported"));alert("Данные импортированы")}catch(error){alert("Не удалось импортировать резервную копию: "+(error.message||"проверь файл"))}finally{e.target.value=""}};
+window.addEventListener("aac-language-changed",()=>{try{renderRaids();renderHomeNews();if(!$("news").classList.contains("hidden"))renderNews();if(tradeInitialized&&!$("trade").classList.contains("hidden"))renderExchange()}catch(error){console.warn("Language refresh",error)}});
 if("serviceWorker"in navigator&&!window.AndroidBridge?.isNativeApp?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(err=>console.warn("SW update failed",err)));
 try{renderStock()}catch(error){console.error("Stock render failed",error)}
 try{renderRecipes()}catch(error){console.error("Recipe list render failed",error)}
@@ -1027,13 +1519,62 @@ try{fillRecipeSelect()}catch(error){console.error("Craft picker init failed",err
 try{renderDraft();showCraftRecipe()}catch(error){console.error("Craft details init failed",error)}
 loadNews();
 if($("classGrid"))renderClasses();
-if($("chronicleSearch")){$("chronicleSearch").addEventListener("input",renderChronicles);$("chronicleCategory").addEventListener("change",renderChronicles);}
+if($("chronicleSearch")){$("chronicleSearch").addEventListener("input",renderChronicles);$("chronicleCategory").addEventListener("change",renderChronicles);$("chronicleSourceFilter").addEventListener("change",renderChronicles);}
 if($("classGrid"))$("classGrid").addEventListener("click",e=>{const b=e.target.closest("[data-class-id]");if(!b)return;expandedClassId=b.dataset.classId;renderClasses();});
 if($("chronicleList"))$("chronicleList").addEventListener("click",e=>{const b=e.target.closest("[data-chronicle-index]");if(!b)return;const idx=Number(b.dataset.chronicleIndex);expandedChronicleIndex=expandedChronicleIndex===idx?-1:idx;renderChronicles();});
 if($("stoneList"))$("stoneList").addEventListener("click",e=>{const b=e.target.closest("[data-stone-id]");if(!b)return;expandedSocketStoneId=expandedSocketStoneId===b.dataset.stoneId?null:b.dataset.stoneId;renderSocketStones();});
 ["stoneSearch","stoneType","stoneSocket","stoneShape","stoneStatus"].forEach(id=>{const el=$(id);if(el)el.addEventListener(id==="stoneSearch"?"input":"change",renderSocketStones)});
-if(window.AndroidBridge?.isNativeApp?.()||!data.recipes.length||localStorage.getItem("aac_catalog_loaded")!=="2026-12-18-v15")loadStarterCatalog();
+if(window.AndroidBridge?.isNativeApp?.()||!data.recipes.length||localStorage.getItem("aac_catalog_loaded")!=="2027-01-01-v16")loadStarterCatalog();
 else $("catalogStatus").textContent="Каталог рецептов загружен. Нажми «Обновить каталог рецептов», чтобы проверить обновления.";
+
+function initFirstRunSetup(){
+ const KEY="aac_onboarding_v1",dialog=$("firstRunSetup"),select=$("setupServer"),finish=$("setupFinish"),langStep=$("setupLanguageStep"),serverStep=$("setupServerStep"),error=$("setupError");
+ let savedZone="",savedLang="",completed=false;
+ try{savedZone=localStorage.getItem("aac_raid_zone")||"";savedLang=localStorage.getItem("aac_language")||"";completed=localStorage.getItem(KEY)==="done"}catch(_){}
+ const langs=window.AAC_I18N?.labels||{};
+ if(completed&&Object.hasOwn(RAID_ZONES,savedZone)&&Object.hasOwn(langs,savedLang))return;
+ let chosenLang="";
+ select.innerHTML=raidZoneOptions(true);
+ select.value=Object.hasOwn(RAID_ZONES,savedZone)?savedZone:"";
+ finish.disabled=!Object.hasOwn(RAID_ZONES,select.value);
+ const languageButtons=Array.from(dialog.querySelectorAll("[data-setup-lang]"));
+ const showStep=(name)=>{
+  const language=name==="language";
+  langStep.classList.toggle("hidden",!language);serverStep.classList.toggle("hidden",language);
+  $("setupProgressLang").classList.toggle("active",language);$("setupProgressServer").classList.toggle("active",!language);
+  dialog.setAttribute("aria-labelledby",language?"setupLangTitle":"setupServerTitle");
+  if(language)(languageButtons.find(b=>b.dataset.setupLang===(chosenLang||savedLang))||languageButtons[0]).focus();else select.focus();
+ };
+ for(const b of languageButtons){
+  b.setAttribute("aria-pressed",String(b.dataset.setupLang===savedLang));
+  b.addEventListener("click",()=>{
+   const code=b.dataset.setupLang;
+   if(!window.AAC_I18N?.setLocale(code))return;
+   chosenLang=code;languageButtons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+   error.textContent="";showStep("server");
+  });
+ }
+ $("setupBack").onclick=()=>showStep("language");
+ select.onchange=()=>{finish.disabled=!Object.hasOwn(RAID_ZONES,select.value);error.textContent=""};
+ const background=[document.querySelector(".app-header"),$("appNav"),$("appMain"),document.querySelector(".asset-credits")].filter(Boolean);
+ const nativeModal=typeof dialog.showModal==="function";
+ dialog.addEventListener("cancel",e=>e.preventDefault());
+ finish.onclick=()=>{
+  if(!Object.hasOwn(langs,chosenLang)||!Object.hasOwn(RAID_ZONES,select.value))return;
+  try{
+   if(!setRaidZone(select.value)||localStorage.getItem("aac_language")!==chosenLang)throw new Error("Cannot save preferences");
+   localStorage.setItem(KEY,"done");
+  }catch(_){error.textContent="Не удалось сохранить настройки. Проверьте доступность хранилища и попробуйте снова.";return}
+  if(nativeModal)dialog.close();else{dialog.removeAttribute("open");background.forEach(el=>{el.inert=false});setMenu(false)}
+  document.body.classList.remove("setup-open");window.scrollTo(0,0);
+  (navMedia.matches?$("appNav").querySelector('[data-tab="home"]'):$("navToggle")).focus();
+ };
+ document.body.classList.add("setup-open");
+ if(nativeModal)dialog.showModal();else{dialog.setAttribute("open","");background.forEach(el=>{el.inert=true})}
+ showStep("language");
+}
+initFirstRunSetup();
+
 </script>
 <script src="profile.js"></script>
 <div class="asset-credits">Иллюстрации предметов: Game-icons.net (CC BY 3.0) и оригинальные SVG проекта; это не официальные иконки игры. <a href="./assets/icons/ATTRIBUTION.md" target="_blank" rel="noopener">Авторы, источники и лицензии</a>.</div>
