@@ -1,16 +1,52 @@
 {
   "enabled": true,
   "packageName": "com.gameakonit.aaccalculator",
-  "versionCode": 1000004,
-  "versionName": "1.0.4",
-  "apkUrl": "https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v1.0.4/AAC-Calculator-v1.0.4.apk",
-  "sha256": "1ec44a36b37b105969db326f9d1df52b53dec22b3abf4d8e0ef909d80adcbfed",
-  "sizeBytes": 1862946,
+  "versionCode": 1000006,
+  "versionName": "1.0.6",
+  "apkUrl": "https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v1.0.6/AAC-Calculator-v1.0.6.apk",
+  "sha256": "0dda09961379c8ce6fd53a40a53f36ee2dbcda7965fb4f3e5dccbbd58d02c90c",
+  "sizeBytes": 1977694,
   "changes": [
-    "Раздел «Мой персонаж»",
-    "Обновление новостей и расписания",
-    "Сортировка по редкости",
-    "Проверка обновлений без разрешения на установку приложений: открытие страницы релиза в браузере"
+    "Новое название: Chronicles Companion",
+    "Четыре языка интерфейса и выбор региона сервера",
+    "Рейды: серверное и местное время, обратный отсчёт",
+    "Склад из 502 записей каталога и калькулятор торгового обмена",
+    "Подробные характеристики персонажа, распределение очков и анализ",
+    "Улучшенная мобильная навигация и исправление наложения системной строки Android"
   ],
-  "releaseNotes": "• Раздел «Мой персонаж»\n• Обновление новостей и расписания\n• Сортировка по редкости\n• Проверка обновлений без разрешения на установку приложений: открытие страницы релиза в браузере"
+  "releaseNotes": "• Новое название: Chronicles Companion\n• Четыре языка интерфейса и выбор региона сервера\n• Рейды: серверное и местное время, обратный отсчёт\n• Склад из 502 записей каталога и калькулятор торгового обмена\n• Подробные характеристики персонажа, распределение очков и анализ\n• Улучшенная мобильная навигация и исправление наложения системной строки Android",
+  "changesByLanguage": {
+    "ru": [
+      "Новое название: Chronicles Companion",
+      "Четыре языка интерфейса и выбор региона сервера",
+      "Рейды: серверное и местное время, обратный отсчёт",
+      "Склад из 502 записей каталога и калькулятор торгового обмена",
+      "Подробные характеристики персонажа, распределение очков и анализ",
+      "Улучшенная мобильная навигация и исправление наложения системной строки Android"
+    ],
+    "en": [
+      "New name: Chronicles Companion",
+      "Four interface languages and server region selection",
+      "Raids: server and local time, live countdown",
+      "Inventory with 502 catalog entries and material trade planner",
+      "Detailed character stats, attribute allocation and analysis",
+      "Improved mobile navigation and Android system bar overlap fix"
+    ],
+    "ko": [
+      "새 이름: Chronicles Companion",
+      "4개 인터페이스 언어 및 서버 지역 선택",
+      "레이드: 서버 및 기기 현지 시간, 실시간 카운트다운",
+      "502개 카탈로그 항목의 창고 및 재료 교역 계산기",
+      "상세 캐릭터 능력치, 능력치 배분 및 분석",
+      "모바일 탐색 개선 및 Android 시스템 상태 표시줄 겹침 수정"
+    ],
+    "de": [
+      "Neuer Name: Chronicles Companion",
+      "Vier UI-Sprachen und Auswahl der Serverregion",
+      "Raids: Server- und Gerätezeit, Live-Countdown",
+      "Lager mit 502 Katalogeinträgen und Materialtauschplaner",
+      "Detaillierte Charakterwerte, Attributverteilung und Analyse",
+      "Verbesserte mobile Navigation und behobene Überlagerung durch Android-Systemleisten"
+    ]
+  }
 }
