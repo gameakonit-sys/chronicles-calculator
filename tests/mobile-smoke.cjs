@@ -67,7 +67,9 @@ const assert=require('node:assert/strict');
  assert.match(await page.locator('#calcResult').innerText(),/Железная руда/);
  assert.equal(await page.evaluate(()=>stockEntries().get(stockIdentity({name:'Iron Ore',quality:null,unit:'шт.'})).qty),125);
  await navigate('profile');
- assert.deepEqual((await page.locator('#profileBody > .panel > h2').allTextContents()).slice(0,6),['Мой персонаж','Общие показатели','Базовые физ. характеристики','Подробные характеристики','Распределение очков усиления','Анализ и советы']);
+ assert.deepEqual((await page.locator('#profileBody .panel > h2').allTextContents()).slice(0,6),['Мой персонаж','Общие показатели','Базовые физ. характеристики','Подробные характеристики','Распределение очков усиления','Анализ и советы']);
+ assert.equal(await page.locator('.profile-inputs').evaluate(e=>getComputedStyle(e).display),'contents');
+ assert.equal(await page.locator('.profile-insights').evaluate(e=>getComputedStyle(e).display),'contents');
  const fillScope=async(scope,key,val)=>{const a=page.locator('[data-scope="'+scope+'"][data-key="'+key+'"]');await a.fill(String(val));await a.blur()};
  await page.locator('[data-scope=base][data-key=classId]').selectOption('ranger');await fillScope('base','level',37);await page.getByText('Уточнить общий бюджет очков',{exact:true}).click();await fillScope('base','budget',108);for(const [k,v] of Object.entries({strength:15,agility:102,constitution:13,intelligence:12,endurance:21,talent:35}))await fillScope('statTotals',k,v);
  await fillScope('observed','attackPower',380);await fillScope('observed','defensePower',220);await fillScope('observed','hp',500);await fillScope('observed','stamina',180);
@@ -121,11 +123,61 @@ const assert=require('node:assert/strict');
  assert.equal(await page.locator('#raidServer').inputValue(),'Asia/Singapore');
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.aac_data).stock.find(s=>s.originalName==='Iron Ore').qty),125);
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.aac_data).profile.observed.attackPower),410);
- await page.setViewportSize({width:1280,height:800});
- await page.locator('[data-tab="profile"]').click();
- assert.equal(await page.locator('#appNav').isVisible(),true);
- assert.equal(await page.locator('#navToggle').isVisible(),false);
- await page.screenshot({path:'/tmp/aac_desktop.png'});
+ const saved=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ const desktop=await browser.newPage({viewport:{width:1920,height:1000},deviceScaleFactor:1,timezoneId:'Europe/Berlin'});
+ desktop.on('pageerror',err=>errors.push(err.message));
+ await desktop.addInitScript(saved=>{for(const [k,v] of Object.entries(saved))localStorage.setItem(k,v);localStorage.setItem('aac_language','ru');localStorage.setItem('aac_raid_zone','Europe/Berlin')},saved);
+ await desktop.clock.setFixedTime(new Date('2027-01-02T10:15:00Z'));
+ await desktop.goto(process.env.AAC_TEST_URL||'http://127.0.0.1:8765/');
+ assert.equal(await desktop.locator('#appNav').isVisible(),true);
+ assert.equal(await desktop.locator('#navToggle').isVisible(),false);
+ const nav=async tab=>{await desktop.locator('#appNav [data-tab="'+tab+'"]').click();await desktop.locator('#'+tab).waitFor({state:'visible'});await desktop.evaluate(()=>window.scrollTo(0,0));};
+ const box=sel=>desktop.locator(sel).boundingBox();
+ const noOverflow=async(label)=>assert.ok(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),label+' horizontal overflow');
+ const sizes=[[1024,768,'compact'],[1280,800,'scaled'],[1366,768,'hd'],[1920,1080,'fhd'],[2560,1080,'uwfhd'],[2560,1440,'qhd'],[3440,1440,'uwqhd'],[3840,2160,'4k']];
+ for(const [w,h,label] of sizes){
+  await desktop.setViewportSize({width:w,height:h});
+  await nav('home');
+  const main=await box('main'),rail=await box('#appNav'),view=await box('#home');
+  assert.ok(Math.abs(main.x-rail.width)<2&&main.x+main.width>=w-8,JSON.stringify({label,main,rail}));
+  assert.ok(Math.abs((view.x-main.x)-(main.x+main.width-view.x-view.width))<3&&view.width<=(w>=2800?2401:2001),JSON.stringify({label,view,main}));
+  const home=await desktop.locator('.home-grid > .panel').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,width:r.width,height:r.height}}));
+  if(w>=1120)assert.ok(home[0].right<home[1].x&&Math.abs(home[0].y-home[1].y)<2&&Math.abs(home[0].width-home[1].width)<2&&Math.abs(home[0].height-home[1].height)<2,JSON.stringify({label,home}));
+  else assert.ok(home[1].y>home[0].y&&Math.abs(home[0].x-home[1].x)<2,JSON.stringify({label,home}));
+  await noOverflow('home '+label);
+  if(['fhd','uwfhd','qhd','uwqhd','4k'].includes(label))await desktop.screenshot({path:'/tmp/aac_home_'+label+'_desktop.png'});
+  await nav('profile');
+  assert.equal(await desktop.locator('[data-scope=observed][data-key=attackPower]').inputValue(),'410');
+  assert.match(await desktop.locator('#profileAnalysis').innerText(),/Сила атаки: \+30/);
+  if(w>=1280){
+   const left=await box('.profile-inputs'),right=await box('.profile-insights');
+   assert.ok(right.x>=left.x+left.width&&Math.abs(left.y-right.y)<2&&right.width>340,JSON.stringify({label,left,right}));
+   assert.ok(await desktop.locator('#profileAllocation .stat-table').evaluate(t=>t.scrollWidth<=t.parentElement.clientWidth+2),'Russian allocation table must fit its column '+label);
+   if(w>=2800){const middle=await box('.profile-extras');assert.ok(middle.x>=left.x+left.width&&right.x>=middle.x+middle.width&&Math.abs(middle.y-left.y)<2,JSON.stringify({label,left,middle,right}));}
+   assert.equal(await desktop.locator('.profile-overview').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),w>=1600?4:2);
+  }else assert.equal(await desktop.locator('.profile-inputs').evaluate(e=>getComputedStyle(e).display),'contents');
+  await noOverflow('profile '+label);
+  if(['scaled','fhd','uwfhd','qhd','uwqhd','4k'].includes(label))await desktop.screenshot({path:'/tmp/aac_profile_'+label+'_desktop.png'});
+  // Exercise all sections at representative compact, standard and ultrawide widths.
+  if(['compact','fhd','uwqhd','4k'].includes(label)){
+   for(const tab of ['stock','calc','recipes','temper','stones','classes','raids','chronicles','trade','news','patch']){
+    await nav(tab);await noOverflow(tab+' '+label);
+    if(w>=1200&&tab==='stock'){
+     await desktop.locator('#stockAll').click();await desktop.waitForFunction(()=>document.querySelectorAll('#stockList .stock-row').length>=6);
+     const count=await desktop.locator('#stockList').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+     assert.ok(count>=2,'stock grid '+label);
+     await noOverflow('stock populated '+label);
+     if(['fhd','uwqhd'].includes(label))await desktop.screenshot({path:'/tmp/aac_stock_'+label+'_desktop.png'});
+    }
+   }
+  }
+ }
+ await nav('profile');
+ await desktop.setViewportSize({width:393,height:873});
+ assert.equal(await desktop.locator('.profile-inputs').evaluate(e=>getComputedStyle(e).display),'contents');
+ const details=await desktop.locator('#profileBody .panel > h2').allTextContents();
+ assert.deepEqual(details.slice(0,6),['Мой персонаж','Общие показатели','Базовые физ. характеристики','Подробные характеристики','Распределение очков усиления','Анализ и советы']);
+ await desktop.close();
  assert.deepEqual(errors,[]);
  // An installed older version keeps existing language, region and inventory when onboarding is added.
  const migration=await browser.newPage({viewport:{width:393,height:873},isMobile:true,hasTouch:true,timezoneId:'Europe/Berlin'});
