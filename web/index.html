@@ -288,6 +288,12 @@ footer{position:static;background:transparent;border:0;padding:12px}.asset-credi
   #profileBody .row>div{min-width:0}
   #profileBody .panel{overflow-wrap:anywhere}
   #profileAnalysis,#profileAllocation{min-width:0}
+  #profileAllocation .stat-table th,#profileAllocation .stat-table td{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  #profileBody a{color:var(--gold2)}
+}
+@media(min-width:1280px) and (max-width:1450px){
+  #profileBody{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+  #profileAllocation .stat-table th,#profileAllocation .stat-table td{padding-left:4px;padding-right:4px}
 }
 @media(min-width:1600px){
   .profile-inputs .profile-overview{grid-template-columns:repeat(4,minmax(0,1fr))}

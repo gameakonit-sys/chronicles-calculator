@@ -145,6 +145,7 @@ const assert=require('node:assert/strict');
   const left=await desktop.locator('.profile-inputs').boundingBox(),right=await desktop.locator('.profile-insights').boundingBox();
   assert.ok(right.x>=left.x+left.width&&Math.abs(left.y-right.y)<2&&right.width>340,JSON.stringify({left,right}));
   assert.ok(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'desktop horizontal overflow');
+  assert.ok(await desktop.locator('#profileAllocation .stat-table').evaluate(t=>t.scrollWidth<=t.parentElement.clientWidth+2),'Russian allocation table must fit its column');
  };
  await verifyColumns();
  assert.equal(await desktop.locator('.profile-overview').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),4);
