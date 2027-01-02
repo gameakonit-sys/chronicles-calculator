@@ -1,0 +1,61 @@
+name: Web PC — build and publish PWA
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['web/**', 'pwa/**', 'tests/pwa.test.cjs', '.github/workflows/pwa.yml']
+  push:
+    branches: [main]
+    paths: ['web/**', 'pwa/**', 'tests/pwa.test.cjs', '.github/workflows/pwa.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build static installable app
+        run: python3 pwa/build.py _site
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Test PWA at repository subpath (installability and offline)
+        run: |
+          mkdir -p test-host
+          ln -s "$PWD/_site" test-host/chronicles-calculator
+          python3 -m http.server 8792 --bind 127.0.0.1 --directory test-host > "$RUNNER_TEMP/pwa-http.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8792/chronicles-calculator/ >/dev/null && break; sleep 1; done
+          node tests/pwa.test.cjs
+      - name: Upload static site
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.repository.has_pages == true))
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.repository.has_pages == true))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy verified PWA
+        id: deployment
+        uses: actions/deploy-pages@v4
