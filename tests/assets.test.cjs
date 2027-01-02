@@ -45,6 +45,16 @@ const activity=read('android/app/src/main/java/com/gameakonit/aaccalculator/Main
 assert.doesNotMatch(androidManifest,/REQUEST_INSTALL_PACKAGES|FileProvider/);
 assert.doesNotMatch(updater,/canRequestPackageInstalls|ACTION_MANAGE_UNKNOWN_APP_SOURCES|application\/vnd\.android\.package-archive|FileProvider|FileOutputStream|PackageInstaller/);
 assert.doesNotMatch(activity,/INSTALL_PERMISSION|onPermissionResult/);
+// The native container owns the system safe area, not the WebView's inner drawing.
+assert.match(activity,/final FrameLayout root = new FrameLayout\(this\)/);
+assert.match(activity,/root\.addView\(web, new FrameLayout\.LayoutParams/);
+assert.match(activity,/ViewCompat\.setOnApplyWindowInsetsListener\(root,/);
+assert.match(activity,/Type\.systemBars\(\)[\s\S]*?Type\.displayCutout\(\)[\s\S]*?Type\.ime\(\)/);
+assert.match(activity,/view\.setPadding\(safe\.left, safe\.top, safe\.right, safe\.bottom\)/);
+assert.match(activity,/return WindowInsetsCompat\.CONSUMED/);
+assert.match(activity,/setContentView\(root\)/);
+assert.doesNotMatch(activity,/web\.setOnApplyWindowInsetsListener|setContentView\(web\)/);
+assert.match(androidManifest,/android:windowSoftInputMode="adjustResize"/);
 assert.match(updater,/RELEASE_ROOT\+"tag\/v"\+r\.name/);
 assert.match(updater,/CATEGORY_BROWSABLE/);
 assert.ok(manifest.enabled===false || manifest.apkUrl===`https://github.com/gameakonit-sys/chronicles-calculator/releases/download/v${manifest.versionName}/AAC-Calculator-v${manifest.versionName}.apk`);

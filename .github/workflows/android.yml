@@ -46,12 +46,12 @@ jobs:
           if grep -F 'android.permission.REQUEST_INSTALL_PACKAGES' "$RUNNER_TEMP/aac-permissions.txt"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
-          name: AAC-Calculator-1.0.5-debug
+          name: AAC-Calculator-1.0.6-debug
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: AAC-Calculator-1.0.5-release-unsigned
+          name: AAC-Calculator-1.0.6-release-unsigned
           path: android/app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
   browser-smoke:
@@ -77,6 +77,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: AAC-Calculator-1.0.5-ui-review
+          name: AAC-Calculator-1.0.6-ui-review
           path: /tmp/aac_*_mobile.png
           if-no-files-found: warn
